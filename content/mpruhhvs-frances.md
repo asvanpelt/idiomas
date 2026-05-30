@@ -777,7 +777,7 @@ Usos clave:
 
 ---
 
-## ⭐ 10 ADJETIVOS ESENCIALES
+## ⭐ 50 ADJETIVOS ESENCIALES
 
 > En francés los adjetivos **concuerdan en género y número** con el sustantivo. Generalmente van **después** del sustantivo (a diferencia del español).
 
@@ -800,6 +800,86 @@ Usos clave:
 **9. jeune** (joven — invariable en género) — *Un jeune homme.* / *Une jeune fille.* / *Les jeunes enfants.*
 
 **10. heureux / heureuse** (feliz) — *Je suis heureux.* / *Elle est heureuse.* / *Nous sommes heureux ensemble.*
+
+**11. long / longue** (largo/a) — *C'est un long voyage.* / *Une longue histoire.* / *Les jours sont longs.*
+
+**12. court / courte** (corto/a) — *Un court message.* / *Une courte pause.* / *C'est trop court.*
+
+**13. fort / forte** (fuerte) — *Un homme fort.* / *Une forte pluie.* / *Le café est fort.*
+
+**14. faible** (débil (invariable)) — *Un signal faible.* / *Elle est faible en maths.* / *Un vent faible.*
+
+**15. rapide** (rápido/a (invariable)) — *Une voiture rapide.* / *Un changement rapide.* / *Il est rapide.*
+
+**16. lent / lente** (lento/a) — *Un rythme lent.* / *Une réponse lente.* / *Il marche lentement.*
+
+**17. facile** (fácil (invariable)) — *Un exercice facile.* / *C'est facile!* / *Une question facile.*
+
+**18. difficile** (difícil (invariable)) — *Un problème difficile.* / *C'est difficile à expliquer.* / *Une situation difficile.*
+
+**19. cher / chère** (caro/a) — *Un restaurant cher.* / *Une voiture chère.* / *C'est trop cher!*
+
+**20. gratuit / gratuite** (gratis) — *L'entrée est gratuite.* / *Un service gratuit.* / *C'est gratuit!*
+
+**21. chaud / chaude** (caliente/cálido/a) — *Un café chaud.* / *Une journée chaude.* / *L'eau est chaude.*
+
+**22. froid / froide** (frío/a) — *Un vent froid.* / *Une boisson froide.* / *Il fait froid.*
+
+**23. propre** (limpio/a (invariable)) — *Une chambre propre.* / *Des vêtements propres.* / *C'est propre!*
+
+**24. sale** (sucio/a (invariable)) — *Des mains sales.* / *Une rue sale.* / *C'est sale ici.*
+
+**25. plein / pleine** (lleno/a) — *Un verre plein.* / *Une salle pleine.* / *C'est plein de monde.*
+
+**26. vide** (vacío/a (invariable)) — *Une bouteille vide.* / *Un appartement vide.* / *La rue est vide.*
+
+**27. ouvert / ouverte** (abierto/a) — *Un magasin ouvert.* / *La porte est ouverte.* / *Une question ouverte.*
+
+**28. fermé / fermée** (cerrado/a) — *Le musée est fermé.* / *Une porte fermée.* / *C'est fermé le dimanche.*
+
+**29. riche** (rico/a (invariable)) — *Un homme riche.* / *Une femme riche.* / *Un pays riche.*
+
+**30. pauvre** (pobre (invariable)) — *Un quartier pauvre.* / *Une famille pauvre.* / *Le pauvre homme!*
+
+**31. content / contente** (contento/a) — *Je suis content.* / *Elle est contente.* / *Un résultat content.*
+
+**32. triste** (triste (invariable)) — *Une histoire triste.* / *Je suis triste.* / *Un jour triste.*
+
+**33. fatigué / fatiguée** (cansado/a) — *Je suis fatigué.* / *Elle est fatiguée.* / *Un visage fatigué.*
+
+**34. malade** (enfermo/a (invariable)) — *Un enfant malade.* / *Elle est malade.* / *Je me sens malade.*
+
+**35. prêt / prête** (listo/a, preparado/a) — *Je suis prêt.* / *Elle est prête.* / *Le dîner est prêt.*
+
+**36. libre** (libre (invariable)) — *Je suis libre ce soir.* / *Une place libre.* / *Un pays libre.*
+
+**37. occupé / occupée** (ocupado/a) — *Je suis occupé.* / *Une ligne occupée.* / *Elle est occupée.*
+
+**38. tranquille** (tranquilo/a (invariable)) — *Un endroit tranquille.* / *Une soirée tranquille.* / *Reste tranquille!*
+
+**39. dangereux / dangereuse** (peligroso/a) — *Un sport dangereux.* / *Une situation dangereuse.* / *C'est dangereux!*
+
+**40. sûr / sûre** (seguro/a) — *Un endroit sûr.* / *Une réponse sûre.* / *Je suis sûr.*
+
+**41. possible** (posible (invariable)) — *C'est possible.* / *Une solution possible.* / *Tout est possible.*
+
+**42. impossible** (imposible (invariable)) — *C'est impossible!* / *Une mission impossible.* / *Rien n'est impossible.*
+
+**43. nécessaire** (necesario/a (invariable)) — *C'est nécessaire.* / *Une pause nécessaire.* / *Le strict nécessaire.*
+
+**44. important / importante** (importante) — *Un détail important.* / *Une décision importante.* / *C'est très important.*
+
+**45. simple** (simple (invariable)) — *Une question simple.* / *Un plat simple.* / *C'est simple!*
+
+**46. compliqué / compliquée** (complicado/a) — *Un problème compliqué.* / *Une situation compliquée.* / *C'est trop compliqué.*
+
+**47. léger / légère** (ligero/a) — *Un repas léger.* / *Une brise légère.* / *C'est léger.*
+
+**48. lourd / lourde** (pesado/a) — *Un sac lourd.* / *Une ambiance lourde.* / *C'est lourd à porter.*
+
+**49. doux / douce** (suave/dulce) — *Un tissu doux.* / *Une voix douce.* / *L'eau est douce.*
+
+**50. dur / dure** (duro/a) — *Un travail dur.* / *Une réponse dure.* / *La vie est dure.*
 
 ---
 

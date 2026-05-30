@@ -773,7 +773,7 @@ Estructura: **Sujeto は Objeto を Verbo.**
 
 ---
 
-## ⭐ 10 ADJETIVOS ESENCIALES
+## ⭐ 50 ADJETIVOS ESENCIALES
 
 > Recordá: hay **い-adjetivos** (se conjugan) y **な-adjetivos** (necesitan な para modificar sustantivos).
 
@@ -826,6 +826,207 @@ Estructura: **Sujeto は Objeto を Verbo.**
 - *元気**な**子供。* (Genki**na** kodomo.) → Un niño con energía.
 - *元気ですか？* (Genki desu ka?) → ¿Cómo está?
 - *元気になりました。* (Genki ni narimashita.) → Me recuperé / Estoy mejor.
+
+**11. 暑い (atsui)** (caluroso [い-adj])
+- *暑い日。(Atsui hi.) -- Un día caluroso.*
+- *今日は暑い。(Kyou wa atsui.) -- Hoy hace calor.*
+- *暑くない。(Atsukunai.) -- No hace calor.*
+
+**12. 寒い (samui)** (frío [い-adj])
+- *寒い冬。(Samui fuyu.) -- Un invierno frío.*
+- *今日は寒い。(Kyou wa samui.) -- Hoy hace frío.*
+- *寒くない。(Samukunai.) -- No hace frío.*
+
+**13. 長い (nagai)** (largo [い-adj])
+- *長い旅。(Nagai tabi.) -- Un viaje largo.*
+- *髪が長い。(Kami ga nagai.) -- Tiene pelo largo.*
+- *長くない。(Nagakunai.) -- No es largo.*
+
+**14. 短い (mijikai)** (corto [い-adj])
+- *短い手紙。(Mijikai tegami.) -- Una carta corta.*
+- *時間が短い。(Jikan ga mijikai.) -- El tiempo es corto.*
+- *短くない。(Mijikakunai.) -- No es corto.*
+
+**15. 早い (hayai)** (rápido/temprano [い-adj])
+- *早い電車。(Hayai densha.) -- Un tren rápido.*
+- *朝早い。(Asa hayai.) -- Temprano por la mañana.*
+- *早く!(Hayaku!) -- ¡Rápido!*
+
+**16. 遅い (osoi)** (lento/tarde [い-adj])
+- *遅い車。(Osoi kuruma.) -- Un auto lento.*
+- *電車が遅い。(Densha ga osoi.) -- El tren es lento.*
+- *遅くない。(Osokunai.) -- No es lento.*
+
+**17. 広い (hiroi)** (amplio/ancho [い-adj])
+- *広い部屋。(Hiroi heya.) -- Una habitación amplia.*
+- *公園が広い。(Kouen ga hiroi.) -- El parque es amplio.*
+- *広くない。(Hirokunai.) -- No es amplio.*
+
+**18. 狭い (semai)** (estrecho/angosto [い-adj])
+- *狭い道。(Semai michi.) -- Un camino estrecho.*
+- *部屋が狭い。(Heya ga semai.) -- La habitación es chica.*
+- *狭くない。(Semakunai.) -- No es estrecho.*
+
+**19. 強い (tsuyoi)** (fuerte [い-adj])
+- *強い風。(Tsuyoi kaze.) -- Un viento fuerte.*
+- *彼は強い。(Kare wa tsuyoi.) -- Él es fuerte.*
+- *強くない。(Tsuyokunai.) -- No es fuerte.*
+
+**20. 弱い (yowai)** (débil [い-adj])
+- *弱い光。(Yowai hikari.) -- Una luz débil.*
+- *体が弱い。(Karada ga yowai.) -- Tiene cuerpo débil.*
+- *弱くない。(Yowakunai.) -- No es débil.*
+
+**21. 難しい (muzukashii)** (difícil [い-adj])
+- *難しい問題。(Muzukashii mondai.) -- Un problema difícil.*
+- *日本語は難しい。(Nihongo wa muzukashii.) -- El japonés es difícil.*
+- *難しくない。(Muzukashikunai.) -- No es difícil.*
+
+**22. 易しい (yasashii)** (fácil [い-adj])
+- *易しい質問。(Yasashii shitsumon.) -- Una pregunta fácil.*
+- *この問題は易しい。(Kono mondai wa yasashii.) -- Este problema es fácil.*
+- *易しくない。(Yasashikunai.) -- No es fácil.*
+
+**23. 忙しい (isogashii)** (ocupado [い-adj])
+- *忙しい日。(Isogashii hi.) -- Un día ocupado.*
+- *今忙しい。(Ima isogashii.) -- Ahora estoy ocupado.*
+- *忙しくない。(Isogashikunai.) -- No estoy ocupado.*
+
+**24. 楽しい (tanoshii)** (divertido/agradable [い-adj])
+- *楽しい旅行。(Tanoshii ryokou.) -- Un viaje divertido.*
+- *今日は楽しかった。(Kyou wa tanoshikatta.) -- Hoy fue divertido.*
+- *楽しくない。(Tanoshikunai.) -- No es divertido.*
+
+**25. 面白い (omoshiroi)** (interesante/gracioso [い-adj])
+- *面白い本。(Omoshiroi hon.) -- Un libro interesante.*
+- *この映画は面白い。(Kono eiga wa omoshiroi.) -- Esta peli es interesante.*
+- *面白くない。(Omoshirokunai.) -- No es interesante.*
+
+**26. つまらない (tsumaranai)** (aburrido [い-adj])
+- *つまらない映画。(Tsumaranai eiga.) -- Una peli aburrida.*
+- *授業がつまらない。(Jugyou ga tsumaranai.) -- La clase es aburrida.*
+- *つまらなくない。(Tsumaranakunai.) -- No es aburrido.*
+
+**27. 美味しい (oishii)** (delicioso [い-adj])
+- *美味しい料理。(Oishii ryouri.) -- Comida deliciosa.*
+- *このケーキは美味しい。(Kono keeki wa oishii.) -- Este pastel está rico.*
+- *美味しくなかった。(Oishikunakatta.) -- No estaba rico.*
+
+**28. まずい (mazui)** (feo/de mal gusto [い-adj])
+- *まずい料理。(Mazui ryouri.) -- Comida fea.*
+- *このコーヒーはまずい。(Kono koohii wa mazui.) -- Este café está feo.*
+- *まずくない。(Mazukunai.) -- No está feo.*
+
+**29. 甘い (amai)** (dulce [い-adj])
+- *甘いケーキ。(Amai keeki.) -- Un pastel dulce.*
+- *この果物は甘い。(Kono kudamono wa amai.) -- Esta fruta es dulce.*
+- *甘くない。(Amakunai.) -- No es dulce.*
+
+**30. 辛い (karai)** (picante [い-adj])
+- *辛い料理。(Karai ryouri.) -- Comida picante.*
+- *これは辛い!(Kore wa karai!) -- ¡Esto pica!*
+- *辛くない。(Karakunai.) -- No pica.*
+
+**31. 近い (chikai)** (cerca [い-adj])
+- *近い駅。(Chikai eki.) -- Estación cercana.*
+- *家が近い。(Ie ga chikai.) -- La casa está cerca.*
+- *近くない。(Chikakunai.) -- No está cerca.*
+
+**32. 遠い (tooi)** (lejos [い-adj])
+- *遠い国。(Tooi kuni.) -- Un país lejano.*
+- *学校が遠い。(Gakkou ga tooi.) -- La escuela está lejos.*
+- *遠くない。(Tookunai.) -- No está lejos.*
+
+**33. 正しい (tadashii)** (correcto [い-adj])
+- *正しい答え。(Tadashii kotae.) -- Respuesta correcta.*
+- *これは正しい。(Kore wa tadashii.) -- Esto es correcto.*
+- *正しくない。(Tadashikunai.) -- No es correcto.*
+
+**34. 珍しい (mezurashii)** (raro/inusual [い-adj])
+- *珍しい花。(Mezurashii hana.) -- Una flor rara.*
+- *これは珍しい。(Kore wa mezurashii.) -- Esto es inusual.*
+- *珍しくない。(Mezurashikunai.) -- No es raro.*
+
+**35. 若い (wakai)** (joven [い-adj])
+- *若い人。(Wakai hito.) -- Persona joven.*
+- *彼女は若い。(Kanojo wa wakai.) -- Ella es joven.*
+- *若くない。(Wakakunai.) -- No es joven.*
+
+**36. 静か (shizuka)** (tranquilo/silencioso [な-adj])
+- *静かな場所。(Shizukana basho.) -- Un lugar tranquilo.*
+- *ここは静かです。(Koko wa shizuka desu.) -- Aquí es tranquilo.*
+- *静かじゃない。(Shizuka janai.) -- No es tranquilo.*
+
+**37. 賑やか (nigiyaka)** (animado/alegre [な-adj])
+- *賑やかな街。(Nigiyakana machi.) -- Una ciudad animada.*
+- *祭りは賑やかです。(Matsuri wa nigiyaka desu.) -- El festival es animado.*
+- *賑やかじゃない。(Nigiyaka janai.) -- No es animado.*
+
+**38. 有名 (yuumei)** (famoso [な-adj])
+- *有名な人。(Yuumeina hito.) -- Persona famosa.*
+- *この店は有名です。(Kono mise wa yuumei desu.) -- Esta tienda es famosa.*
+- *有名じゃない。(Yuumei janai.) -- No es famoso.*
+
+**39. 大切 (taisetsu)** (importante/querido [な-adj])
+- *大切な人。(Taisetsuna hito.) -- Persona querida.*
+- *これは大切です。(Kore wa taisetsu desu.) -- Esto es importante.*
+- *大切じゃない。(Taisetsu janai.) -- No es importante.*
+
+**40. 大丈夫 (daijoubu)** (bien/OK [な-adj])
+- *大丈夫な人。(Daijoubuna hito.) -- Persona confiable.*
+- *大丈夫ですか？(Daijoubu desu ka?) -- ¿Está bien?*
+- *大丈夫です。(Daijoubu desu.) -- Estoy bien.*
+
+**41. 好き (suki)** (gustar/querido [な-adj])
+- *好きな食べ物。(Sukina tabemono.) -- Comida favorita.*
+- *これが好きです。(Kore ga suki desu.) -- Me gusta esto.*
+- *好きじゃない。(Suki janai.) -- No me gusta.*
+
+**42. 嫌い (kirai)** (odiar/detestar [な-adj])
+- *嫌いな食べ物。(Kiraina tabemono.) -- Comida que odio.*
+- *これが嫌いです。(Kore ga kirai desu.) -- Odio esto.*
+- *嫌いじゃない。(Kirai janai.) -- No lo odio.*
+
+**43. 上手 (jouzu)** (hábil/bueno en [な-adj])
+- *上手な人。(Jouzuna hito.) -- Persona hábil.*
+- *日本語が上手です。(Nihongo ga jouzu desu.) -- Es bueno en japonés.*
+- *上手じゃない。(Jouzu janai.) -- No es hábil.*
+
+**44. 下手 (heta)** (torpe/malo en [な-adj])
+- *下手な絵。(Hetana e.) -- Un dibujo torpe.*
+- *料理が下手です。(Ryouri ga heta desu.) -- Soy malo cocinando.*
+- *下手じゃない。(Heta janai.) -- No es torpe.*
+
+**45. 便利 (benri)** (práctico/cómodo [な-adj])
+- *便利な道具。(Benrina dougu.) -- Una herramienta práctica.*
+- *このアプリは便利です。(Kono apuri wa benri desu.) -- Esta app es práctica.*
+- *便利じゃない。(Benri janai.) -- No es práctico.*
+
+**46. 不便 (fuben)** (incómodo/impráctico [な-adj])
+- *不便な場所。(Fubenna basho.) -- Un lugar incómodo.*
+- *ここは不便です。(Koko wa fuben desu.) -- Aquí es incómodo.*
+- *不便じゃない。(Fuben janai.) -- No es incómodo.*
+
+**47. 暇 (hima)** (libre/desocupado [な-adj])
+- *暇な日。(Himana hi.) -- Un día libre.*
+- *今暇です。(Ima hima desu.) -- Ahora estoy libre.*
+- *暇じゃない。(Hima janai.) -- No estoy libre.*
+
+**48. 大変 (taihen)** (terrible/difícil [な-adj])
+- *大変な仕事。(Taihenna shigoto.) -- Un trabajo difícil.*
+- *大変です!(Taihen desu!) -- ¡Es terrible!*
+- *大変じゃない。(Taihen janai.) -- No es terrible.*
+
+**49. 心配 (shinpai)** (preocupado [な-adj])
+- *心配な顔。(Shinpaina kao.) -- Cara preocupada.*
+- *心配しないで。(Shinpai shinaide.) -- No te preocupes.*
+- *心配じゃない。(Shinpai janai.) -- No estoy preocupado.*
+
+**50. 安全 (anzen)** (seguro [な-adj])
+- *安全な場所。(Anzenna basho.) -- Un lugar seguro.*
+- *この国は安全です。(Kono kuni wa anzen desu.) -- Este país es seguro.*
+- *安全じゃない。(Anzen janai.) -- No es seguro.*
+
 
 ---
 

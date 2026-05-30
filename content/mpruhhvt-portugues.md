@@ -868,7 +868,7 @@ En español los pronombres van **antes** del verbo (*te veo*, *me gusta*). En po
 
 ---
 
-## ⭐ 10 ADJETIVOS ESENCIALES
+## ⭐ 50 ADJETIVOS ESENCIALES
 
 > En portugués los adjetivos **concuerdan en género y número** con el sustantivo, igual que en español. Generalmente van **después** del sustantivo.
 
@@ -891,6 +891,86 @@ En español los pronombres van **antes** del verbo (*te veo*, *me gusta*). En po
 **9. jovem** (joven — invariable en género) — *Um homem jovem.* / *Uma mulher jovem.* / *Jovens crianças.*
 
 **10. feliz** (feliz — invariable en género) — *Eu sou feliz.* / *Ela é feliz.* / *Somos felizes juntos.*
+
+**11. longo / longa** (largo/a) — *Uma longa viagem.* / *Uma longa história.* / *Os dias são longos.*
+
+**12. curto / curta** (curto/a) — *Uma curta mensagem.* / *Uma curta pausa.* / *É muito curto.*
+
+**13. forte** (forte (invariable)) — *Um homem forte.* / *Uma forte chuva.* / *O café está forte.*
+
+**14. fraco / fraca** (fraco/a) — *Um sinal fraco.* / *Ela é fraca em matemática.* / *Um vento fraco.*
+
+**15. rápido / rápida** (rápido/a) — *Um carro rápido.* / *Uma mudança rápida.* / *Ele é rápido.*
+
+**16. lento / lenta** (lento/a) — *Um ritmo lento.* / *Uma resposta lenta.* / *Ele anda devagar.*
+
+**17. fácil** (fácil (invariable)) — *Um exercício fácil.* / *É fácil!* / *Uma pergunta fácil.*
+
+**18. difícil** (difícil (invariable)) — *Um problema difícil.* / *É difícil de explicar.* / *Uma situação difícil.*
+
+**19. caro / cara** (caro/a) — *Um restaurante caro.* / *Uma roupa cara.* / *É caro demais!*
+
+**20. barato / barata** (barato/a) — *Um hotel barato.* / *Uma passagem barata.* / *É muito barato!*
+
+**21. quente** (quente (invariable)) — *Um café quente.* / *Um dia quente.* / *A água está quente.*
+
+**22. frio / fria** (frio/a) — *Um vento frio.* / *Uma bebida fria.* / *Está frio hoje.*
+
+**23. limpo / limpa** (limpo/a) — *Um quarto limpo.* / *Roupas limpas.* / *Está limpo!*
+
+**24. sujo / suja** (sujo/a) — *Mãos sujas.* / *Uma rua suja.* / *Está sujo aqui.*
+
+**25. cheio / cheia** (cheio/a) — *Um copo cheio.* / *Uma sala cheia.* / *Está cheio de gente.*
+
+**26. vazio / vazia** (vazio/a) — *Uma garrafa vazia.* / *Um apartamento vazio.* / *A rua está vazia.*
+
+**27. aberto / aberta** (aberto/a) — *Uma loja aberta.* / *A porta está aberta.* / *Uma questão aberta.*
+
+**28. fechado / fechada** (fechado/a) — *O museu está fechado.* / *Uma porta fechada.* / *Está fechado aos domingos.*
+
+**29. rico / rica** (rico/a) — *Um homem rico.* / *Uma mulher rica.* / *Um país rico.*
+
+**30. pobre** (pobre (invariable)) — *Um bairro pobre.* / *Uma família pobre.* / *O pobre homem!*
+
+**31. contente** (contente (invariable)) — *Estou contente.* / *Ela está contente.* / *Um resultado contente.*
+
+**32. triste** (triste (invariable)) — *Uma história triste.* / *Estou triste.* / *Um dia triste.*
+
+**33. cansado / cansada** (cansado/a) — *Estou cansado.* / *Ela está cansada.* / *Um rosto cansado.*
+
+**34. doente** (doente (invariable)) — *Uma criança doente.* / *Ela está doente.* / *Me sinto doente.*
+
+**35. pronto / pronta** (pronto/a, listo/a) — *Estou pronto.* / *Ela está pronta.* / *O jantar está pronto.*
+
+**36. livre** (livre (invariable)) — *Estou livre hoje.* / *Uma vaga livre.* / *Um país livre.*
+
+**37. ocupado / ocupada** (ocupado/a) — *Estou ocupado.* / *Uma linha ocupada.* / *Ela está ocupada.*
+
+**38. tranquilo / tranquila** (tranquilo/a) — *Um lugar tranquilo.* / *Uma noite tranquila.* / *Fique tranquilo!*
+
+**39. perigoso / perigosa** (peligroso/a) — *Um esporte perigoso.* / *Uma situação perigosa.* / *É perigoso!*
+
+**40. seguro / segura** (seguro/a) — *Um lugar seguro.* / *Uma resposta segura.* / *Estou seguro.*
+
+**41. possível** (possível (invariable)) — *É possível.* / *Uma solução possível.* / *Tudo é possível.*
+
+**42. impossível** (impossível (invariable)) — *É impossível!* / *Uma missão impossível.* / *Nada é impossível.*
+
+**43. necessário / necessária** (necesario/a) — *É necessário.* / *Uma pausa necessária.* / *O estritamente necessário.*
+
+**44. importante** (importante (invariable)) — *Um detalhe importante.* / *Uma decisão importante.* / *É muito importante.*
+
+**45. simples** (simples (invariable)) — *Uma pergunta simples.* / *Um prato simples.* / *É simples!*
+
+**46. complicado / complicada** (complicado/a) — *Um problema complicado.* / *Uma situação complicada.* / *É complicado demais.*
+
+**47. leve** (leve (invariable)) — *Uma refeição leve.* / *Uma brisa leve.* / *É leve.*
+
+**48. pesado / pesada** (pesado/a) — *Uma bolsa pesada.* / *Uma chuva pesada.* / *É pesado demais.*
+
+**49. doce** (doce (invariable)) — *Um sabor doce.* / *Uma voz doce.* / *A água é doce.*
+
+**50. duro / dura** (duro/a) — *Um trabalho duro.* / *Uma resposta dura.* / *A vida é dura.*
 
 ---
 

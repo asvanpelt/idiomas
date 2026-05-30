@@ -906,7 +906,7 @@ A diferencia del español, el inglés usa mucho el **-ing** para acciones que es
 
 ---
 
-## ⭐ 10 ADJETIVOS ESENCIALES
+## ⭐ 50 ADJETIVOS ESENCIALES
 
 > En inglés, los adjetivos **NO cambian** según género ni número. Y van **antes** del sustantivo (a diferencia del español).
 > Ej: *a beautiful house* / *beautiful houses* / *a beautiful man* — siempre *beautiful*.
@@ -930,6 +930,86 @@ A diferencia del español, el inglés usa mucho el **-ing** para acciones que es
 **9. nice** (lindo/amable) — *Nice to meet you.* / *A nice place.* / *Be nice!*
 
 **10. easy** (fácil) — *That's easy.* / *Take it easy.* / *An easy task.*
+
+**11. long** (largo) — *A long trip.* / *It's a long story.* / *How long is it?*
+
+**12. short** (corto/bajo) — *A short message.* / *She's short.* / *It's too short.*
+
+**13. fast** (rápido) — *A fast car.* / *He runs fast.* / *Time goes fast.*
+
+**14. slow** (lento) — *A slow train.* / *Drive slow.* / *It's too slow.*
+
+**15. hot** (caliente/caluroso) — *Hot coffee.* / *It's hot today.* / *A hot shower.*
+
+**16. cold** (frío) — *Cold water.* / *It's cold outside.* / *A cold day.*
+
+**17. hard** (duro/difícil) — *Hard work.* / *It's hard to explain.* / *A hard question.*
+
+**18. soft** (suave/blando) — *A soft pillow.* / *Soft music.* / *It feels soft.*
+
+**19. cheap** (barato) — *A cheap hotel.* / *It's very cheap.* / *Cheap flights.*
+
+**20. expensive** (caro) — *An expensive car.* / *It's too expensive.* / *Expensive taste.*
+
+**21. free** (gratis/libre) — *It's free!* / *Free time.* / *Feel free to ask.*
+
+**22. busy** (ocupado) — *I'm busy.* / *A busy street.* / *A busy day.*
+
+**23. tired** (cansado) — *I'm tired.* / *A tired face.* / *She looks tired.*
+
+**24. sick** (enfermo) — *He's sick.* / *A sick child.* / *I feel sick.*
+
+**25. ready** (listo/preparado) — *I'm ready.* / *Dinner is ready.* / *Are you ready?*
+
+**26. full** (lleno) — *A full glass.* / *The bus is full.* / *I'm full.*
+
+**27. empty** (vacío) — *An empty room.* / *The bottle is empty.* / *An empty street.*
+
+**28. open** (abierto) — *The door is open.* / *An open question.* / *Keep it open.*
+
+**29. closed** (cerrado) — *The shop is closed.* / *A closed door.* / *It's closed today.*
+
+**30. clean** (limpio) — *A clean room.* / *Keep it clean.* / *Clean water.*
+
+**31. dirty** (sucio) — *Dirty hands.* / *A dirty street.* / *It's dirty here.*
+
+**32. rich** (rico) — *A rich man.* / *Rich food.* / *A rich country.*
+
+**33. poor** (pobre) — *A poor family.* / *Poor quality.* / *The poor guy!*
+
+**34. strong** (fuerte) — *A strong man.* / *Strong coffee.* / *A strong wind.*
+
+**35. weak** (débil) — *A weak signal.* / *She feels weak.* / *A weak argument.*
+
+**36. safe** (seguro) — *A safe place.* / *It's safe here.* / *Safe travels!*
+
+**37. dangerous** (peligroso) — *A dangerous road.* / *It's dangerous.* / *A dangerous situation.*
+
+**38. quiet** (tranquilo/silencioso) — *A quiet place.* / *Be quiet!* / *A quiet evening.*
+
+**39. loud** (ruidoso/fuerte) — *Loud music.* / *A loud noise.* / *He's too loud.*
+
+**40. important** (importante) — *An important decision.* / *It's very important.* / *Important news.*
+
+**41. simple** (simple/fácil) — *A simple question.* / *Keep it simple.* / *It's simple!*
+
+**42. difficult** (difícil) — *A difficult task.* / *It's difficult.* / *A difficult situation.*
+
+**43. possible** (posible) — *Is it possible?* / *Everything is possible.* / *A possible solution.*
+
+**44. impossible** (imposible) — *It's impossible!* / *Nothing is impossible.* / *An impossible task.*
+
+**45. necessary** (necesario) — *It's necessary.* / *A necessary change.* / *Is it necessary?*
+
+**46. heavy** (pesado) — *A heavy bag.* / *Heavy rain.* / *It's too heavy.*
+
+**47. light** (ligero/luz) — *A light jacket.* / *Light colors.* / *Travel light.*
+
+**48. dark** (oscuro) — *A dark room.* / *Dark chocolate.* / *It's getting dark.*
+
+**49. bright** (brillante/luminoso) — *A bright room.* / *Bright colors.* / *A bright future.*
+
+**50. warm** (cálido/tibio) — *Warm weather.* / *A warm welcome.* / *Warm water.*
 
 ---
 
