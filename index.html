@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guías de Vocabulario</title>
+<link rel="stylesheet" href="study.css">
+<style>
+  .launcher {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    margin-top: 48px;
+  }
+  .lang-card {
+    background: var(--surface);
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    padding: 32px 24px;
+    text-align: center;
+    text-decoration: none;
+    color: var(--fg);
+    transition: all 0.25s cubic-bezier(0.23, 1, 0.32, 1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+  [data-theme="eink"] .lang-card {
+    border-width: 3px;
+  }
+  .lang-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px oklch(0% 0 0 / 0.1);
+  }
+  [data-theme="eink"] .lang-card:hover {
+    transform: none;
+    box-shadow: none;
+    background: var(--bg);
+  }
+  .lang-flag {
+    font-size: 3.5rem;
+    line-height: 1;
+  }
+  .lang-name {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 700;
+  }
+  .lang-stats {
+    font-size: 0.85rem;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .lang-progress {
+    width: 100%;
+    height: 6px;
+    background: var(--border);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  [data-theme="eink"] .lang-progress {
+    height: 10px;
+    border: 2px solid var(--fg);
+  }
+  .lang-progress-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 3px;
+    transition: width 0.4s;
+  }
+  [data-theme="eink"] .lang-progress-fill {
+    background: var(--fg);
+  }
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    font-weight: 800;
+    text-align: center;
+    margin-bottom: 8px;
+  }
+  .hero-sub {
+    text-align: center;
+    color: var(--muted);
+    font-size: 1.05rem;
+    max-width: 520px;
+    margin: 0 auto;
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <a href="index.html" class="logo">Vocab</a>
+    <div class="theme-toggle">
+      <button class="theme-btn" data-theme="light">Claro</button>
+      <button class="theme-btn" data-theme="dark">Oscuro</button>
+      <button class="theme-btn" data-theme="eink">E-Ink</button>
+    </div>
+  </header>
+
+  <h1 class="hero-title">Guías de Vocabulario</h1>
+  <p class="hero-sub">Aprendé palabra por palabra, a tu ritmo. Tu progreso se guarda automáticamente.</p>
+
+  <div class="launcher">
+    <a class="lang-card" href="frances.html" id="card-fr">
+      <span class="lang-flag">&#x1F1EB;&#x1F1F7;</span>
+      <span class="lang-name">Francés</span>
+      <span class="lang-stats" id="stats-fr">Cargando...</span>
+      <div class="lang-progress"><div class="lang-progress-fill" id="prog-fr" style="width:0%"></div></div>
+    </a>
+    <a class="lang-card" href="ingles.html" id="card-en">
+      <span class="lang-flag">&#x1F1EC;&#x1F1E7;</span>
+      <span class="lang-name">Inglés</span>
+      <span class="lang-stats" id="stats-en">Cargando...</span>
+      <div class="lang-progress"><div class="lang-progress-fill" id="prog-en" style="width:0%"></div></div>
+    </a>
+    <a class="lang-card" href="japones.html" id="card-ja">
+      <span class="lang-flag">&#x1F1EF;&#x1C50;</span>
+      <span class="lang-name">Japonés</span>
+      <span class="lang-stats" id="stats-ja">Cargando...</span>
+      <div class="lang-progress"><div class="lang-progress-fill" id="prog-ja" style="width:0%"></div></div>
+    </a>
+    <a class="lang-card" href="portugues.html" id="card-pt">
+      <span class="lang-flag">&#x1F1E7;&#x1C4F;</span>
+      <span class="lang-name">Portugués</span>
+      <span class="lang-stats" id="stats-pt">Cargando...</span>
+      <div class="lang-progress"><div class="lang-progress-fill" id="prog-pt" style="width:0%"></div></div>
+    </a>
+  </div>
+</div>
+<script src="study.js"></script>
+<script>
+initTheme();
+
+const LANGS = {
+  fr: { blocks: ['verb1','verb2','verb3','verb4','adv','conn','adj'] },
+  en: { blocks: ['verb1','verb2','verb3','verb4','adv','conn','adj'] },
+  ja: { blocks: ['verb1','verb2','verb3','verb4','adv','conn'] },
+  pt: { blocks: ['verb1','verb2','verb3','verb4','adv','conn','adj'] }
+};
+
+const WORD_COUNTS = { fr: 288, en: 292, ja: 265, pt: 305 };
+
+Object.entries(LANGS).forEach(([lang, cfg]) => {
+  let totalLearned = 0;
+  cfg.blocks.forEach(blockId => {
+    const stored = localStorage.getItem(`study-${lang}-${blockId}`);
+    if (stored) {
+      try { totalLearned += JSON.parse(stored).length; } catch(e) {}
+    }
+  });
+  const total = WORD_COUNTS[lang];
+  const pct = Math.round((totalLearned / total) * 100);
+  const statsEl = document.getElementById(`stats-${lang}`);
+  const progEl = document.getElementById(`prog-${lang}`);
+  if (statsEl) statsEl.textContent = `${totalLearned} / ${total} palabras (${pct}%)`;
+  if (progEl) progEl.style.width = `${pct}%`;
+});
+</script>
+</body>
+</html>

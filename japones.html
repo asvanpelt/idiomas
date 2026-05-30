@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Japonés — Guía de Vocabulario</title>
+<link rel="stylesheet" href="study.css">
+</head>
+<body>
+<div class="app">
+  <header>
+    <a href="index.html" class="logo">Vocab</a>
+    <div class="theme-toggle">
+      <button class="theme-btn" data-theme="light">Claro</button>
+      <button class="theme-btn" data-theme="dark">Oscuro</button>
+      <button class="theme-btn" data-theme="eink">E-Ink</button>
+    </div>
+  </header>
+  <p class="progress-text">0 de 0 palabras aprendidas (0%)</p>
+  <div class="progress-bar"><div class="progress-fill" style="width:0%"></div></div>
+  <nav class="nav-blocks"></nav>
+  <div class="controls">
+    <input class="search-box" type="text" placeholder="Buscar palabra, romaji o traducción...">
+    <button class="filter-btn active" data-filter="all">Todas</button>
+    <button class="filter-btn" data-filter="pending">Pendientes</button>
+    <button class="filter-btn" data-filter="learned">Aprendidas</button>
+  </div>
+  <div class="blocks-container"></div>
+</div>
+<script src="study.js"></script>
+<script>
+const DATA = {
+  blocks: [
+    {
+      id: 'grammar',
+      label: 'Gramática',
+      title: 'Peculiaridades del japonés',
+      desc: 'Lo que tenés que entender sí o sí antes de avanzar.',
+      grammar: [
+        {
+          title: 'Partículas — la columna vertebral',
+          content: `<p>El japonés <strong>no tiene orden estricto</strong> porque las partículas marcan la función gramatical.</p>
+<table><tr><th>Partícula</th><th>Función</th><th>Ejemplo</th></tr>
+<tr><td><strong>は (wa)</strong></td><td>Tema de la oración</td><td>私は学生です。(Watashi wa gakusei desu.) — Yo soy estudiante.</td></tr>
+<tr><td><strong>が (ga)</strong></td><td>Sujeto gramatical</td><td>猫がいる。(Neko ga iru.) — Hay un gato.</td></tr>
+<tr><td><strong>を (wo/o)</strong></td><td>Objeto directo</td><td>本を読む。(Hon wo yomu.) — Leo un libro.</td></tr>
+<tr><td><strong>に (ni)</strong></td><td>Destino/tiempo/dirección</td><td>学校に行く。(Gakkou ni iku.) — Voy a la escuela.</td></tr>
+<tr><td><strong>で (de)</strong></td><td>Lugar de acción/medio</td><td>家で食べる。(Ie de taberu.) — Como en casa.</td></tr>
+<tr><td><strong>へ (e)</strong></td><td>Dirección</td><td>東京へ行く。(Tōkyō e iku.) — Voy hacia Tokio.</td></tr>
+<tr><td><strong>と (to)</strong></td><td>"Y" / "con"</td><td>友達と遊ぶ。(Tomodachi to asobu.) — Juego con un amigo.</td></tr>
+<tr><td><strong>も (mo)</strong></td><td>"También"</td><td>私も行く。(Watashi mo iku.) — Yo también voy.</td></tr>
+<tr><td><strong>の (no)</strong></td><td>Posesión / "de"</td><td>私の本 (Watashi no hon) — Mi libro.</td></tr>
+<tr><td><strong>から (kara)</strong></td><td>Desde / porque</td><td>3時から (San-ji kara) — Desde las 3.</td></tr>
+<tr><td><strong>まで (made)</strong></td><td>Hasta</td><td>5時まで (Go-ji made) — Hasta las 5.</td></tr></table>`
+        },
+        {
+          title: 'Niveles de formalidad (敬語 keigo)',
+          content: `<p>Hay 3 niveles que cambian la conjugación completa:</p>
+<table><tr><th>Nivel</th><th>Uso</th><th>Ejemplo</th></tr>
+<tr><td><strong>Plain/casual</strong> (普通形 futsūkei)</td><td>Amigos, familia, escritura</td><td>食べる (taberu)</td></tr>
+<tr><td><strong>Polite</strong> (丁寧語 teineigo)</td><td>Estándar con desconocidos</td><td>食べます (tabemasu)</td></tr>
+<tr><td><strong>Honorific/humble</strong> (尊敬語/謙譲語 sonkeigo/kenjōgo)</td><td>Trabajo, clientes, ancianos</td><td>召し上がる (meshiagaru)</td></tr></table>
+<p>⚠️ Dominá primero <strong>-masu</strong> (polite). Es seguro en todo contexto.</p>
+<p>Estructura: <strong>Sujeto は Objeto を Verbo.</strong> — El verbo va al FINAL.</p>
+<p>私はパンを食べます。(Watashi wa pan wo tabemasu.) — Yo como pan.</p>
+<p>彼は日本語を勉強します。(Kare wa nihongo wo benkyou shimasu.) — Él estudia japonés.</p>`
+        },
+        {
+          title: 'Tres grupos de verbos',
+          content: `<table><tr><th>Grupo</th><th>Características</th><th>Ejemplos</th></tr>
+<tr><td><strong>Grupo 1</strong> (五段 godan / "u-verbs")</td><td>terminan en -u, -ku, -gu, -su, -tsu, -nu, -bu, -mu, -ru (con consonante antes)</td><td>書く kaku, 飲む nomu</td></tr>
+<tr><td><strong>Grupo 2</strong> (一段 ichidan / "ru-verbs")</td><td>terminan en -iru o -eru</td><td>食べる taberu, 見る miru</td></tr>
+<tr><td><strong>Grupo 3</strong> (irregulares)</td><td>solo dos</td><td>する suru (hacer), 来る kuru (venir)</td></tr></table>`
+        },
+        {
+          title: 'Adjetivos: 2 tipos',
+          content: `<p><strong>い-adjetivos</strong> (terminan en い): se conjugan. Ej: 大きい ookii (grande) → 大きくない (ookikunai, no grande), 大きかった (ookikatta, era grande).</p>
+<p><strong>な-adjetivos</strong> (necesitan な al modificar): se comportan como sustantivos. Ej: きれい kirei (lindo) → きれいな花 (kirei<strong>na</strong> hana = flor linda).</p>`
+        }
+      ]
+    },
+    {
+      id: 'verb1',
+      label: 'Verbos 1-50',
+      title: 'Verbos esenciales (1-50)',
+      desc: 'Los 50 verbos más frecuentes. Formato: Kanji (romaji / -masu) — significado.',
+      words: [
+        { id: 'v1', num: 1, word: 'する (suru / shimasu)', translation: 'hacer', examples: ['勉強をする。(Benkyou wo suru.) — Estudio.', '何をしますか？(Nani wo shimasu ka?) — ¿Qué hace?', '買い物をしました。(Kaimono wo shimashita.) — Hice las compras.'] },
+        { id: 'v2', num: 2, word: 'ある (aru / arimasu)', translation: 'haber/existir (cosas)', examples: ['本がある。(Hon ga aru.) — Hay un libro.', '時間がありません。(Jikan ga arimasen.) — No tengo tiempo.', '問題があります。(Mondai ga arimasu.) — Hay un problema.'] },
+        { id: 'v3', num: 3, word: 'いる (iru / imasu)', translation: 'haber/estar (seres vivos)', examples: ['猫がいる。(Neko ga iru.) — Hay un gato.', '友達がいます。(Tomodachi ga imasu.) — Tengo amigos.', '誰もいません。(Dare mo imasen.) — No hay nadie.'] },
+        { id: 'v4', num: 4, word: '行く (iku / ikimasu)', translation: 'ir', examples: ['学校に行く。(Gakkou ni iku.) — Voy a la escuela.', '日本へ行きました。(Nihon e ikimashita.) — Fui a Japón.', '一緒に行きませんか？(Issho ni ikimasen ka?) — ¿Vamos juntos?'] },
+        { id: 'v5', num: 5, word: '来る (kuru / kimasu)', translation: 'venir', examples: ['友達が来る。(Tomodachi ga kuru.) — Viene un amigo.', '明日来ますか？(Ashita kimasu ka?) — ¿Viene mañana?', 'バスが来ました。(Basu ga kimashita.) — Llegó el bus.'] },
+        { id: 'v6', num: 6, word: '見る (miru / mimasu)', translation: 'ver/mirar', examples: ['テレビを見る。(Terebi wo miru.) — Veo TV.', '映画を見ました。(Eiga wo mimashita.) — Vi una peli.', 'あれを見て！(Are wo mite!) — ¡Mirá eso!'] },
+        { id: 'v7', num: 7, word: '言う (iu / iimasu)', translation: 'decir', examples: ['本当のことを言う。(Hontou no koto wo iu.) — Digo la verdad.', '何と言いましたか？(Nan to iimashita ka?) — ¿Qué dijo?', '日本語で何と言いますか？(Nihongo de nan to iimasu ka?) — ¿Cómo se dice en japonés?'] },
+        { id: 'v8', num: 8, word: '思う (omou / omoimasu)', translation: 'pensar/creer', examples: ['いいと思う。(Ii to omou.) — Creo que está bien.', '彼が来ると思います。(Kare ga kuru to omoimasu.) — Creo que él vendrá.', 'どう思いますか？(Dou omoimasu ka?) — ¿Qué piensa?'] },
+        { id: 'v9', num: 9, word: '出る (deru / demasu)', translation: 'salir', examples: ['家を出る。(Ie wo deru.) — Salgo de casa.', 'バスが出ました。(Basu ga demashita.) — El bus salió.', '会議に出ます。(Kaigi ni demasu.) — Asisto a la reunión.'] },
+        { id: 'v10', num: 10, word: '入る (hairu / hairimasu)', translation: 'entrar', examples: ['部屋に入る。(Heya ni hairu.) — Entro a la habitación.', 'お風呂に入りました。(Ofuro ni hairimashita.) — Me bañé.', '入ってください。(Haitte kudasai.) — Por favor, entre.'] },
+        { id: 'v11', num: 11, word: '食べる (taberu / tabemasu)', translation: 'comer', examples: ['ご飯を食べる。(Gohan wo taberu.) — Como.', '寿司を食べました。(Sushi wo tabemashita.) — Comí sushi.', '何を食べますか？(Nani wo tabemasu ka?) — ¿Qué va a comer?'] },
+        { id: 'v12', num: 12, word: '飲む (nomu / nomimasu)', translation: 'beber', examples: ['水を飲む。(Mizu wo nomu.) — Bebo agua.', 'ビールを飲みました。(Biiru wo nomimashita.) — Tomé cerveza.', 'コーヒーを飲みませんか？(Kōhī wo nomimasen ka?) — ¿Tomamos café?'] },
+        { id: 'v13', num: 13, word: '買う (kau / kaimasu)', translation: 'comprar', examples: ['本を買う。(Hon wo kau.) — Compro un libro.', '新しい靴を買いました。(Atarashii kutsu wo kaimashita.) — Compré zapatos nuevos.', '何を買いますか？(Nani wo kaimasu ka?) — ¿Qué va a comprar?'] },
+        { id: 'v14', num: 14, word: '売る (uru / urimasu)', translation: 'vender', examples: ['車を売る。(Kuruma wo uru.) — Vendo el auto.', 'この店はパンを売っています。(Kono mise wa pan wo utte imasu.) — Esta tienda vende pan.', '家を売りました。(Ie wo urimashita.) — Vendí la casa.'] },
+        { id: 'v15', num: 15, word: '書く (kaku / kakimasu)', translation: 'escribir', examples: ['手紙を書く。(Tegami wo kaku.) — Escribo una carta.', '名前を書いてください。(Namae wo kaite kudasai.) — Escriba su nombre.', '日記を書きました。(Nikki wo kakimashita.) — Escribí en mi diario.'] },
+        { id: 'v16', num: 16, word: '読む (yomu / yomimasu)', translation: 'leer', examples: ['本を読む。(Hon wo yomu.) — Leo un libro.', '新聞を読みました。(Shinbun wo yomimashita.) — Leí el diario.', 'この漢字が読めません。(Kono kanji ga yomemasen.) — No puedo leer este kanji.'] },
+        { id: 'v17', num: 17, word: '話す (hanasu / hanashimasu)', translation: 'hablar', examples: ['日本語を話す。(Nihongo wo hanasu.) — Hablo japonés.', '先生と話しました。(Sensei to hanashimashita.) — Hablé con el profesor.', 'ゆっくり話してください。(Yukkuri hanashite kudasai.) — Hable despacio.'] },
+        { id: 'v18', num: 18, word: '聞く (kiku / kikimasu)', translation: 'escuchar/preguntar', examples: ['音楽を聞く。(Ongaku wo kiku.) — Escucho música.', '質問を聞きました。(Shitsumon wo kikimashita.) — Hice una pregunta.', '先生に聞いてください。(Sensei ni kiite kudasai.) — Pregúntele al profesor.'] },
+        { id: 'v19', num: 19, word: '待つ (matsu / machimasu)', translation: 'esperar', examples: ['友達を待つ。(Tomodachi wo matsu.) — Espero a un amigo.', 'ちょっと待ってください！(Chotto matte kudasai!) — ¡Espere un momento!', 'バスを待ちました。(Basu wo machimashita.) — Esperé el bus.'] },
+        { id: 'v20', num: 20, word: '持つ (motsu / mochimasu)', translation: 'tener/sostener', examples: ['傘を持つ。(Kasa wo motsu.) — Llevo un paraguas.', '車を持っています。(Kuruma wo motte imasu.) — Tengo un auto.', '荷物を持ちましょうか？(Nimotsu wo mochimashou ka?) — ¿Le cargo el equipaje?'] },
+        { id: 'v21', num: 21, word: '立つ (tatsu / tachimasu)', translation: 'pararse/levantarse', examples: ['立ってください。(Tatte kudasai.) — Por favor, párese.', '駅の前に立った。(Eki no mae ni tatta.) — Me paré frente a la estación.', '皆さん、立ちましょう。(Minasan, tachimashou.) — Levantémonos todos.'] },
+        { id: 'v22', num: 22, word: '知る (shiru / shirimasu)', translation: 'saber/conocer', examples: ['彼を知っています。(Kare wo shitte imasu.) — Lo conozco.', '知りません。(Shirimasen.) — No sé.', 'いつ知りましたか？(Itsu shirimashita ka?) — ¿Cuándo se enteró?'] },
+        { id: 'v23', num: 23, word: '分かる (wakaru / wakarimasu)', translation: 'entender', examples: ['分かりました。(Wakarimashita.) — Entendí.', '日本語が分かります。(Nihongo ga wakarimasu.) — Entiendo japonés.', 'よく分かりません。(Yoku wakarimasen.) — No entiendo bien.'] },
+        { id: 'v24', num: 24, word: '教える (oshieru / oshiemasu)', translation: 'enseñar', examples: ['日本語を教える。(Nihongo wo oshieru.) — Enseño japonés.', '道を教えてください。(Michi wo oshiete kudasai.) — Indíqueme el camino.', '先生が教えてくれました。(Sensei ga oshiete kuremashita.) — El profesor me enseñó.'] },
+        { id: 'v25', num: 25, word: '習う (narau / naraimasu)', translation: 'aprender (de alguien)', examples: ['ピアノを習う。(Piano wo narau.) — Aprendo piano.', '日本語を習っています。(Nihongo wo naratte imasu.) — Estoy aprendiendo japonés.', '母から習いました。(Haha kara naraimashita.) — Aprendí de mi mamá.'] },
+        { id: 'v26', num: 26, word: '勉強する (benkyou suru / shimasu)', translation: 'estudiar', examples: ['日本語を勉強する。(Nihongo wo benkyou suru.) — Estudio japonés.', '毎日勉強します。(Mainichi benkyou shimasu.) — Estudio todos los días.', '昨日勉強しました。(Kinou benkyou shimashita.) — Estudié ayer.'] },
+        { id: 'v27', num: 27, word: '働く (hataraku / hatarakimasu)', translation: 'trabajar', examples: ['会社で働く。(Kaisha de hataraku.) — Trabajo en una empresa.', 'どこで働いていますか？(Doko de hataraite imasu ka?) — ¿Dónde trabaja?', '5年間働きました。(Go-nen kan hatarakimashita.) — Trabajé 5 años.'] },
+        { id: 'v28', num: 28, word: '寝る (neru / nemasu)', translation: 'dormir', examples: ['早く寝る。(Hayaku neru.) — Duermo temprano.', '昨日よく寝ました。(Kinou yoku nemashita.) — Dormí bien ayer.', 'もう寝ます。(Mou nemasu.) — Ya me voy a dormir.'] },
+        { id: 'v29', num: 29, word: '起きる (okiru / okimasu)', translation: 'levantarse/despertarse', examples: ['6時に起きる。(Roku-ji ni okiru.) — Me levanto a las 6.', '早く起きてください。(Hayaku okite kudasai.) — Levántese temprano.', '今日遅く起きました。(Kyou osoku okimashita.) — Hoy me levanté tarde.'] },
+        { id: 'v30', num: 30, word: '着る (kiru / kimasu)', translation: 'vestir (parte superior)', examples: ['コートを着る。(Kōto wo kiru.) — Me pongo un abrigo.', 'シャツを着ています。(Shatsu wo kite imasu.) — Llevo puesta una camisa.', '何を着ますか？(Nani wo kimasu ka?) — ¿Qué se va a poner?'] },
+        { id: 'v31', num: 31, word: '履く (haku / hakimasu)', translation: 'vestir (parte inferior/zapatos)', examples: ['靴を履く。(Kutsu wo haku.) — Me pongo los zapatos.', 'ジーンズを履いています。(Jīnzu wo haite imasu.) — Llevo jeans.', '靴下を履きました。(Kutsushita wo hakimashita.) — Me puse las medias.'] },
+        { id: 'v32', num: 32, word: '帰る (kaeru / kaerimasu)', translation: 'volver (a casa)', examples: ['家に帰る。(Ie ni kaeru.) — Vuelvo a casa.', 'もう帰ります。(Mou kaerimasu.) — Ya me voy.', '昨日遅く帰りました。(Kinou osoku kaerimashita.) — Volví tarde ayer.'] },
+        { id: 'v33', num: 33, word: '通る (tooru / toorimasu)', translation: 'pasar (por un lugar)', examples: ['この道を通る。(Kono michi wo tooru.) — Paso por este camino.', '公園を通って行きます。(Kouen wo tootte ikimasu.) — Voy pasando por el parque.', '車が通りました。(Kuruma ga toorimashita.) — Pasó un auto.'] },
+        { id: 'v34', num: 34, word: '走る (hashiru / hashirimasu)', translation: 'correr', examples: ['毎朝走る。(Maiasa hashiru.) — Corro cada mañana.', '公園で走りました。(Kouen de hashirimashita.) — Corrí en el parque.', '電車が走っています。(Densha ga hashitte imasu.) — El tren está andando.'] },
+        { id: 'v35', num: 35, word: '歩く (aruku / arukimasu)', translation: 'caminar', examples: ['駅まで歩く。(Eki made aruku.) — Camino hasta la estación.', 'ゆっくり歩きましょう。(Yukkuri arukimashou.) — Caminemos despacio.', '昨日たくさん歩きました。(Kinou takusan arukimashita.) — Caminé mucho ayer.'] },
+        { id: 'v36', num: 36, word: '泳ぐ (oyogu / oyogimasu)', translation: 'nadar', examples: ['海で泳ぐ。(Umi de oyogu.) — Nado en el mar.', 'プールで泳ぎました。(Pūru de oyogimashita.) — Nadé en la pileta.', '泳げますか？(Oyogemasu ka?) — ¿Sabe nadar?'] },
+        { id: 'v37', num: 37, word: '飛ぶ (tobu / tobimasu)', translation: 'volar', examples: ['鳥が飛ぶ。(Tori ga tobu.) — Los pájaros vuelan.', '飛行機が飛んでいます。(Hikouki ga tonde imasu.) — El avión está volando.', '時間が飛ぶように過ぎました。(Jikan ga tobu you ni sugimashita.) — El tiempo voló.'] },
+        { id: 'v38', num: 38, word: '乗る (noru / norimasu)', translation: 'subirse (a un vehículo)', examples: ['バスに乗る。(Basu ni noru.) — Tomo el bus.', '電車に乗りました。(Densha ni norimashita.) — Tomé el tren.', 'タクシーに乗りませんか？(Takushī ni norimasen ka?) — ¿Tomamos un taxi?'] },
+        { id: 'v39', num: 39, word: '降りる (oriru / orimasu)', translation: 'bajarse (de un vehículo)', examples: ['次の駅で降りる。(Tsugi no eki de oriru.) — Me bajo en la próxima estación.', 'バスを降りました。(Basu wo orimashita.) — Me bajé del bus.', 'ここで降ります。(Koko de orimasu.) — Me bajo acá.'] },
+        { id: 'v40', num: 40, word: '開ける (akeru / akemasu)', translation: 'abrir', examples: ['ドアを開ける。(Doa wo akeru.) — Abro la puerta.', '窓を開けてください。(Mado wo akete kudasai.) — Abra la ventana.', '目を開けました。(Me wo akemashita.) — Abrí los ojos.'] },
+        { id: 'v41', num: 41, word: '閉める (shimeru / shimemasu)', translation: 'cerrar', examples: ['ドアを閉める。(Doa wo shimeru.) — Cierro la puerta.', '店を閉めました。(Mise wo shimemashita.) — Cerré la tienda.', '窓を閉めてください。(Mado wo shimete kudasai.) — Cierre la ventana.'] },
+        { id: 'v42', num: 42, word: '始める (hajimeru / hajimemasu)', translation: 'comenzar (algo)', examples: ['勉強を始める。(Benkyou wo hajimeru.) — Empiezo a estudiar.', 'いつ始めますか？(Itsu hajimemasu ka?) — ¿Cuándo empieza?', '新しい仕事を始めました。(Atarashii shigoto wo hajimemashita.) — Empecé un trabajo nuevo.'] },
+        { id: 'v43', num: 43, word: '終わる (owaru / owarimasu)', translation: 'terminar', examples: ['授業が終わる。(Jugyou ga owaru.) — La clase termina.', '仕事が終わりました。(Shigoto ga owarimashita.) — Terminé el trabajo.', '映画はいつ終わりますか？(Eiga wa itsu owarimasu ka?) — ¿Cuándo termina la peli?'] },
+        { id: 'v44', num: 44, word: '作る (tsukuru / tsukurimasu)', translation: 'hacer/crear', examples: ['料理を作る。(Ryouri wo tsukuru.) — Hago comida.', 'ケーキを作りました。(Kēki wo tsukurimashita.) — Hice una torta.', '新しい計画を作っています。(Atarashii keikaku wo tsukutte imasu.) — Estoy haciendo un plan nuevo.'] },
+        { id: 'v45', num: 45, word: '使う (tsukau / tsukaimasu)', translation: 'usar', examples: ['パソコンを使う。(Pasokon wo tsukau.) — Uso la computadora.', 'この道具を使いました。(Kono dougu wo tsukaimashita.) — Usé esta herramienta.', '日本語を使ってください。(Nihongo wo tsukatte kudasai.) — Use japonés.'] },
+        { id: 'v46', num: 46, word: '探す (sagasu / sagashimasu)', translation: 'buscar', examples: ['仕事を探す。(Shigoto wo sagasu.) — Busco trabajo.', '鍵を探しています。(Kagi wo sagashite imasu.) — Estoy buscando las llaves.', '彼を探しました。(Kare wo sagashimashita.) — Lo busqué a él.'] },
+        { id: 'v47', num: 47, word: '見つける (mitsukeru / mitsukemasu)', translation: 'encontrar', examples: ['答えを見つける。(Kotae wo mitsukeru.) — Encuentro la respuesta.', '鍵を見つけました！(Kagi wo mitsukemashita!) — ¡Encontré las llaves!', 'いい店を見つけました。(Ii mise wo mitsukemashita.) — Encontré un buen lugar.'] },
+        { id: 'v48', num: 48, word: '忘れる (wasureru / wasuremasu)', translation: 'olvidar', examples: ['名前を忘れる。(Namae wo wasureru.) — Olvido el nombre.', '傘を忘れました。(Kasa wo wasuremashita.) — Olvidé el paraguas.', '忘れないでください。(Wasurenaide kudasai.) — No se olvide.'] },
+        { id: 'v49', num: 49, word: '覚える (oboeru / oboemasu)', translation: 'recordar/memorizar', examples: ['漢字を覚える。(Kanji wo oboeru.) — Memorizo kanji.', 'この歌を覚えました。(Kono uta wo oboemashita.) — Aprendí esta canción.', '彼の顔を覚えています。(Kare no kao wo oboete imasu.) — Recuerdo su cara.'] },
+        { id: 'v50', num: 50, word: '会う (au / aimasu)', translation: 'encontrarse con', examples: ['友達に会う。(Tomodachi ni au.) — Me encuentro con un amigo.', '昨日彼に会いました。(Kinou kare ni aimashita.) — Lo vi ayer.', 'また会いましょう！(Mata aimashou!) — ¡Nos vemos!'] }
+      ]
+    },
+    {
+      id: 'verb2',
+      label: 'Verbos 51-100',
+      title: 'Verbos comunes (51-100)',
+      desc: 'Ampliación del vocabulario verbal cotidiano.',
+      words: [
+        { id: 'v51', num: 51, word: '取る (toru / torimasu)', translation: 'tomar/agarrar', examples: ['塩を取ってください。— Pase la sal.', '写真を取りました。— Tomé una foto.', '免許を取った。— Obtuve la licencia.'] },
+        { id: 'v52', num: 52, word: '渡る (wataru / watarimasu)', translation: 'cruzar', examples: ['道を渡る。— Cruzo la calle.', '橋を渡りました。— Crucé el puente.', '海を渡る。— Cruzo el mar.'] },
+        { id: 'v53', num: 53, word: '渡す (watasu / watashimasu)', translation: 'entregar', examples: ['本を渡す。— Entrego el libro.', '先生に渡しました。— Se lo entregué al profesor.', '彼にメッセージを渡してください。— Déle el mensaje.'] },
+        { id: 'v54', num: 54, word: 'もらう (morau / moraimasu)', translation: 'recibir', examples: ['プレゼントをもらう。— Recibo un regalo.', '手紙をもらいました。— Recibí una carta.', '助けてもらった。— Me ayudaron.'] },
+        { id: 'v55', num: 55, word: 'あげる (ageru / agemasu)', translation: 'dar', examples: ['友達に本をあげる。— Le doy un libro a un amigo.', '母に花をあげました。— Le di flores a mamá.', '彼に教えてあげた。— Le enseñé.'] },
+        { id: 'v56', num: 56, word: 'くれる (kureru / kuremasu)', translation: 'dar (a mí/mi grupo)', examples: ['彼が本をくれた。— Él me dio un libro.', '先生が教えてくれました。— El profesor me enseñó.', '助けてくれてありがとう。— Gracias por ayudarme.'] },
+        { id: 'v57', num: 57, word: '貸す (kasu / kashimasu)', translation: 'prestar', examples: ['本を貸す。— Presto un libro.', '友達に車を貸しました。— Le presté el auto a un amigo.', 'お金を貸してください。— Présteme plata.'] },
+        { id: 'v58', num: 58, word: '借りる (kariru / karimasu)', translation: 'pedir prestado', examples: ['本を借りる。— Pido prestado un libro.', '傘を借りました。— Pedí prestado un paraguas.', 'お金を借りた。— Pedí plata prestada.'] },
+        { id: 'v59', num: 59, word: '返す (kaesu / kaeshimasu)', translation: 'devolver', examples: ['本を返す。— Devuelvo el libro.', 'お金を返しました。— Devolví la plata.', '早く返してください。— Devuélvamelo rápido.'] },
+        { id: 'v60', num: 60, word: '送る (okuru / okurimasu)', translation: 'enviar', examples: ['メールを送る。— Envío un mail.', '手紙を送りました。— Envié una carta.', '友達を送ります。— Acompaño a un amigo.'] },
+        { id: 'v61', num: 61, word: '受ける (ukeru / ukemasu)', translation: 'recibir/tomar (examen)', examples: ['試験を受ける。— Rindo un examen.', '授業を受けました。— Asistí a la clase.', '相談を受けます。— Recibo consultas.'] },
+        { id: 'v62', num: 62, word: '払う (harau / haraimasu)', translation: 'pagar', examples: ['お金を払う。— Pago.', 'カードで払いました。— Pagué con tarjeta.', 'いくら払いますか？— ¿Cuánto paga?'] },
+        { id: 'v63', num: 63, word: '注文する (chuumon suru / shimasu)', translation: 'pedir/ordenar', examples: ['コーヒーを注文する。— Pido un café.', '料理を注文しました。— Pedí comida.', '何を注文しますか？— ¿Qué va a pedir?'] },
+        { id: 'v64', num: 64, word: '予約する (yoyaku suru / shimasu)', translation: 'reservar', examples: ['レストランを予約する。— Reservo un restaurante.', 'ホテルを予約しました。— Reservé un hotel.', '予約してください。— Reserve, por favor.'] },
+        { id: 'v65', num: 65, word: '利用する (riyou suru / shimasu)', translation: 'utilizar', examples: ['バスを利用する。— Uso el bus.', 'インターネットを利用しました。— Usé internet.', 'よく利用します。— Lo uso seguido.'] },
+        { id: 'v66', num: 66, word: '始まる (hajimaru / hajimarimasu)', translation: 'comenzar (intransitivo)', examples: ['授業が始まる。— La clase empieza.', '映画が始まりました。— La película empezó.', 'いつ始まりますか？— ¿Cuándo empieza?'] },
+        { id: 'v67', num: 67, word: '続く (tsuzuku / tsuzukimasu)', translation: 'continuar (intransitivo)', examples: ['雨が続く。— La lluvia continúa.', '会議が続きました。— La reunión se prolongó.', '問題が続いています。— Los problemas continúan.'] },
+        { id: 'v68', num: 68, word: '続ける (tsuzukeru / tsuzukemasu)', translation: 'continuar (transitivo)', examples: ['勉強を続ける。— Continúo estudiando.', '仕事を続けました。— Continué el trabajo.', '話を続けてください。— Continúe hablando.'] },
+        { id: 'v69', num: 69, word: 'やめる (yameru / yamemasu)', translation: 'dejar de hacer', examples: ['タバコをやめる。— Dejo de fumar.', '仕事をやめました。— Dejé el trabajo.', 'もうやめましょう。— Dejémoslo ya.'] },
+        { id: 'v70', num: 70, word: '止まる (tomaru / tomarimasu)', translation: 'parar (intransitivo)', examples: ['車が止まる。— El auto para.', '時計が止まりました。— El reloj se paró.', '雨が止った。— Paró la lluvia.'] },
+        { id: 'v71', num: 71, word: '止める (tomeru / tomemasu)', translation: 'parar/detener (transitivo)', examples: ['車を止める。— Paro el auto.', 'タクシーを止めました。— Paré un taxi.', '彼を止めてください。— Deténganlo.'] },
+        { id: 'v72', num: 72, word: '動く (ugoku / ugokimasu)', translation: 'moverse', examples: ['動かないで！— ¡No se mueva!', '車が動きません。— El auto no se mueve.', '人々が動いています。— La gente se mueve.'] },
+        { id: 'v73', num: 73, word: '落ちる (ochiru / ochimasu)', translation: 'caer (intransitivo)', examples: ['葉が落ちる。— Caen las hojas.', '鍵が落ちました。— Se cayeron las llaves.', '試験に落ちた。— Reprobé el examen.'] },
+        { id: 'v74', num: 74, word: '落とす (otosu / otoshimasu)', translation: 'dejar caer (transitivo)', examples: ['本を落とす。— Se me cae el libro.', '財布を落としました。— Se me cayó la billetera.', '気をつけて、落とさないで。— Cuidado, no lo dejes caer.'] },
+        { id: 'v75', num: 75, word: '上がる (agaru / agarimasu)', translation: 'subir (intransitivo)', examples: ['値段が上がる。— Sube el precio.', '気温が上がりました。— Subió la temperatura.', '階段を上がります。— Subo las escaleras.'] },
+        { id: 'v76', num: 76, word: '上げる (ageru / agemasu)', translation: 'subir/levantar (transitivo)', examples: ['手を上げる。— Levanto la mano.', '値段を上げました。— Subí el precio.', '声を上げてください。— Levante la voz.'] },
+        { id: 'v77', num: 77, word: '下がる (sagaru / sagarimasu)', translation: 'bajar (intransitivo)', examples: ['気温が下がる。— Baja la temperatura.', '値段が下がりました。— Bajó el precio.', 'レベルが下がった。— Bajó el nivel.'] },
+        { id: 'v78', num: 78, word: '下げる (sageru / sagemasu)', translation: 'bajar (transitivo)', examples: ['頭を下げる。— Bajo la cabeza.', '値段を下げました。— Bajé el precio.', '音量を下げてください。— Baje el volumen.'] },
+        { id: 'v79', num: 79, word: '出す (dasu / dashimasu)', translation: 'sacar/entregar', examples: ['ゴミを出す。— Saco la basura.', '宿題を出しました。— Entregué la tarea.', '声を出してください。— Levante la voz.'] },
+        { id: 'v80', num: 80, word: '入れる (ireru / iremasu)', translation: 'meter', examples: ['コーヒーに砂糖を入れる。— Le pongo azúcar al café.', 'かばんに本を入れました。— Metí el libro en la bolsa.', 'エアコンを入れてください。— Prenda el aire.'] },
+        { id: 'v81', num: 81, word: '置く (oku / okimasu)', translation: 'poner/colocar', examples: ['本を机に置く。— Pongo el libro en el escritorio.', 'かばんを置きました。— Dejé la bolsa.', 'ここに置いてください。— Póngalo acá.'] },
+        { id: 'v82', num: 82, word: '並ぶ (narabu / narabimasu)', translation: 'alinearse', examples: ['列に並ぶ。— Hago fila.', '2時間並びました。— Hice fila 2 horas.', '並んでください。— Fórmense.'] },
+        { id: 'v83', num: 83, word: '並べる (naraberu / narabemasu)', translation: 'alinear', examples: ['本を並べる。— Alineo los libros.', '椅子を並べました。— Alineé las sillas.', 'きれいに並べてください。— Alinee prolijamente.'] },
+        { id: 'v84', num: 84, word: '集まる (atsumaru / atsumarimasu)', translation: 'reunirse', examples: ['人が集まる。— Se reúne gente.', '皆が集まりました。— Todos se reunieron.', 'ここに集まってください。— Reúnanse acá.'] },
+        { id: 'v85', num: 85, word: '集める (atsumeru / atsumemasu)', translation: 'reunir/coleccionar', examples: ['切手を集める。— Colecciono estampillas.', '情報を集めました。— Reuní información.', 'データを集めています。— Estoy reuniendo datos.'] },
+        { id: 'v86', num: 86, word: '開く (hiraku / hirakimasu)', translation: 'abrirse/abrir (eventos)', examples: ['店が開く。— La tienda abre.', '本を開きました。— Abrí el libro.', '会議を開きます。— Abro la reunión.'] },
+        { id: 'v87', num: 87, word: '閉じる (tojiru / tojimasu)', translation: 'cerrar (libro/ojos)', examples: ['本を閉じる。— Cierro el libro.', '目を閉じました。— Cerré los ojos.', '口を閉じてください。— Cierre la boca.'] },
+        { id: 'v88', num: 88, word: '増える (fueru / fuemasu)', translation: 'aumentar (intransitivo)', examples: ['人口が増える。— Aumenta la población.', '仕事が増えました。— Aumentó el trabajo.', '問題が増えています。— Los problemas aumentan.'] },
+        { id: 'v89', num: 89, word: '減る (heru / herimasu)', translation: 'disminuir (intransitivo)', examples: ['お金が減る。— Disminuye la plata.', '人が減りました。— Disminuyó la gente.', '体重が減った。— Bajé de peso.'] },
+        { id: 'v90', num: 90, word: '変わる (kawaru / kawarimasu)', translation: 'cambiar (intransitivo)', examples: ['天気が変わる。— Cambia el clima.', '気持ちが変わりました。— Cambié de opinión.', '世界が変わっています。— El mundo está cambiando.'] },
+        { id: 'v91', num: 91, word: '変える (kaeru / kaemasu)', translation: 'cambiar (transitivo)', examples: ['名前を変える。— Cambio el nombre.', '予定を変えました。— Cambié los planes.', '色を変えてください。— Cambie el color.'] },
+        { id: 'v92', num: 92, word: '直す (naosu / naoshimasu)', translation: 'arreglar/corregir', examples: ['車を直す。— Arreglo el auto.', '間違いを直しました。— Corregí el error.', 'これを直してください。— Arrégleme esto.'] },
+        { id: 'v93', num: 93, word: '治る (naoru / naorimasu)', translation: 'sanar', examples: ['風邪が治る。— Se cura el resfrío.', '傷が治りました。— Sanó la herida.', '早く治ってください。— Que se mejore pronto.'] },
+        { id: 'v94', num: 94, word: '壊れる (kowareru / kowaremasu)', translation: 'romperse', examples: ['時計が壊れる。— Se rompe el reloj.', 'コンピュータが壊れました。— Se rompió la computadora.', '壊れやすい。— Se rompe fácil.'] },
+        { id: 'v95', num: 95, word: '壊す (kowasu / kowashimasu)', translation: 'romper', examples: ['おもちゃを壊す。— Rompo el juguete.', '機械を壊しました。— Rompí la máquina.', '壊さないでください。— No lo rompa.'] },
+        { id: 'v96', num: 96, word: '投げる (nageru / nagemasu)', translation: 'tirar/lanzar', examples: ['ボールを投げる。— Tiro la pelota.', '石を投げました。— Tiré una piedra.', 'ゴミを投げないで。— No tire basura.'] },
+        { id: 'v97', num: 97, word: '蹴る (keru / kerimasu)', translation: 'patear', examples: ['ボールを蹴る。— Pateo la pelota.', 'ドアを蹴りました。— Pateé la puerta.', '蹴らないでください。— No patee.'] },
+        { id: 'v98', num: 98, word: '触る (sawaru / sawarimasu)', translation: 'tocar', examples: ['猫に触る。— Toco el gato.', '触らないでください！— ¡No toque!', '作品に触らないで。— No toque las obras.'] },
+        { id: 'v99', num: 99, word: '押す (osu / oshimasu)', translation: 'empujar/pulsar', examples: ['ボタンを押す。— Pulso el botón.', 'ドアを押しました。— Empujé la puerta.', '押してください。— Empuje.'] },
+        { id: 'v100', num: 100, word: '引く (hiku / hikimasu)', translation: 'tirar/jalar', examples: ['ドアを引く。— Jalo la puerta.', '風邪を引きました。— Me resfrié.', '線を引いてください。— Trace una línea.'] }
+      ]
+    },
+    {
+      id: 'verb3',
+      label: 'Verbos 101-150',
+      title: 'Verbos importantes (101-150)',
+      desc: 'Emociones, relaciones, comunicación avanzada.',
+      words: [
+        { id: 'v101', num: 101, word: '投票する (touhyou suru / shimasu)', translation: 'votar', examples: ['選挙で投票する。— Voto en las elecciones.', '投票しました。— Voté.', '投票してください。— Vote, por favor.'] },
+        { id: 'v102', num: 102, word: '話し合う (hanashiau / hanashiaimasu)', translation: 'discutir/conversar', examples: ['問題を話し合う。— Discutimos el problema.', '友達と話し合いました。— Conversé con un amigo.', 'これを話し合いましょう。— Discutamos esto.'] },
+        { id: 'v103', num: 103, word: '喧嘩する (kenka suru / shimasu)', translation: 'pelearse', examples: ['友達と喧嘩する。— Me peleo con un amigo.', '昨日喧嘩しました。— Ayer me peleé.', '喧嘩しないで！— ¡No se peleen!'] },
+        { id: 'v104', num: 104, word: '仲直りする (nakanaori suru / shimasu)', translation: 'reconciliarse', examples: ['友達と仲直りする。— Me reconcilio con un amigo.', '昨日仲直りしました。— Ayer nos reconciliamos.', '仲直りしましょう。— Reconciliémonos.'] },
+        { id: 'v105', num: 105, word: '笑う (warau / waraimasu)', translation: 'reír', examples: ['よく笑う。— Río mucho.', '彼は笑いました。— Él se rió.', '笑わないで！— ¡No te rías!'] },
+        { id: 'v106', num: 106, word: '泣く (naku / nakimasu)', translation: 'llorar', examples: ['赤ちゃんが泣く。— El bebé llora.', '昨日泣きました。— Ayer lloré.', '泣かないでください。— No llore.'] },
+        { id: 'v107', num: 107, word: '怒る (okoru / okorimasu)', translation: 'enojarse', examples: ['父が怒る。— Papá se enoja.', '母が怒りました。— Mamá se enojó.', '怒らないでください。— No se enoje.'] },
+        { id: 'v108', num: 108, word: '喜ぶ (yorokobu / yorokobimasu)', translation: 'alegrarse', examples: ['友達が喜ぶ。— Mi amigo se alegra.', 'とても喜びました。— Me alegré mucho.', '皆が喜んでいます。— Todos están contentos.'] },
+        { id: 'v109', num: 109, word: '心配する (shinpai suru / shimasu)', translation: 'preocuparse', examples: ['母が心配する。— Mamá se preocupa.', '心配しました。— Me preocupé.', '心配しないで！— ¡No te preocupes!'] },
+        { id: 'v110', num: 110, word: '安心する (anshin suru / shimasu)', translation: 'tranquilizarse', examples: ['話を聞いて安心する。— Me tranquilizo al escuchar.', '安心しました。— Me tranquilicé.', 'これで安心ですね。— Con esto estamos tranquilos.'] },
+        { id: 'v111', num: 111, word: '驚く (odoroku / odorokimasu)', translation: 'sorprenderse', examples: ['ニュースに驚く。— Me sorprendo con las noticias.', 'とても驚きました。— Me sorprendí mucho.', '驚かせないで。— No me asustes.'] },
+        { id: 'v112', num: 112, word: '恥ずかしがる (hazukashigaru / hazukashigarimasu)', translation: 'avergonzarse', examples: ['恥ずかしいことを言う。— Dice cosas vergonzosas.', '彼女は恥ずかしがります。— Ella se avergüenza.', '恥ずかしくないですか？— ¿No le da vergüenza?'] },
+        { id: 'v113', num: 113, word: '疲れる (tsukareru / tsukaremasu)', translation: 'cansarse', examples: ['仕事で疲れる。— Me canso en el trabajo.', 'とても疲れました。— Me cansé mucho.', '疲れている顔ですね。— Tenés cara de cansado.'] },
+        { id: 'v114', num: 114, word: '休む (yasumu / yasumimasu)', translation: 'descansar', examples: ['少し休む。— Descanso un poco.', '昨日休みました。— Ayer descansé.', 'ゆっくり休んでください。— Descanse bien.'] },
+        { id: 'v115', num: 115, word: '急ぐ (isogu / isogimasu)', translation: 'apurarse', examples: ['学校に急ぐ。— Me apuro a la escuela.', '急ぎました。— Me apuré.', '急いでください！— ¡Apúrese!'] },
+        { id: 'v116', num: 116, word: '遅れる (okureru / okuremasu)', translation: 'atrasarse', examples: ['学校に遅れる。— Me atraso a la escuela.', '会議に遅れました。— Llegué tarde a la reunión.', '遅れてすみません。— Perdón por llegar tarde.'] },
+        { id: 'v117', num: 117, word: '間に合う (ma ni au / ma ni aimasu)', translation: 'llegar a tiempo', examples: ['電車に間に合う。— Llego a tiempo al tren.', '会議に間に合いました。— Llegué a tiempo a la reunión.', '間に合いますか？— ¿Llego a tiempo?'] },
+        { id: 'v118', num: 118, word: '過ぎる (sugiru / sugimasu)', translation: 'pasar/exceder', examples: ['時間が過ぎる。— Pasa el tiempo.', '3年が過ぎました。— Pasaron 3 años.', '食べ過ぎました。— Comí de más.'] },
+        { id: 'v119', num: 119, word: '進む (susumu / susumimasu)', translation: 'avanzar', examples: ['仕事が進む。— El trabajo avanza.', '計画が進みました。— El plan avanzó.', '前へ進みましょう。— Avancemos.'] },
+        { id: 'v120', num: 120, word: '進める (susumeru / susumemasu)', translation: 'hacer avanzar', examples: ['仕事を進める。— Hago avanzar el trabajo.', '計画を進めました。— Avancé con el plan.', '話を進めてください。— Avance con la historia.'] },
+        { id: 'v121', num: 121, word: '戻る (modoru / modorimasu)', translation: 'regresar', examples: ['家に戻る。— Regreso a casa.', 'すぐ戻ります。— Ya vuelvo.', '元の場所に戻りました。— Volví al lugar original.'] },
+        { id: 'v122', num: 122, word: '戻す (modosu / modoshimasu)', translation: 'regresar (algo)', examples: ['本を棚に戻す。— Devuelvo el libro al estante.', '元に戻しました。— Lo devolví a su lugar.', 'これを戻してください。— Devuelva esto.'] },
+        { id: 'v123', num: 123, word: '残る (nokoru / nokorimasu)', translation: 'quedar', examples: ['仕事が残る。— Queda trabajo.', '少し残りました。— Quedó un poco.', '誰が残りますか？— ¿Quién se queda?'] },
+        { id: 'v124', num: 124, word: '残す (nokosu / nokoshimasu)', translation: 'dejar (algo)', examples: ['食べ物を残す。— Dejo comida.', 'メッセージを残しました。— Dejé un mensaje.', '残さないで全部食べて。— Cométe todo, no dejes nada.'] },
+        { id: 'v125', num: 125, word: '違う (chigau / chigaimasu)', translation: 'diferir/estar mal', examples: ['答えが違う。— La respuesta está mal.', 'いいえ、違います。— No, está mal.', 'これは違うものです。— Esto es algo diferente.'] },
+        { id: 'v126', num: 126, word: '似る (niru / nimasu)', translation: 'parecerse', examples: ['父に似る。— Me parezco a papá.', '母に似ています。— Me parezco a mamá.', '姉妹は似ていますね。— Las hermanas se parecen.'] },
+        { id: 'v127', num: 127, word: '比べる (kuraberu / kurabemasu)', translation: 'comparar', examples: ['値段を比べる。— Comparo precios.', '昨日と比べました。— Comparé con ayer.', 'AとBを比べてください。— Compare A y B.'] },
+        { id: 'v128', num: 128, word: '選ぶ (erabu / erabimasu)', translation: 'elegir', examples: ['色を選ぶ。— Elijo el color.', 'これを選びました。— Elegí esto.', '好きなのを選んでください。— Elegí el que te guste.'] },
+        { id: 'v129', num: 129, word: '決める (kimeru / kimemasu)', translation: 'decidir', examples: ['予定を決める。— Decido el plan.', 'もう決めました。— Ya decidí.', '自分で決めてください。— Decidí vos mismo.'] },
+        { id: 'v130', num: 130, word: '決まる (kimaru / kimarimasu)', translation: 'decidirse (intransitivo)', examples: ['日が決まる。— Se decide la fecha.', '予定が決まりました。— Se decidieron los planes.', 'まだ決まっていません。— Todavía no se decidió.'] },
+        { id: 'v131', num: 131, word: '試す (tamesu / tameshimasu)', translation: 'probar/intentar', examples: ['新しい料理を試す。— Pruebo una comida nueva.', '試してみました。— Lo probé.', 'まず試してください。— Primero pruebe.'] },
+        { id: 'v132', num: 132, word: '確認する (kakunin suru / shimasu)', translation: 'confirmar/verificar', examples: ['予約を確認する。— Confirmo la reserva.', 'メールを確認しました。— Verifiqué el mail.', '確認してください。— Verifique, por favor.'] },
+        { id: 'v133', num: 133, word: '調べる (shiraberu / shirabemasu)', translation: 'investigar', examples: ['言葉を調べる。— Investigó la palabra.', 'インターネットで調べました。— Lo busqué en internet.', '調べてみます。— Voy a investigar.'] },
+        { id: 'v134', num: 134, word: '説明する (setsumei suru / shimasu)', translation: 'explicar', examples: ['問題を説明する。— Explico el problema.', '先生が説明しました。— El profesor explicó.', 'もう一度説明してください。— Explique de nuevo.'] },
+        { id: 'v135', num: 135, word: '紹介する (shoukai suru / shimasu)', translation: 'presentar', examples: ['友達を紹介する。— Presento a un amigo.', '両親に紹介しました。— Lo presenté a mis padres.', '自己紹介してください。— Preséntese.'] },
+        { id: 'v136', num: 136, word: '招待する (shoutai suru / shimasu)', translation: 'invitar', examples: ['パーティーに招待する。— Invito a la fiesta.', '友達を招待しました。— Invité a amigos.', '皆を招待しましょう。— Invitemos a todos.'] },
+        { id: 'v137', num: 137, word: '約束する (yakusoku suru / shimasu)', translation: 'prometer', examples: ['約束を守る。— Cumplo la promesa.', '約束しました。— Prometí.', '約束してください。— Prometa.'] },
+        { id: 'v138', num: 138, word: '守る (mamoru / mamorimasu)', translation: 'proteger/cumplir', examples: ['約束を守る。— Cumplo la promesa.', '家族を守りました。— Protegí a mi familia.', 'ルールを守ってください。— Cumpla las reglas.'] },
+        { id: 'v139', num: 139, word: '信じる (shinjiru / shinjimasu)', translation: 'creer', examples: ['友達を信じる。— Creo en mis amigos.', '彼を信じました。— Le creí.', '信じてください。— Créame.'] },
+        { id: 'v140', num: 140, word: '疑う (utagau / utagaimasu)', translation: 'dudar/sospechar', examples: ['彼の話を疑う。— Dudo de su historia.', '誰も疑いませんでした。— Nadie sospechó.', '疑わないで。— No dudes.'] },
+        { id: 'v141', num: 141, word: '嘘をつく (uso wo tsuku / tsukimasu)', translation: 'mentir', examples: ['嘘をついた。— Mentí.', '嘘をつかないで！— ¡No mientas!', '彼は嘘をつきました。— Él mintió.'] },
+        { id: 'v142', num: 142, word: '騙す (damasu / damashimasu)', translation: 'engañar', examples: ['人を騙す。— Engaño a la gente.', '騙されました！— ¡Me engañaron!', '騙さないでください。— No me engañe.'] },
+        { id: 'v143', num: 143, word: '助ける (tasukeru / tasukemasu)', translation: 'ayudar/salvar', examples: ['友達を助ける。— Ayudo a un amigo.', '助けてくれました！— ¡Me ayudó!', '助けてください！— ¡Ayúdeme!'] },
+        { id: 'v145', num: 145, word: '攻める (semeru / semasu)', translation: 'atacar', examples: ['敵を攻める。— Ataco al enemigo.', 'チームが攻めました。— El equipo atacó.', '攻めるべきです。— Deberíamos atacar.'] },
+        { id: 'v146', num: 146, word: '戦う (tatakau / tatakaimasu)', translation: 'luchar', examples: ['敵と戦う。— Lucho contra el enemigo.', '最後まで戦いました。— Luché hasta el final.', '戦わないで！— ¡No peleen!'] },
+        { id: 'v147', num: 147, word: '勝つ (katsu / kachimasu)', translation: 'ganar', examples: ['試合に勝つ。— Gano el partido.', '昨日勝ちました。— Ayer ganamos.', '絶対勝ちます！— ¡Vamos a ganar!'] },
+        { id: 'v148', num: 148, word: '負ける (makeru / makemasu)', translation: 'perder', examples: ['試合に負ける。— Pierdo el partido.', '昨日負けました。— Ayer perdimos.', '負けないでください！— ¡No pierdan!'] },
+        { id: 'v149', num: 149, word: '終わらせる (owaraseru / owaraemasu)', translation: 'terminar (transitivo)', examples: ['仕事を終わらせる。— Termino el trabajo.', '早く終わらせましょう。— Terminemos rápido.', 'これを終わらせてください。— Termine esto.'] },
+        { id: 'v150', num: 150, word: '急がせる (isogaseru / isogasemasu)', translation: 'apurar (a alguien)', examples: ['子供を急がせる。— Apuro a los chicos.', '急がせないでください。— No me apures.', '時間が急がせます。— El tiempo apremia.'] }
+      ]
+    },
+    {
+      id: 'verb4',
+      label: 'Verbos 151-200',
+      title: 'Verbos avanzados (151-200)',
+      desc: 'Comunicación avanzada, vida cotidiana, estados.',
+      words: [
+        { id: 'v152', num: 152, word: '喋る (shaberu / shaberimasu)', translation: 'charlar', examples: ['友達と喋る。— Charlo con amigos.', 'ずっと喋っていました。— Estuve charlando todo el tiempo.', '喋りすぎですよ！— ¡Hablás demasiado!'] },
+        { id: 'v153', num: 153, word: '答える (kotaeru / kotaemasu)', translation: 'responder', examples: ['質問に答える。— Respondo la pregunta.', '答えました。— Respondí.', '答えてください。— Responda.'] },
+        { id: 'v154', num: 154, word: '質問する (shitsumon suru / shimasu)', translation: 'preguntar', examples: ['先生に質問する。— Le pregunto al profesor.', '質問しました。— Pregunté.', '質問があります。— Tengo una pregunta.'] },
+        { id: 'v155', num: 155, word: '頼む (tanomu / tanomimasu)', translation: 'pedir (favor)', examples: ['助けを頼む。— Pido ayuda.', 'コーヒーを頼みました。— Pedí un café.', '頼みがあります。— Tengo un favor que pedir.'] },
+        { id: 'v156', num: 156, word: 'お願いする (onegai suru / shimasu)', translation: 'pedir (formal)', examples: ['これをお願いする。— Le pido esto.', 'よろしくお願いします。— Por favor, se lo encargo.', 'お願いがあります。— Tengo un pedido.'] },
+        { id: 'v157', num: 157, word: '命令する (meirei suru / shimasu)', translation: 'ordenar', examples: ['部下に命令する。— Le doy órdenes al subordinado.', '父が命令しました。— Papá ordenó.', '命令しないでください。— No me dé órdenes.'] },
+        { id: 'v158', num: 158, word: '許す (yurusu / yurushimasu)', translation: 'perdonar', examples: ['友達を許す。— Perdono a un amigo.', '許してください。— Perdóneme.', 'もう許しました。— Ya lo perdoné.'] },
+        { id: 'v159', num: 159, word: '謝る (ayamaru / ayamarimasu)', translation: 'disculparse', examples: ['友達に謝る。— Me disculpo con un amigo.', '謝りました。— Me disculpé.', '謝らないで、大丈夫です。— No te disculpes, está bien.'] },
+        { id: 'v160', num: 160, word: '感謝する (kansha suru / shimasu)', translation: 'agradecer', examples: ['助けに感謝する。— Agradezco la ayuda.', 'とても感謝しています。— Estoy muy agradecido.', '感謝の気持ちを伝える。— Transmito mi gratitud.'] },
+        { id: 'v161', num: 161, word: '褒める (homeru / homemasu)', translation: 'elogiar', examples: ['子供を褒める。— Elogio al chico.', '先生が褒めました。— El profesor elogió.', '褒めてくれてありがとう。— Gracias por el elogio.'] },
+        { id: 'v162', num: 162, word: '叱る (shikaru / shikarimasu)', translation: 'regañar', examples: ['子供を叱る。— Regaño al chico.', '母に叱られました。— Mamá me regañó.', '叱らないでください。— No me regañe.'] },
+        { id: 'v163', num: 163, word: '注意する (chuui suru / shimasu)', translation: 'advertir/tener cuidado', examples: ['車に注意する。— Cuidado con los autos.', '先生が注意しました。— El profesor advirtió.', '注意してください。— Tenga cuidado.'] },
+        { id: 'v164', num: 164, word: '気をつける (ki wo tsukeru / tsukemasu)', translation: 'tener cuidado', examples: ['道に気をつける。— Cuidado en el camino.', '気をつけて行ってきます。— Voy con cuidado.', '風邪に気をつけてください。— Cuídese del resfrío.'] },
+        { id: 'v165', num: 165, word: '我慢する (gaman suru / shimasu)', translation: 'aguantar', examples: ['痛みを我慢する。— Aguanto el dolor.', '我慢しました。— Aguanté.', 'もう我慢できません。— Ya no aguanto más.'] },
+        { id: 'v166', num: 166, word: '頑張る (ganbaru / ganbarimasu)', translation: 'esforzarse', examples: ['試験で頑張る。— Me esfuerzo en el examen.', '昨日頑張りました。— Ayer me esforcé.', '頑張ってください！— ¡Fuerza!'] },
+        { id: 'v167', num: 167, word: '諦める (akirameru / akiramemasu)', translation: 'rendirse', examples: ['夢を諦める。— Abandono el sueño.', 'もう諦めました。— Ya me rendí.', '諦めないでください！— ¡No te rindas!'] },
+        { id: 'v169', num: 169, word: '慣れる (nareru / naremasu)', translation: 'acostumbrarse', examples: ['新しい仕事に慣れる。— Me acostumbro al trabajo nuevo.', 'もう慣れました。— Ya me acostumbré.', '時間がかかるけど慣れます。— Lleva tiempo pero te acostumbrás.'] },
+        { id: 'v170', num: 170, word: '困る (komaru / komarimasu)', translation: 'tener problemas', examples: ['お金に困る。— Tengo problemas de plata.', 'とても困りました。— Estuve muy complicado.', '困った時は連絡してください。— Avisame si tenés problemas.'] },
+        { id: 'v171', num: 171, word: '助かる (tasukaru / tasukarimasu)', translation: 'salvarse/ser de ayuda', examples: ['おかげで助かる。— Gracias a vos me salvo.', '本当に助かりました！— ¡Me salvaste!', 'これで助かります。— Con esto me alcanza.'] },
+        { id: 'v172', num: 172, word: '楽しむ (tanoshimu / tanoshimimasu)', translation: 'disfrutar', examples: ['旅行を楽しむ。— Disfruto el viaje.', 'パーティーを楽しみました。— Disfruté la fiesta.', '楽しんでください！— ¡Disfruten!'] },
+        { id: 'v173', num: 173, word: '嫌う (kirau / kiraimasu)', translation: 'odiar', examples: ['彼を嫌う。— Lo odio.', '昔は嫌っていました。— Antes lo odiaba.', '嫌わないでください。— No me odies.'] },
+        { id: 'v174', num: 174, word: '好む (konomu / konomimasu)', translation: 'preferir (formal)', examples: ['静かな場所を好む。— Prefiero lugares tranquilos.', '彼女は赤を好みます。— Ella prefiere el rojo.', 'どちらを好みますか？— ¿Cuál prefiere?'] },
+        { id: 'v175', num: 175, word: '願う (negau / negaimasu)', translation: 'desear', examples: ['幸せを願う。— Deseo la felicidad.', '成功を願いました。— Deseé el éxito.', '皆さんの幸せを願っています。— Les deseo felicidad a todos.'] },
+        { id: 'v176', num: 176, word: '望む (nozomu / nozomimasu)', translation: 'desear/esperar', examples: ['平和を望む。— Deseo la paz.', '結果を望んでいます。— Espero el resultado.', '皆が望んでいることです。— Es lo que todos desean.'] },
+        { id: 'v177', num: 177, word: '期待する (kitai suru / shimasu)', translation: 'esperar (con expectativa)', examples: ['結果を期待する。— Espero el resultado.', '期待しています。— Tengo expectativas.', 'あまり期待しないで。— No esperes mucho.'] },
+        { id: 'v178', num: 178, word: '想像する (souzou suru / shimasu)', translation: 'imaginar', examples: ['未来を想像する。— Imagino el futuro.', '想像できません。— No puedo imaginarlo.', '想像してみてください。— Intente imaginarlo.'] },
+        { id: 'v179', num: 179, word: '夢を見る (yume wo miru / mimasu)', translation: 'soñar', examples: ['昨夜変な夢を見た。— Anoche tuve un sueño raro.', 'いい夢を見ました。— Tuve un lindo sueño.', '夢を見ていました。— Estaba soñando.'] },
+        { id: 'v180', num: 180, word: '寝坊する (nebou suru / shimasu)', translation: 'quedarse dormido (tarde)', examples: ['今日寝坊する。— Hoy me quedo dormido.', '昨日寝坊しました！— ¡Ayer me quedé dormido!', '寝坊しないでください。— No te quedes dormido.'] },
+        { id: 'v181', num: 181, word: '暮らす (kurasu / kurashimasu)', translation: 'vivir (cotidianamente)', examples: ['日本で暮らす。— Vivo en Japón.', '田舎で暮らしました。— Viví en el campo.', '一緒に暮らしましょう。— Vivamos juntos.'] },
+        { id: 'v182', num: 182, word: '住む (sumu / sumimasu)', translation: 'residir/vivir (en un lugar)', examples: ['東京に住む。— Vivo en Tokio.', '5年間ここに住んでいます。— Vivo acá hace 5 años.', 'どこに住んでいますか？— ¿Dónde vive?'] },
+        { id: 'v183', num: 183, word: '引っ越す (hikkosu / hikkoshimasu)', translation: 'mudarse', examples: ['東京に引っ越す。— Me mudo a Tokio.', '先月引っ越しました。— Me mudé el mes pasado.', 'いつ引っ越しますか？— ¿Cuándo se muda?'] },
+        { id: 'v184', num: 184, word: '旅行する (ryokou suru / shimasu)', translation: 'viajar', examples: ['日本を旅行する。— Viajo por Japón.', '先月旅行しました。— Viajé el mes pasado.', '来年旅行する予定です。— Planeo viajar el año que viene.'] },
+        { id: 'v185', num: 185, word: '出発する (shuppatsu suru / shimasu)', translation: 'partir/salir (formal)', examples: ['朝9時に出発する。— Salgo a las 9.', 'もう出発しました。— Ya salimos.', 'いつ出発しますか？— ¿Cuándo sale?'] },
+        { id: 'v186', num: 186, word: '到着する (touchaku suru / shimasu)', translation: 'llegar (formal)', examples: ['駅に到着する。— Llego a la estación.', '無事に到着しました。— Llegué sano y salvo.', '何時に到着しますか？— ¿A qué hora llega?'] },
+        { id: 'v187', num: 187, word: '案内する (annai suru / shimasu)', translation: 'guiar/mostrar', examples: ['友達を案内する。— Guío a un amigo.', '町を案内しました。— Mostré la ciudad.', '案内してください。— Guíeme.'] },
+        { id: 'v188', num: 188, word: '道に迷う (michi ni mayou / mayoimasu)', translation: 'perderse', examples: ['森で道に迷う。— Me pierdo en el bosque.', '道に迷いました。— Me perdí.', '道に迷わないでください。— No se pierda.'] },
+        { id: 'v189', num: 189, word: '怪我する (kega suru / shimasu)', translation: 'lastimarse', examples: ['スポーツで怪我する。— Me lastimo haciendo deporte.', '昨日怪我しました。— Ayer me lastimé.', '怪我しないでください。— No se lastime.'] },
+        { id: 'v190', num: 190, word: '病気になる (byouki ni naru / narimasu)', translation: 'enfermarse', examples: ['急に病気になる。— Me enfermo de repente.', '母が病気になりました。— Mamá se enfermó.', '病気にならないように気をつけて。— Cuidate de no enfermarte.'] },
+        { id: 'v191', num: 191, word: '風邪を引く (kaze wo hiku / hikimasu)', translation: 'resfriarse', examples: ['寒くて風邪を引く。— Me resfrío con el frío.', '風邪を引きました。— Me resfrié.', '風邪を引かないで。— No te resfríes.'] },
+        { id: 'v192', num: 192, word: '注射する (chuusha suru / shimasu)', translation: 'inyectar', examples: ['病院で注射する。— Me inyecto en el hospital.', '昨日注射しました。— Ayer me inyectaron.', '注射が怖いです。— Tengo miedo a las inyecciones.'] },
+        { id: 'v193', num: 193, word: '治療する (chiryou suru / shimasu)', translation: 'tratar/curar', examples: ['病気を治療する。— Trato la enfermedad.', '医者が治療しました。— El médico trató.', '治療を続けてください。— Continúe el tratamiento.'] },
+        { id: 'v194', num: 194, word: '試験を受ける (shiken wo ukeru / ukemasu)', translation: 'rendir un examen', examples: ['来週試験を受ける。— Rindo examen la semana que viene.', '昨日試験を受けました。— Ayer rendí.', '試験を受けるつもりです。— Pienso rendir el examen.'] },
+        { id: 'v195', num: 195, word: '卒業する (sotsugyou suru / shimasu)', translation: 'graduarse', examples: ['大学を卒業する。— Me gradúo de la universidad.', '去年卒業しました。— Me gradué el año pasado.', 'いつ卒業しますか？— ¿Cuándo se gradúa?'] },
+        { id: 'v196', num: 196, word: '入学する (nyuugaku suru / shimasu)', translation: 'ingresar (escuela)', examples: ['大学に入学する。— Ingreso a la universidad.', '4月に入学しました。— Ingresé en abril.', '入学おめでとう！— ¡Felicitaciones por el ingreso!'] },
+        { id: 'v197', num: 197, word: '就職する (shuushoku suru / shimasu)', translation: 'conseguir empleo', examples: ['会社に就職する。— Consigo empleo en una empresa.', '先月就職しました。— Conseguí empleo el mes pasado.', 'いつ就職しますか？— ¿Cuándo empezás a trabajar?'] },
+        { id: 'v198', num: 198, word: '退職する (taishoku suru / shimasu)', translation: 'jubilarse/renunciar', examples: ['会社を退職する。— Renuncio a la empresa.', '先月退職しました。— Renuncié el mes pasado.', 'いつ退職しますか？— ¿Cuándo renuncia?'] },
+        { id: 'v199', num: 199, word: '結婚する (kekkon suru / shimasu)', translation: 'casarse', examples: ['彼と結婚する。— Me caso con él.', '3年前に結婚しました。— Me casé hace 3 años.', '結婚しますか？— ¿Se casa?'] },
+        { id: 'v200', num: 200, word: '離婚する (rikon suru / shimasu)', translation: 'divorciarse', examples: ['夫と離婚する。— Me divorcio de mi esposo.', '去年離婚しました。— Me divorcié el año pasado.', '離婚を考えています。— Estoy pensando en divorciarme.'] }
+      ]
+    },
+    {
+      id: 'adv',
+      label: 'Adverbios',
+      title: '50 Adverbios más importantes',
+      desc: 'Adverbios japoneses con romaji y uso.',
+      words: [
+        { id: 'a1', num: 1, word: 'とても (totemo)', translation: 'muy', examples: ['とても寒い。— Hace mucho frío.', 'とても良いです。— Muy bueno.', 'とても疲れました。— Me cansé mucho.'] },
+        { id: 'a2', num: 2, word: 'すごく (sugoku)', translation: 'muy/súper (casual)', examples: ['すごく面白い！— ¡Súper interesante!', 'すごく忙しい。— Muy ocupado.', 'すごく感謝しています。— Muy agradecido.'] },
+        { id: 'a3', num: 3, word: 'あまり (amari)', translation: 'no muy (con negativo)', examples: ['あまり好きじゃない。— No me gusta mucho.', 'あまり食べません。— No como mucho.', 'あまり寒くないです。— No hace mucho frío.'] },
+        { id: 'a4', num: 4, word: '少し (sukoshi)', translation: 'un poco', examples: ['少し疲れた。— Estoy un poco cansado.', '少し待ってください。— Espere un poco.', '少しだけ。— Solo un poco.'] },
+        { id: 'a5', num: 5, word: 'ちょっと (chotto)', translation: 'un poco (casual)', examples: ['ちょっと待って！— ¡Esperá un poco!', 'ちょっと寒いね。— Hace un poco de frío.', 'ちょっと違います。— Es un poco diferente.'] },
+        { id: 'a6', num: 6, word: 'たくさん (takusan)', translation: 'mucho', examples: ['たくさん食べた。— Comí mucho.', '本がたくさんあります。— Hay muchos libros.', 'たくさん勉強しました。— Estudié mucho.'] },
+        { id: 'a7', num: 7, word: 'もっと (motto)', translation: 'más', examples: ['もっと欲しい。— Quiero más.', 'もっと勉強してください。— Estudie más.', 'もっと大きいです。— Es más grande.'] },
+        { id: 'a8', num: 8, word: '全部 (zenbu)', translation: 'todo', examples: ['全部食べた。— Comí todo.', '全部分かりました。— Entendí todo.', '全部でいくらですか？— ¿Cuánto es en total?'] },
+        { id: 'a9', num: 9, word: '半分 (hanbun)', translation: 'la mitad', examples: ['半分食べた。— Comí la mitad.', '半分しかありません。— Solo hay la mitad.', '半分こにしましょう。— Dividámoslo en dos.'] },
+        { id: 'a10', num: 10, word: '全然 (zenzen)', translation: 'para nada (con negativo)', examples: ['全然分からない。— No entiendo nada.', '全然大丈夫です。— Está todo bien.', '全然問題ありません。— No hay ningún problema.'] },
+        { id: 'a11', num: 11, word: 'いつも (itsumo)', translation: 'siempre', examples: ['いつも遅刻する。— Siempre llego tarde.', 'いつもありがとう。— Gracias siempre.', 'いつも忙しいです。— Siempre estoy ocupado.'] },
+        { id: 'a12', num: 12, word: 'よく (yoku)', translation: 'a menudo/bien', examples: ['よく会う。— Nos vemos seguido.', 'よく寝た。— Dormí bien.', 'よくできました！— ¡Bien hecho!'] },
+        { id: 'a13', num: 13, word: '時々 (tokidoki)', translation: 'a veces', examples: ['時々映画を見る。— A veces veo pelis.', '時々遊びに来ます。— A veces vengo a jugar.', '時々思い出します。— A veces me acuerdo.'] },
+        { id: 'a14', num: 14, word: 'たまに (tama ni)', translation: 'ocasionalmente', examples: ['たまに飲みに行く。— A veces salgo a tomar.', 'たまに会います。— Nos vemos de vez en cuando.', 'たまに連絡してね。— Escribime de vez en cuando.'] },
+        { id: 'a17', num: 17, word: 'ほとんど (hotondo)', translation: 'casi/casi siempre', examples: ['ほとんど終わった。— Casi terminé.', 'ほとんど分かりません。— Casi no entiendo.', 'ほとんどの人が来ました。— Vino casi toda la gente.'] },
+        { id: 'a18', num: 18, word: 'ずっと (zutto)', translation: 'todo el tiempo/desde hace mucho', examples: ['ずっと待っていた。— Estuve esperando todo el tiempo.', 'ずっと前から知っています。— Lo sé desde hace mucho.', 'ずっと一緒にいたい。— Quiero estar siempre juntos.'] },
+        { id: 'a19', num: 19, word: 'しばらく (shibaraku)', translation: 'un rato', examples: ['しばらく休む。— Descanso un rato.', 'しばらく会っていません。— Hace rato que no nos vemos.', 'しばらくお待ちください。— Espere un momento.'] },
+        { id: 'a20', num: 20, word: 'すぐ (sugu)', translation: 'enseguida', examples: ['すぐ行く。— Ya voy.', 'すぐ戻ります。— Ya vuelvo.', 'すぐ近くです。— Está muy cerca.'] },
+        { id: 'a21', num: 21, word: 'もうすぐ (mou sugu)', translation: 'pronto', examples: ['もうすぐ着く。— Ya casi llego.', 'もうすぐ夏ですね。— Ya viene el verano.', 'もうすぐ終わります。— Ya casi termina.'] },
+        { id: 'a22', num: 22, word: 'まだ (mada)', translation: 'todavía', examples: ['まだ来ない。— Todavía no vino.', 'まだ食べていません。— Todavía no comí.', 'まだ早いです。— Es muy temprano todavía.'] },
+        { id: 'a23', num: 23, word: 'もう (mou)', translation: 'ya', examples: ['もう食べた。— Ya comí.', 'もう寝ます。— Ya me voy a dormir.', 'もう遅いです。— Ya es tarde.'] },
+        { id: 'a24', num: 24, word: '早く (hayaku)', translation: 'temprano/rápido', examples: ['早く起きる。— Me levanto temprano.', '早く来てください！— ¡Vení rápido!', '早く終わりました。— Terminé temprano.'] },
+        { id: 'a25', num: 25, word: '遅く (osoku)', translation: 'tarde/lento', examples: ['遅く寝る。— Me acuesto tarde.', '遅くなりました。— Se hizo tarde.', '遅く来ました。— Vine tarde.'] },
+        { id: 'a26', num: 26, word: '速く (hayaku)', translation: 'rápido (de velocidad)', examples: ['速く走る。— Corro rápido.', 'もっと速く！— ¡Más rápido!', '速く話さないで。— No hables tan rápido.'] },
+        { id: 'a27', num: 27, word: 'ゆっくり (yukkuri)', translation: 'despacio', examples: ['ゆっくり話す。— Hablo despacio.', 'ゆっくり休んでください。— Descanse tranquilo.', 'ゆっくり食べましょう。— Comamos despacio.'] },
+        { id: 'a28', num: 28, word: 'ちょうど (choudo)', translation: 'justo/exactamente', examples: ['ちょうど3時です。— Son las 3 en punto.', 'ちょうど良い！— ¡Justo lo que necesitaba!', 'ちょうど着きました。— Acabo de llegar.'] },
+        { id: 'a29', num: 29, word: 'やっと (yatto)', translation: 'al fin', examples: ['やっと着いた！— ¡Al fin llegué!', 'やっと分かった。— Al fin entendí.', 'やっと休めます。— Al fin puedo descansar.'] },
+        { id: 'a30', num: 30, word: '急に (kyuu ni)', translation: 'repentinamente', examples: ['急に雨が降る。— Llueve de repente.', '急に来ました。— Vino de repente.', '急に泣き出した。— Se puso a llorar de repente.'] },
+        { id: 'a31', num: 31, word: '突然 (totsuzen)', translation: 'de repente', examples: ['突然電話が鳴った。— Sonó el teléfono de repente.', '突然倒れました。— Se desmayó de repente.', '突然のことで驚きました。— Me sorprendió lo repentino.'] },
+        { id: 'a33', num: 33, word: '簡単に (kantan ni)', translation: 'fácilmente', examples: ['簡単に作れる。— Se hace fácil.', '簡単に説明しました。— Lo expliqué fácil.', '簡単にできます。— Se puede hacer fácil.'] },
+        { id: 'a34', num: 34, word: '難しく (muzukashiku)', translation: 'difícilmente', examples: ['難しく考えないで。— No lo pienses tan difícil.', '難しくなりました。— Se puso difícil.', '難しく話さないで。— No hables tan complicado.'] },
+        { id: 'a35', num: 35, word: '上手に (jouzu ni)', translation: 'hábilmente', examples: ['上手に料理する。— Cocina bien.', '上手に話します。— Habla bien.', '上手にできました。— Salió bien.'] },
+        { id: 'a36', num: 36, word: '下手に (heta ni)', translation: 'torpemente', examples: ['下手に歌う。— Canto mal.', '下手にやらないで。— No lo hagas torpemente.', '下手に動かないで。— No te muevas torpemente.'] },
+        { id: 'a37', num: 37, word: '一緒に (issho ni)', translation: 'juntos', examples: ['一緒に行く。— Vamos juntos.', '一緒に食べましょう。— Comamos juntos.', '一緒に住んでいます。— Vivimos juntos.'] },
+        { id: 'a38', num: 38, word: '一人で (hitori de)', translation: 'solo', examples: ['一人で行く。— Voy solo.', '一人で住んでいます。— Vivo solo.', '一人で食べました。— Comí solo.'] },
+        { id: 'a39', num: 39, word: '別々に (betsubetsu ni)', translation: 'separadamente', examples: ['別々に払う。— Pagamos separados.', '別々に行きました。— Fuimos separados.', '別々にしてください。— Sepárenlo.'] },
+        { id: 'a40', num: 40, word: '必ず (kanarazu)', translation: 'sin falta', examples: ['必ず来ます。— Vengo sin falta.', '必ず連絡してください。— Avisame sin falta.', '必ず合格します。— Apruebo seguro.'] },
+        { id: 'a41', num: 41, word: 'きっと (kitto)', translation: 'seguramente', examples: ['きっと大丈夫。— Seguro que está bien.', 'きっと来ます。— Seguro que viene.', 'きっと喜びます。— Seguro que se alegra.'] },
+        { id: 'a42', num: 42, word: 'たぶん (tabun)', translation: 'quizás', examples: ['たぶん行く。— Quizás voy.', 'たぶん知りません。— Quizás no sabe.', 'たぶん遅れます。— Quizás llego tarde.'] },
+        { id: 'a43', num: 43, word: 'もしかして (moshikashite)', translation: 'quizás/por casualidad', examples: ['もしかして田中さん？— ¿Será Tanaka-san?', 'もしかして知っていますか？— ¿Lo sabrá por casualidad?', 'もしかして雨かも。— Quizás llueva.'] },
+        { id: 'a44', num: 44, word: '本当に (hontou ni)', translation: 'realmente', examples: ['本当にありがとう。— Muchas gracias de verdad.', '本当に好きです。— Me gusta de verdad.', '本当に大変でした。— Fue muy difícil de verdad.'] },
+        { id: 'a45', num: 45, word: '実は (jitsu wa)', translation: 'en realidad', examples: ['実は知らなかった。— En realidad no sabía.', '実は問題があります。— En realidad hay un problema.', '実は彼の友達です。— En realidad soy su amigo.'] },
+        { id: 'a46', num: 46, word: 'やはり/やっぱり (yahari/yappari)', translation: 'como pensaba', examples: ['やはりそうですね。— Tal como pensaba.', 'やっぱり来ませんでした。— Al final no vino.', 'やっぱりこれがいい。— Al final este es mejor.'] },
+        { id: 'a47', num: 47, word: 'もちろん (mochiron)', translation: 'por supuesto', examples: ['もちろんいいですよ。— ¡Por supuesto!', 'もちろん知っています。— Obvio que sé.', 'もちろん行きます！— ¡Obvio que voy!'] },
+        { id: 'a48', num: 48, word: '特に (toku ni)', translation: 'especialmente', examples: ['特に好きです。— Me gusta especialmente.', '特に問題ありません。— No hay problema en especial.', '特に何もありません。— Nada en especial.'] },
+        { id: 'a49', num: 49, word: '例えば (tatoeba)', translation: 'por ejemplo', examples: ['例えば、寿司とか。— Por ejemplo, sushi.', '例えばこの問題。— Por ejemplo, este problema.', '例えばどう？— ¿Por ejemplo cómo?'] },
+        { id: 'a50', num: 50, word: 'ちなみに (chinami ni)', translation: 'por cierto/dicho sea de paso', examples: ['ちなみに、私は学生です。— Por cierto, soy estudiante.', 'ちなみに今何時？— Por cierto, ¿qué hora es?', 'ちなみに、これは何ですか？— Por cierto, ¿qué es esto?'] }
+      ]
+    },
+    {
+      id: 'conn',
+      label: 'Conectores',
+      title: '50 Conectores más importantes',
+      desc: 'En japonés muchos conectores van al inicio de la oración siguiente o se forman con la て-form.',
+      words: [
+        { id: 'c1', num: 1, word: 'そして (soshite)', translation: 'y entonces', examples: ['勉強して、そして寝た。— Estudié y después me dormí.'] },
+        { id: 'c2', num: 2, word: 'それから (sorekara)', translation: 'luego', examples: ['まずシャワー、それから朝ご飯。— Primero ducha, luego desayuno.'] },
+        { id: 'c3', num: 3, word: 'でも (demo)', translation: 'pero (casual)', examples: ['疲れた。でも頑張る。— Estoy cansado. Pero me esfuerzo.'] },
+        { id: 'c4', num: 4, word: 'しかし (shikashi)', translation: 'pero (formal)', examples: ['難しい。しかし、できる。— Es difícil. Pero se puede.'] },
+        { id: 'c5', num: 5, word: 'けど/けれども (kedo/keredomo)', translation: 'pero', examples: ['行きたいけど、時間がない。— Quiero ir, pero no tengo tiempo.'] },
+        { id: 'c6', num: 6, word: 'が (ga)', translation: 'pero (al unir oraciones)', examples: ['寒いですが、外に出ます。— Hace frío, pero salgo.'] },
+        { id: 'c7', num: 7, word: 'だから (dakara)', translation: 'entonces (casual)', examples: ['雨だから、家にいる。— Llueve, entonces me quedo en casa.'] },
+        { id: 'c8', num: 8, word: 'ですから (desukara)', translation: 'entonces (formal)', examples: ['忙しいですから、後で。— Estoy ocupado, entonces después.'] },
+        { id: 'c9', num: 9, word: 'それで (sorede)', translation: 'entonces/y entonces', examples: ['疲れた。それで早く寝た。— Estaba cansado. Entonces me dormí temprano.'] },
+        { id: 'c10', num: 10, word: 'なぜなら (nazenara)', translation: 'porque (formal)', examples: ['勉強する。なぜなら試験があるから。— Estudio. Porque tengo examen.'] },
+        { id: 'c11', num: 11, word: '～から (kara)', translation: 'porque', examples: ['寒いから、コートを着る。— Hace frío, entonces me pongo abrigo.'] },
+        { id: 'c12', num: 12, word: '～ので (node)', translation: 'porque (más suave)', examples: ['時間がないので、急ぎます。— No tengo tiempo, entonces me apuro.'] },
+        { id: 'c13', num: 13, word: '～ために (tame ni)', translation: 'para', examples: ['家族のために働く。— Trabajo para mi familia.'] },
+        { id: 'c14', num: 14, word: '～ように (you ni)', translation: 'para que', examples: ['分かるように説明する。— Explico para que entiendan.'] },
+        { id: 'c15', num: 15, word: 'もし (moshi)', translation: 'si', examples: ['もし雨なら、行かない。— Si llueve, no voy.'] },
+        { id: 'c16', num: 16, word: '～たら (tara)', translation: 'si/cuando', examples: ['終わったら、電話して。— Cuando termines, llamame.'] },
+        { id: 'c17', num: 17, word: '～ば (ba)', translation: 'si', examples: ['時間があれば、行きます。— Si tengo tiempo, voy.'] },
+        { id: 'c18', num: 18, word: '～と (to)', translation: 'cuando/si', examples: ['春が来ると、花が咲く。— Cuando viene primavera, florecen las flores.'] },
+        { id: 'c19', num: 19, word: '～ながら (nagara)', translation: 'mientras', examples: ['音楽を聞きながら勉強する。— Estudio mientras escucho música.'] },
+        { id: 'c20', num: 20, word: '～間に (aida ni)', translation: 'durante', examples: ['寝ている間に電話が来た。— Mientras dormía, llamaron.'] },
+        { id: 'c21', num: 21, word: '～時 (toki)', translation: 'cuando', examples: ['日本に行った時、寿司を食べた。— Cuando fui a Japón, comí sushi.'] },
+        { id: 'c22', num: 22, word: '～前に (mae ni)', translation: 'antes de', examples: ['寝る前に歯を磨く。— Me cepillo los dientes antes de dormir.'] },
+        { id: 'c23', num: 23, word: '～後で (ato de)', translation: 'después de', examples: ['食事の後でお茶を飲む。— Tomo té después de comer.'] },
+        { id: 'c24', num: 24, word: '～てから (te kara)', translation: 'después de hacer', examples: ['宿題をしてから、遊ぶ。— Juego después de hacer la tarea.'] },
+        { id: 'c25', num: 25, word: '～までに (made ni)', translation: 'antes de (deadline)', examples: ['5時までに来てください。— Venga antes de las 5.'] },
+        { id: 'c26', num: 26, word: '～まで (made)', translation: 'hasta', examples: ['終わるまで待つ。— Espero hasta que termine.'] },
+        { id: 'c27', num: 27, word: '～うちに (uchi ni)', translation: 'mientras (oportunidad)', examples: ['若いうちに旅行しよう。— Viajemos mientras somos jóvenes.'] },
+        { id: 'c28', num: 28, word: 'それに (sore ni)', translation: 'además', examples: ['安い。それに、おいしい。— Es barato. Y además, rico.'] },
+        { id: 'c29', num: 29, word: 'しかも (shikamo)', translation: 'encima/además', examples: ['美しい。しかも頭がいい。— Es hermosa. Y encima, inteligente.'] },
+        { id: 'c30', num: 30, word: 'さらに (sara ni)', translation: 'además/más aún', examples: ['さらに問題がある。— Además, hay problemas.'] },
+        { id: 'c31', num: 31, word: 'その上 (sono ue)', translation: 'además', examples: ['疲れた。その上、雨。— Estoy cansado. Y encima, llueve.'] },
+        { id: 'c32', num: 32, word: 'また (mata)', translation: 'también/otra vez', examples: ['また会いましょう。— Nos vemos de nuevo.'] },
+        { id: 'c33', num: 33, word: '一方 (ippou)', translation: 'por otro lado', examples: ['一方、彼は反対だ。— Por otro lado, él se opone.'] },
+        { id: 'c34', num: 34, word: '逆に (gyaku ni)', translation: 'al contrario', examples: ['逆に、私は賛成です。— Al contrario, yo estoy a favor.'] },
+        { id: 'c35', num: 35, word: '反対に (hantai ni)', translation: 'al contrario', examples: ['反対に、彼は嫌がる。— Al contrario, él no quiere.'] },
+        { id: 'c36', num: 36, word: 'ただし (tadashi)', translation: 'sin embargo (condición)', examples: ['無料です。ただし、予約が必要。— Es gratis. Pero hay que reservar.'] },
+        { id: 'c37', num: 37, word: 'ところが (tokoroga)', translation: 'sin embargo (inesperado)', examples: ['行った。ところが、誰もいなかった。— Fui. Pero no había nadie.'] },
+        { id: 'c38', num: 38, word: 'それでも (soredemo)', translation: 'aún así', examples: ['難しい。それでも、やる。— Es difícil. Aún así, lo hago.'] },
+        { id: 'c39', num: 39, word: 'それなのに (sorenanoni)', translation: 'sin embargo (con reproche)', examples: ['言ったのに、それなのに忘れた。— Le dije, y aún así se olvidó.'] },
+        { id: 'c40', num: 40, word: 'ところで (tokorode)', translation: 'por cierto', examples: ['ところで、元気？— Por cierto, ¿cómo estás?'] },
+        { id: 'c41', num: 41, word: 'ちなみに (chinami ni)', translation: 'dicho sea de paso', examples: ['ちなみに、明日休みです。— Por cierto, mañana descanso.'] },
+        { id: 'c42', num: 42, word: 'つまり (tsumari)', translation: 'es decir', examples: ['つまり、行けません。— Es decir, no puedo ir.'] },
+        { id: 'c43', num: 43, word: '要するに (you suru ni)', translation: 'en resumen', examples: ['要するに、難しい。— En resumen, es difícil.'] },
+        { id: 'c44', num: 44, word: '例えば (tatoeba)', translation: 'por ejemplo', examples: ['例えば、寿司や天ぷら。— Por ejemplo, sushi o tempura.'] },
+        { id: 'c45', num: 45, word: '～など (nado)', translation: 'etc', examples: ['りんご、みかんなど。— Manzanas, mandarinas, etc.'] },
+        { id: 'c46', num: 46, word: '～とか (toka)', translation: 'como (ejemplos, casual)', examples: ['寿司とかラーメンとか。— Sushi, ramen, esas cosas.'] },
+        { id: 'c47', num: 47, word: 'または (matawa)', translation: 'o (formal)', examples: ['電話または、メールで連絡。— Contacte por teléfono o mail.'] },
+        { id: 'c48', num: 48, word: 'あるいは (arui wa)', translation: 'o (formal)', examples: ['あるいは、別の方法もある。— O tal vez haya otro método.'] },
+        { id: 'c49', num: 49, word: 'それとも (soretomo)', translation: 'o (en preguntas)', examples: ['コーヒー？それとも、お茶？— ¿Café? ¿O té?'] },
+        { id: 'c50', num: 50, word: '最後に (saigo ni)', translation: 'finalmente', examples: ['最後に、感謝を伝えたい。— Finalmente, quiero agradecer.'] }
+      ]
+    },
+    {
+      id: 'adj',
+      label: 'Adjetivos',
+      title: '10 Adjetivos esenciales',
+      desc: 'い-adjetivos (se conjugan) y な-adjetivos (necesitan な para modificar sustantivos).',
+      words: [
+        { id: 'adj1', num: 1, word: '大きい (ookii)', translation: 'grande [い-adj]', examples: ['大きい家。(Ookii ie.) — Una casa grande.', '犬が大きいです。(Inu ga ookii desu.) — El perro es grande.', '大きくない。(Ookikunai.) — No es grande.'] },
+        { id: 'adj2', num: 2, word: '小さい (chiisai)', translation: 'pequeño [い-adj]', examples: ['小さい子供。(Chiisai kodomo.) — Un niño pequeño.', '小さくて可愛い。(Chiisakute kawaii.) — Pequeño y lindo.', 'もっと小さいのありますか？(Motto chiisai no arimasu ka?) — ¿Tiene uno más pequeño?'] },
+        { id: 'adj3', num: 3, word: '高い (takai)', translation: 'alto/caro [い-adj]', examples: ['高い山。(Takai yama.) — Una montaña alta.', 'この本は高い。(Kono hon wa takai.) — Este libro es caro.', '高すぎます。(Takasugimasu.) — Es demasiado caro.'] },
+        { id: 'adj4', num: 4, word: '安い (yasui)', translation: 'barato [い-adj]', examples: ['安い店。(Yasui mise.) — Una tienda barata.', 'これは安いです。(Kore wa yasui desu.) — Esto es barato.', 'もっと安くしてください。(Motto yasuku shite kudasai.) — Hágalo más barato.'] },
+        { id: 'adj5', num: 5, word: '良い/いい (yoi/ii)', translation: 'bueno [い-adj — irregular]', examples: ['いい天気。(Ii tenki.) — Buen clima.', 'これでいいです。(Kore de ii desu.) — Con esto está bien.', '良くなかった。(Yokunakatta.) — No estuvo bien. (¡no se dice ikunakatta!)'] },
+        { id: 'adj6', num: 6, word: '悪い (warui)', translation: 'malo [い-adj]', examples: ['悪い人。(Warui hito.) — Una persona mala.', '天気が悪いです。(Tenki ga warui desu.) — El tiempo está feo.', '気分が悪いです。(Kibun ga warui desu.) — Me siento mal.'] },
+        { id: 'adj7', num: 7, word: '新しい (atarashii)', translation: 'nuevo [い-adj]', examples: ['新しい車。(Atarashii kuruma.) — Un auto nuevo.', '新しい仕事を始めました。(Atarashii shigoto wo hajimemashita.) — Comencé un trabajo nuevo.', 'これは新しいですか？(Kore wa atarashii desu ka?) — ¿Esto es nuevo?'] },
+        { id: 'adj8', num: 8, word: '古い (furui)', translation: 'viejo [い-adj — para cosas, no personas]', examples: ['古い本。(Furui hon.) — Un libro viejo.', '古い友達です。(Furui tomodachi desu.) — Es un viejo amigo.', 'この家は古いです。(Kono ie wa furui desu.) — Esta casa es vieja.'] },
+        { id: 'adj9', num: 9, word: 'きれい (kirei)', translation: 'lindo/limpio [な-adj — ¡ojo, no es い-adj!]', examples: ['きれいな花。(Kirei na hana.) — Una flor linda.', '部屋がきれいです。(Heya ga kirei desu.) — La habitación está limpia.', 'きれいに掃除しました。(Kirei ni souji shimashita.) — Limpié prolijamente.'] },
+        { id: 'adj10', num: 10, word: '元気 (genki)', translation: 'sano/con energía [な-adj]', examples: ['元気な子供。(Genki na kodomo.) — Un niño con energía.', '元気ですか？(Genki desu ka?) — ¿Cómo está?', '元気になりました。(Genki ni narimashita.) — Me recuperé / Estoy mejor.'] }
+      ]
+    }
+  ]
+};
+
+initStudy('ja', DATA);
+</script>
+</body>
+</html>

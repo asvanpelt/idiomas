@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Francés — Guía de Vocabulario</title>
+<link rel="stylesheet" href="study.css">
+</head>
+<body>
+<div class="app">
+  <header>
+    <a href="index.html" class="logo">Vocab</a>
+    <div class="theme-toggle">
+      <button class="theme-btn" data-theme="light">Claro</button>
+      <button class="theme-btn" data-theme="dark">Oscuro</button>
+      <button class="theme-btn" data-theme="eink">E-Ink</button>
+    </div>
+  </header>
+  <p class="progress-text">0 de 0 palabras aprendidas (0%)</p>
+  <div class="progress-bar"><div class="progress-fill" style="width:0%"></div></div>
+  <nav class="nav-blocks"></nav>
+  <div class="controls">
+    <input class="search-box" type="text" placeholder="Buscar palabra o traducción...">
+    <button class="filter-btn active" data-filter="all">Todas</button>
+    <button class="filter-btn" data-filter="pending">Pendientes</button>
+    <button class="filter-btn" data-filter="learned">Aprendidas</button>
+  </div>
+  <div class="blocks-container"></div>
+</div>
+<script src="study.js"></script>
+<script>
+const DATA = {
+  blocks: [
+    {
+      id: 'grammar',
+      label: 'Gramática',
+      title: 'Peculiaridades del francés',
+      desc: 'Lo que tenés que entender sí o sí antes de avanzar.',
+      grammar: [
+        {
+          title: 'Partitivos (du, de la, de l\', des)',
+          content: `<p>En francés <strong>no podés</strong> decir palabras sueltas para cosas no contables: hay que poner un partitivo.</p>
+<table><tr><th>Forma</th><th>Uso</th><th>Ejemplo</th></tr>
+<tr><td><strong>du</strong></td><td>masculino singular</td><td>Je mange <strong>du</strong> pain.</td></tr>
+<tr><td><strong>de la</strong></td><td>femenino singular</td><td>Je mange <strong>de la</strong> viande.</td></tr>
+<tr><td><strong>de l'</strong></td><td>ante vocal/h muda</td><td>Je bois <strong>de l'</strong>eau.</td></tr>
+<tr><td><strong>des</strong></td><td>plural</td><td>Je mange <strong>des</strong> légumes.</td></tr></table>
+<p>En negativo, <strong>todos se convierten en "de"</strong>: Je ne mange pas <strong>de</strong> viande.</p>`
+        },
+        {
+          title: 'Pronombres tónicos',
+          content: `<p>Se usan cuando el pronombre va <strong>solo</strong>, después de <strong>preposición</strong>, o para <strong>enfatizar</strong>.</p>
+<table><tr><th>Sujeto</th><th>Tónico</th><th>Ejemplo</th></tr>
+<tr><td>je</td><td><strong>moi</strong></td><td>C'est pour moi.</td></tr>
+<tr><td>tu</td><td><strong>toi</strong></td><td>Avec toi, tout va bien.</td></tr>
+<tr><td>il</td><td><strong>lui</strong></td><td>Je pense à lui.</td></tr>
+<tr><td>elle</td><td><strong>elle</strong></td><td>Sans elle, je suis perdu.</td></tr>
+<tr><td>nous</td><td><strong>nous</strong></td><td>Chez nous, on mange tard.</td></tr>
+<tr><td>vous</td><td><strong>vous</strong></td><td>Et vous, qu'en pensez-vous?</td></tr>
+<tr><td>ils</td><td><strong>eux</strong></td><td>Je sors avec eux.</td></tr>
+<tr><td>elles</td><td><strong>elles</strong></td><td>Elles, elles savent.</td></tr></table>
+<p><strong>Los 4 usos principales:</strong></p>
+<table><tr><th>Uso</th><th>Ejemplo</th><th>Traducción</th></tr>
+<tr><td><strong>Después de preposición</strong> (avec, pour, sans, chez, de, à...)</td><td>Je viens <strong>avec toi</strong>. / C'est <strong>pour moi</strong>. / Il habite <strong>chez eux</strong>.</td><td>Vengo con vos. / Es para mí. / Vive en lo de ellos.</td></tr>
+<tr><td><strong>Para enfatizar el sujeto</strong></td><td><strong>Moi</strong>, je n'aime pas ça. / <strong>Eux</strong>, ils sont toujours en retard. / <strong>Toi</strong>, tu sais tout.</td><td>Yo, no me gusta eso. / Ellos, siempre llegan tarde. / Vos, sabés todo.</td></tr>
+<tr><td><strong>Con "c'est" / "ce sont"</strong></td><td>C'est <strong>moi</strong>! / C'est <strong>lui</strong> qui a raison. / Ce sont <strong>elles</strong> qui décident.</td><td>¡Soy yo! / Es él quien tiene razón. / Son ellas las que deciden.</td></tr>
+<tr><td><strong>En comparaciones y "aussi / comme"</strong></td><td>Il est plus grand que <strong>moi</strong>. / Elle est aussi forte que <strong>lui</strong>. / Fais comme <strong>eux</strong>.</td><td>Es más alto que yo. / Es tan fuerte como él. / Hacé como ellos.</td></tr></table>
+<p>⚠️ <strong>Truco</strong>: si en español decís "conmigo", "contigo", "para mí", "sin él" → en francés usás el pronombre tónico: <em>avec moi, avec toi, pour moi, sans lui</em>.</p>`
+        },
+        {
+          title: 'Resumen de tiempos verbales',
+          content: `<table><tr><th>Tiempo</th><th>Uso</th><th>Ejemplo (parler)</th></tr>
+<tr><td><strong>Présent</strong></td><td>Acción actual / habitual</td><td>Je parle français.</td></tr>
+<tr><td><strong>Imparfait</strong></td><td>Acción pasada continua / habitual</td><td>Je parlais souvent à ma grand-mère.</td></tr>
+<tr><td><strong>Passé composé</strong></td><td>Acción pasada puntual / terminada</td><td>J'ai parlé avec lui hier.</td></tr>
+<tr><td><strong>Plus-que-parfait</strong></td><td>Pasado antes de otro pasado</td><td>J'avais parlé avant qu'il arrive.</td></tr>
+<tr><td><strong>Futur simple</strong></td><td>Futuro formal/lejano</td><td>Je parlerai demain.</td></tr>
+<tr><td><strong>Futur proche</strong></td><td>Futuro cercano/seguro</td><td>Je vais parler maintenant.</td></tr>
+<tr><td><strong>Conditionnel</strong></td><td>Hipótesis, cortesía</td><td>Je parlerais si je pouvais.</td></tr></table>`
+        }
+      ]
+    },
+    {
+      id: 'verb1',
+      label: 'Verbos 1-50',
+      title: 'Verbos esenciales (1-50)',
+      desc: 'Los 50 verbos más frecuentes del francés. Dominá estos primero.',
+      words: [
+        { id: 'v1', num: 1, word: 'être', translation: 'ser/estar', examples: ['Je suis fatigué. — Estoy cansado.', 'Nous sommes en retard. — Estamos atrasados.', 'Elle est médecin. — Ella es médica.'] },
+        { id: 'v2', num: 2, word: 'avoir', translation: 'tener/haber', examples: ['J\'ai faim. — Tengo hambre.', 'Tu as raison. — Tenés razón.', 'Ils ont fini le travail. — Terminaron el trabajo.'] },
+        { id: 'v3', num: 3, word: 'faire', translation: 'hacer', examples: ['Je fais mes devoirs. — Hago mis tareas.', 'Il fait froid aujourd\'hui. — Hace frío hoy.', 'On fait du sport ensemble. — Hacemos deporte juntos.'] },
+        { id: 'v4', num: 4, word: 'dire', translation: 'decir', examples: ['Qu\'est-ce que tu dis? — ¿Qué decís?', 'Elle dit toujours la vérité. — Siempre dice la verdad.', 'Ils ont dit non. — Dijeron que no.'] },
+        { id: 'v5', num: 5, word: 'pouvoir', translation: 'poder', examples: ['Je peux t\'aider? — ¿Puedo ayudarte?', 'Tu peux venir demain? — ¿Podés venir mañana?', 'On ne peut pas entrer. — No podemos entrar.'] },
+        { id: 'v6', num: 6, word: 'aller', translation: 'ir', examples: ['Je vais au marché. — Voy al mercado.', 'Comment ça va? — ¿Cómo va?', 'Nous allons partir bientôt. — Vamos a salir pronto.'] },
+        { id: 'v7', num: 7, word: 'voir', translation: 'ver', examples: ['Je vois la montagne. — Veo la montaña.', 'On se voit demain. — Nos vemos mañana.', 'Tu as vu ce film? — ¿Viste esta película?'] },
+        { id: 'v8', num: 8, word: 'savoir', translation: 'saber (un dato/cómo hacer)', examples: ['Je sais nager. — Sé nadar.', 'Tu sais où il habite? — ¿Sabés dónde vive?', 'Elle ne savait pas la réponse. — No sabía la respuesta.'] },
+        { id: 'v9', num: 9, word: 'vouloir', translation: 'querer', examples: ['Je veux un café. — Quiero un café.', 'Tu veux venir? — ¿Querés venir?', 'Ils voulaient partir tôt. — Querían salir temprano.'] },
+        { id: 'v10', num: 10, word: 'venir', translation: 'venir', examples: ['Je viens de Paris. — Vengo de París.', 'Elle vient avec nous. — Ella viene con nosotros.', 'Viens ici! — ¡Vení acá!'] },
+        { id: 'v11', num: 11, word: 'devoir', translation: 'deber', examples: ['Je dois travailler. — Debo trabajar.', 'Tu dois étudier plus. — Tenés que estudiar más.'] },
+        { id: 'v12', num: 12, word: 'prendre', translation: 'tomar/coger', examples: ['Je prends le bus. — Tomo el bus.', 'Prends ton manteau. — Llevate tu abrigo.'] },
+        { id: 'v13', num: 13, word: 'trouver', translation: 'encontrar', examples: ['Je trouve ça intéressant. — Me parece interesante.', 'Tu as trouvé tes clés? — ¿Encontraste tus llaves?'] },
+        { id: 'v14', num: 14, word: 'donner', translation: 'dar', examples: ['Donne-moi le livre. — Dame el libro.', 'Elle donne des cours. — Ella da clases.'] },
+        { id: 'v15', num: 15, word: 'falloir', translation: 'ser necesario (impersonal)', examples: ['Il faut partir. — Hay que salir.', 'Il faut du temps. — Hace falta tiempo.'] },
+        { id: 'v16', num: 16, word: 'parler', translation: 'hablar', examples: ['Je parle espagnol. — Hablo español.', 'Parle plus fort, s\'il te plaît. — Hablá más fuerte.'] },
+        { id: 'v17', num: 17, word: 'mettre', translation: 'poner', examples: ['Je mets mes chaussures. — Me pongo los zapatos.', 'Mets la table. — Poné la mesa.'] },
+        { id: 'v18', num: 18, word: 'passer', translation: 'pasar', examples: ['Je passe te voir demain. — Paso a verte mañana.', 'Le temps passe vite. — El tiempo pasa rápido.'] },
+        { id: 'v19', num: 19, word: 'regarder', translation: 'mirar', examples: ['Je regarde la télé. — Miro la tele.', 'Regarde ça! — ¡Mirá esto!'] },
+        { id: 'v20', num: 20, word: 'aimer', translation: 'amar/gustar', examples: ['J\'aime le chocolat. — Me gusta el chocolate.', 'Je t\'aime. — Te amo.'] },
+        { id: 'v21', num: 21, word: 'croire', translation: 'creer', examples: ['Je crois que oui. — Creo que sí.', 'Tu crois en Dieu? — ¿Creés en Dios?'] },
+        { id: 'v22', num: 22, word: 'demander', translation: 'preguntar/pedir', examples: ['Je te demande de m\'aider. — Te pido que me ayudes.', 'Demande-lui son nom. — Preguntale su nombre.'] },
+        { id: 'v23', num: 23, word: 'rester', translation: 'quedarse', examples: ['Je reste à la maison. — Me quedo en casa.', 'Reste calme! — ¡Mantenete calmo!'] },
+        { id: 'v24', num: 24, word: 'comprendre', translation: 'entender', examples: ['Je ne comprends pas. — No entiendo.', 'Tu comprends le français? — ¿Entendés francés?'] },
+        { id: 'v25', num: 25, word: 'tenir', translation: 'sostener/aguantar', examples: ['Tiens ce sac. — Sostené esta bolsa.', 'Je tiens à toi. — Me importás.'] },
+        { id: 'v26', num: 26, word: 'porter', translation: 'llevar/cargar/vestir', examples: ['Elle porte une robe rouge. — Lleva un vestido rojo.', 'Je porte les valises. — Cargo las valijas.'] },
+        { id: 'v27', num: 27, word: 'sembler', translation: 'parecer', examples: ['Il semble fatigué. — Parece cansado.', 'Ça me semble bizarre. — Me parece raro.'] },
+        { id: 'v28', num: 28, word: 'laisser', translation: 'dejar', examples: ['Laisse-moi tranquille! — ¡Dejame tranquilo!', 'Laisse tomber. — Dejalo, olvidalo.'] },
+        { id: 'v29', num: 29, word: 'rendre', translation: 'devolver/poner (adjetivo)', examples: ['Rends-moi mon livre. — Devolveme mi libro.', 'Ça me rend triste. — Eso me pone triste.'] },
+        { id: 'v30', num: 30, word: 'penser', translation: 'pensar', examples: ['Je pense à toi. — Pienso en vos.', 'Qu\'est-ce que tu en penses? — ¿Qué pensás de eso?'] },
+        { id: 'v31', num: 31, word: 'entendre', translation: 'oír', examples: ['J\'entends du bruit. — Oigo ruido.', 'Tu m\'entends? — ¿Me oís?'] },
+        { id: 'v32', num: 32, word: 'répondre', translation: 'responder', examples: ['Réponds-moi! — ¡Respondeme!', 'Il a répondu au téléphone. — Atendió el teléfono.'] },
+        { id: 'v33', num: 33, word: 'attendre', translation: 'esperar', examples: ['J\'attends le bus. — Espero el bus.', 'Attends-moi! — ¡Esperame!'] },
+        { id: 'v34', num: 34, word: 'arriver', translation: 'llegar/lograr', examples: ['J\'arrive! — ¡Ya voy!', 'Je n\'arrive pas à dormir. — No logro dormir.'] },
+        { id: 'v35', num: 35, word: 'vivre', translation: 'vivir', examples: ['Je vis à Paris. — Vivo en París.', 'Elle a vécu en Espagne. — Vivió en España.'] },
+        { id: 'v36', num: 36, word: 'chercher', translation: 'buscar', examples: ['Je cherche mes clés. — Busco mis llaves.', 'Qu\'est-ce que tu cherches? — ¿Qué buscás?'] },
+        { id: 'v37', num: 37, word: 'sortir', translation: 'salir', examples: ['Je sors ce soir. — Salgo esta noche.', 'Sors d\'ici! — ¡Salí de acá!'] },
+        { id: 'v38', num: 38, word: 'devenir', translation: 'volverse, convertirse', examples: ['Il est devenu médecin. — Se hizo médico.', 'Ça devient compliqué. — Se está volviendo complicado.'] },
+        { id: 'v39', num: 39, word: 'entrer', translation: 'entrar', examples: ['Entre, s\'il te plaît. — Entrá, por favor.', 'Je n\'arrive pas à entrer. — No logro entrar.'] },
+        { id: 'v40', num: 40, word: 'écrire', translation: 'escribir', examples: ['J\'écris une lettre. — Escribo una carta.', 'Comment ça s\'écrit? — ¿Cómo se escribe?'] },
+        { id: 'v41', num: 41, word: 'tomber', translation: 'caer', examples: ['Je suis tombé dans l\'escalier. — Me caí en la escalera.', 'Elle est tombée amoureuse. — Se enamoró.'] },
+        { id: 'v42', num: 42, word: 'suivre', translation: 'seguir', examples: ['Suis-moi! — ¡Seguime!', 'Je suis un cours de français. — Tomo un curso de francés.'] },
+        { id: 'v43', num: 43, word: 'commencer', translation: 'comenzar', examples: ['Le film commence à 20h. — La peli empieza a las 20.', 'Commençons par le début. — Empecemos por el principio.'] },
+        { id: 'v44', num: 44, word: 'lire', translation: 'leer', examples: ['Je lis un roman. — Leo una novela.', 'Tu as lu ce livre? — ¿Leíste este libro?'] },
+        { id: 'v45', num: 45, word: 'finir', translation: 'terminar', examples: ['J\'ai fini mon travail. — Terminé mi trabajo.', 'Finis ton assiette! — ¡Terminá tu plato!'] },
+        { id: 'v46', num: 46, word: 'ouvrir', translation: 'abrir', examples: ['Ouvre la porte! — ¡Abrí la puerta!', 'Le magasin ouvre à 9h. — La tienda abre a las 9.'] },
+        { id: 'v47', num: 47, word: 'fermer', translation: 'cerrar', examples: ['Ferme la fenêtre. — Cerrá la ventana.', 'Le café ferme à minuit. — El café cierra a medianoche.'] },
+        { id: 'v48', num: 48, word: 'courir', translation: 'correr', examples: ['Je cours chaque matin. — Corro cada mañana.', 'Cours plus vite! — ¡Corré más rápido!'] },
+        { id: 'v49', num: 49, word: 'marcher', translation: 'caminar/funcionar', examples: ['On marche dans le parc. — Caminamos en el parque.', 'Ça marche bien. — Funciona bien.'] },
+        { id: 'v50', num: 50, word: 'partir', translation: 'partir/irse', examples: ['Je pars demain matin. — Salgo mañana a la mañana.', 'Pars sans moi. — Andate sin mí.'] }
+      ]
+    },
+    {
+      id: 'verb2',
+      label: 'Verbos 51-100',
+      title: 'Verbos comunes (51-100)',
+      desc: 'Ampliación del vocabulario verbal cotidiano.',
+      words: [
+        { id: 'v51', num: 51, word: 'revenir', translation: 'volver', examples: ['Je reviens dans 5 minutes.', 'Reviens vite!'] },
+        { id: 'v52', num: 52, word: 'monter', translation: 'subir', examples: ['Je monte au troisième étage.', 'Monte dans la voiture.'] },
+        { id: 'v53', num: 53, word: 'descendre', translation: 'bajar', examples: ['Je descends à la prochaine.', 'Descends les valises.'] },
+        { id: 'v54', num: 54, word: 'apprendre', translation: 'aprender', examples: ['J\'apprends le français.', 'On apprend en faisant.'] },
+        { id: 'v55', num: 55, word: 'acheter', translation: 'comprar', examples: ['J\'achète du pain.', 'On achète en ligne.'] },
+        { id: 'v56', num: 56, word: 'vendre', translation: 'vender', examples: ['Je vends ma voiture.', 'Il vend des fruits.'] },
+        { id: 'v57', num: 57, word: 'payer', translation: 'pagar', examples: ['Je paye en espèces.', 'Qui paye l\'addition?'] },
+        { id: 'v58', num: 58, word: 'travailler', translation: 'trabajar', examples: ['Je travaille de 9h à 17h.', 'Elle travaille dur.'] },
+        { id: 'v59', num: 59, word: 'étudier', translation: 'estudiar', examples: ['J\'étudie la médecine.', 'Tu étudies pour l\'examen?'] },
+        { id: 'v60', num: 60, word: 'dormir', translation: 'dormir', examples: ['Je dors huit heures.', 'Dors bien!'] },
+        { id: 'v61', num: 61, word: 'manger', translation: 'comer', examples: ['Je mange une pomme.', 'On mange ensemble ce soir?'] },
+        { id: 'v62', num: 62, word: 'boire', translation: 'beber', examples: ['Je bois de l\'eau.', 'Tu veux boire quelque chose?'] },
+        { id: 'v63', num: 63, word: 'cuisiner', translation: 'cocinar', examples: ['J\'adore cuisiner.', 'Elle cuisine très bien.'] },
+        { id: 'v64', num: 64, word: 'nager', translation: 'nadar', examples: ['Je nage chaque samedi.', 'Tu sais nager?'] },
+        { id: 'v65', num: 65, word: 'chanter', translation: 'cantar', examples: ['Elle chante bien.', 'On chante en chœur.'] },
+        { id: 'v66', num: 66, word: 'danser', translation: 'bailar', examples: ['On danse?', 'Elle danse le tango.'] },
+        { id: 'v67', num: 67, word: 'jouer', translation: 'jugar/tocar', examples: ['Les enfants jouent dans le jardin.', 'Je joue du piano.'] },
+        { id: 'v68', num: 68, word: 'rire', translation: 'reír', examples: ['Tu me fais rire.', 'On a beaucoup ri.'] },
+        { id: 'v69', num: 69, word: 'pleurer', translation: 'llorar', examples: ['Ne pleure pas!', 'Le bébé pleure.'] },
+        { id: 'v70', num: 70, word: 'crier', translation: 'gritar', examples: ['Ne crie pas!', 'Il a crié de peur.'] },
+        { id: 'v71', num: 71, word: 'écouter', translation: 'escuchar', examples: ['J\'écoute de la musique.', 'Écoute-moi bien.'] },
+        { id: 'v72', num: 72, word: 'toucher', translation: 'tocar', examples: ['Ne touche pas!', 'Ça m\'a touché.'] },
+        { id: 'v73', num: 73, word: 'sentir', translation: 'sentir/oler', examples: ['Je sens une odeur bizarre.', 'Comment tu te sens?'] },
+        { id: 'v74', num: 74, word: 'goûter', translation: 'probar/saborear', examples: ['Goûte cette soupe.', 'On goûte le vin?'] },
+        { id: 'v75', num: 75, word: 'embrasser', translation: 'besar/abrazar', examples: ['Je t\'embrasse.', 'Elle a embrassé son enfant.'] },
+        { id: 'v76', num: 76, word: 'saluer', translation: 'saludar', examples: ['Salue-le de ma part.', 'Il m\'a salué de loin.'] },
+        { id: 'v77', num: 77, word: 'inviter', translation: 'invitar', examples: ['Je t\'invite au resto.', 'Invite tes amis!'] },
+        { id: 'v78', num: 78, word: 'rencontrer', translation: 'encontrarse con', examples: ['J\'ai rencontré Marie hier.', 'On se rencontre où?'] },
+        { id: 'v79', num: 79, word: 'visiter', translation: 'visitar (lugares)', examples: ['Je visite le musée.', 'On a visité Rome.'] },
+        { id: 'v80', num: 80, word: 'voyager', translation: 'viajar', examples: ['J\'aime voyager.', 'On a voyagé en train.'] },
+        { id: 'v81', num: 81, word: 'conduire', translation: 'manejar', examples: ['Je conduis prudemment.', 'Tu conduis depuis quand?'] },
+        { id: 'v82', num: 82, word: 'voler', translation: 'volar/robar', examples: ['L\'avion vole haut.', 'On m\'a volé mon sac.'] },
+        { id: 'v83', num: 83, word: 'perdre', translation: 'perder', examples: ['J\'ai perdu mes clés.', 'On a perdu le match.'] },
+        { id: 'v84', num: 84, word: 'gagner', translation: 'ganar', examples: ['J\'ai gagné!', 'Elle gagne bien sa vie.'] },
+        { id: 'v85', num: 85, word: 'choisir', translation: 'elegir', examples: ['Choisis bien.', 'J\'ai choisi le rouge.'] },
+        { id: 'v86', num: 86, word: 'décider', translation: 'decidir', examples: ['J\'ai décidé de partir.', 'Décide-toi!'] },
+        { id: 'v87', num: 87, word: 'essayer', translation: 'intentar/probar', examples: ['Essaie ce gâteau.', 'J\'ai essayé plusieurs fois.'] },
+        { id: 'v88', num: 88, word: 'réussir', translation: 'lograr', examples: ['J\'ai réussi mon examen.', 'Tu vas réussir!'] },
+        { id: 'v89', num: 89, word: 'oublier', translation: 'olvidar', examples: ['J\'ai oublié mon parapluie.', 'N\'oublie pas!'] },
+        { id: 'v90', num: 90, word: 'se souvenir', translation: 'recordar', examples: ['Je me souviens de toi.', 'Tu te souviens du voyage?'] },
+        { id: 'v91', num: 91, word: 'connaître', translation: 'conocer', examples: ['Je connais Paris.', 'Tu connais Marie?'] },
+        { id: 'v92', num: 92, word: 'reconnaître', translation: 'reconocer', examples: ['Je ne te reconnais plus!', 'Il a reconnu son erreur.'] },
+        { id: 'v93', num: 93, word: 'expliquer', translation: 'explicar', examples: ['Explique-moi.', 'Je vais t\'expliquer.'] },
+        { id: 'v94', num: 94, word: 'raconter', translation: 'contar (historia)', examples: ['Raconte-moi tout.', 'Il raconte des histoires.'] },
+        { id: 'v95', num: 95, word: 'montrer', translation: 'mostrar', examples: ['Montre-moi.', 'Je vais te montrer comment.'] },
+        { id: 'v96', num: 96, word: 'cacher', translation: 'esconder', examples: ['Cache-toi!', 'Il cache quelque chose.'] },
+        { id: 'v97', num: 97, word: 'apporter', translation: 'traer (cosa)', examples: ['J\'apporte le dessert.', 'Apporte ton ordi.'] },
+        { id: 'v98', num: 98, word: 'amener', translation: 'traer (persona)', examples: ['Amène ton frère.', 'Elle a amené ses enfants.'] },
+        { id: 'v99', num: 99, word: 'emmener', translation: 'llevar (persona)', examples: ['Je t\'emmène au cinéma.', 'Emmène-moi avec toi.'] },
+        { id: 'v100', num: 100, word: 'emporter', translation: 'llevarse (cosa)', examples: ['Tu emportes le déjeuner?', 'Emporte un parapluie.'] }
+      ]
+    },
+    {
+      id: 'verb3',
+      label: 'Verbos 101-150',
+      title: 'Verbos importantes (101-150)',
+      desc: 'Verbos de uso frecuente en contextos específicos.',
+      words: [
+        { , examples: ['J'envoie un email.', 'Elle a envoyé une lettre.'] ,
+        { , examples: ['J'ai reçu un cadeau.', 'Tu as reçu mon message?'] ,
+        { , examples: ['Arrête de parler!', 'Le bus s'arrête ici.'] ,
+        { , examples: ['Continue comme ça!', 'Il a continué son histoire.'] ,
+        { , examples: ['Les choses ont changé.', 'Je change d'avis.'] ,
+        { , examples: ['J'utilise mon téléphone.', 'Quelle application tu utilises?'] ,
+        { , examples: ['Ce restaurant sert de bons plats.', 'Je sers le café.'] ,
+        { , examples: ['Ajoute du sel.', 'Elle a ajouté un commentaire.'] ,
+        { , examples: ['Enlève tes chaussures.', 'Il a enlevé son manteau.'] ,
+        { , examples: ['Coupe le pain.', 'Elle coupe les légumes.'] ,
+        { , examples: ['Le vase est cassé.', 'Attention, tu vas casser ça!'] ,
+        { , examples: ['Je dois réparer ma voiture.', 'Le technicien répare l'ordinateur.'] ,
+        { , examples: ['Ils construisent un immeuble.', 'Elle a construit sa maison.'] ,
+        { , examples: ['La guerre détruit tout.', 'Le bâtiment a été détruit.'] ,
+        { , examples: ['Elle crée des bijoux.', 'On crée un nouveau projet.'] ,
+        { , examples: ['L'entreprise se développe.', 'Il développe une application.'] ,
+        { , examples: ['J'organise une fête.', 'Elle organise son bureau.'] ,
+        { , examples: ['Je prépare le dîner.', 'Prépare tes affaires!'] ,
+        { , examples: ['Je nettoie la cuisine.', 'Elle nettoie chaque jour.'] ,
+        { , examples: ['Je lave la vaisselle.', 'Lave-toi les mains!'] ,
+        { , examples: ['Tu peux m'aider?', 'Elle aide ses voisins.'] ,
+        { , examples: ['J'accepte ton invitation.', 'Elle a accepté la proposition.'] ,
+        { , examples: ['Il refuse de venir.', 'Elle a refusé l'offre.'] ,
+        { , examples: ['Je propose un toast!', 'Elle propose une solution.'] ,
+        { , examples: ['Il offre des fleurs.', 'Je t'offre un café.'] ,
+        { , examples: ['Je te présente mon ami.', 'Elle présente son projet.'] ,
+        { , examples: ['On discute de tout.', 'Ils discutent politique.'] ,
+        { , examples: ['Elle ressemble à sa mère.', 'Ça ressemble à du poulet.'] ,
+        { , examples: ['Il est né en 1990.', 'Elle est née à Paris.'] ,
+        { , examples: ['Tout le monde meurt un jour.', 'L'artiste est mort en 2020.'] ,
+        { , examples: ['Le chasseur tue un cerf.', 'Cette maladie tue des millions.'] ,
+        { , examples: ['Il s'est blessé au genou.', 'Elle a blessé ses sentiments.'] ,
+        { , examples: ['Elle souffre en silence.', 'Je souffre du dos.'] ,
+        { , examples: ['Le médecin guérit le patient.', 'La plaie a guéri vite.'] ,
+        { , examples: ['Il est tombé malade hier.', 'Elle tombe malade souvent.'] ,
+        { , examples: ['Le paquet pèse deux kilos.', 'Ça pèse lourd!'] ,
+        { , examples: ['La table mesure deux mètres.', 'Elle mesure 1m70.'] ,
+        { , examples: ['Je compte jusqu'à dix.', 'Elle compte ses économies.'] ,
+        { , examples: ['Je calcule le total.', 'Calcule mentalement!'] ,
+        { , examples: ['J'additionne les chiffres.', 'Elle additionne les erreurs.'] ,
+        { , examples: ['Je soustrais les dépenses.', 'Soustrais ce montant.'] ,
+        { , examples: ['Je multiplie par trois.', 'Multiplie ces nombres.'] ,
+        { , examples: ['Je divise par deux.', 'Divise le gâteau en quatre.'] ,
+        { , examples: ['Je remplis le verre.', 'Remplis le formulaire!'] ,
+        { , examples: ['Je vide la poubelle.', 'Le lac s'est vidé.'] ,
+        { , examples: ['Les fantômes existent?', 'Ce problème existe partout.'] ,
+        { , examples: ['Une lumière apparaît.', 'Le soleil apparaît à l'aube.'] ,
+        { , examples: ['Le chat a disparu.', 'Les nuages disparaissent.'] 
+      ]
+    },
+    {
+      id: 'verb4',
+      label: 'Verbos 151-200',
+      title: 'Verbos avanzados (151-200)',
+      desc: 'Verbos para expresarse con precisión en contextos complejos.',
+      words: [
+        { , examples: ['J'ai obtenu mon diplôme.', 'Elle obtient toujours ce qu'elle veut.'] ,
+        { , examples: ['Cela permet de gagner du temps.', 'Tu me permets de passer?'] ,
+        { , examples: ['C'est interdit!', 'Le médecin interdit le sucre.'] ,
+        { , examples: ['Rien ne t'oblige à venir.', 'La loi oblige le port du casque.'] ,
+        { , examples: ['Je promets d'être à l'heure.', 'Elle a promis de m'aider.'] ,
+        { , examples: ['Je jure de dire la vérité.', 'Il jure qu'il est innocent.'] ,
+        { , examples: ['Il ment tout le temps.', 'Ne mens pas!'] ,
+        { , examples: ['Il m'a trompé.', 'Elle trompe son mari.'] ,
+        { , examples: ['Ce film me plaît beaucoup.', 'Ça te plaît?'] ,
+        { , examples: ['Son attitude me déplaît.', 'Ce choix déplaît à tout le monde.'] ,
+        { , examples: ['Je souhaite bonne chance.', 'Elle souhaite voyager.'] ,
+        { , examples: ['J'espère qu'il viendra.', 'Elle espère réussir.'] ,
+        { , examples: ['Je crains le pire.', 'Elle craint les araignées.'] ,
+        { , examples: ['J'ai peur du noir.', 'Elle a peur de parler en public.'] ,
+        { , examples: ['Je m'inquiète pour toi.', 'Elle s'inquiète trop.'] ,
+        { , examples: ['Je me repose le dimanche.', 'Repose-toi bien!'] ,
+        { , examples: ['Je me réveille à 7h.', 'Réveille-moi demain!'] ,
+        { , examples: ['Je me couche à 23h.', 'Elle se couche tard.'] ,
+        { , examples: ['Je me lève à 6h.', 'Lève-toi!'] ,
+        { , examples: ['Je me lave les mains.', 'Elle se lave les cheveux.'] ,
+        { , examples: ['Je m'habille vite.', 'Elle s'habille élégamment.'] ,
+        { , examples: ['Je me promène dans le parc.', 'On se promène ce soir?'] ,
+        { , examples: ['Les enfants s'amusent bien.', 'On s'amuse ce weekend!'] ,
+        { , examples: ['Je m'ennuie à la maison.', 'Elle s'ennuie sans ses amis.'] ,
+        { , examples: ['Il se fâche facilement.', 'Ne te fâche pas!'] ,
+        { , examples: ['Calme-toi!', 'Elle se calme en respirant.'] ,
+        { , examples: ['Tais-toi!', 'Il se tait quand elle parle.'] ,
+        { , examples: ['Je me rappelle ce jour.', 'Tu te rappelles son nom?'] ,
+        { , examples: ['Je réfléchis avant de parler.', 'Réfléchis bien!'] ,
+        { , examples: ['J'hésite entre les deux.', 'N'hésite pas à me demander.'] ,
+        { , examples: ['Il a abandonné ses études.', 'N'abandonne jamais!'] ,
+        { , examples: ['Je t'accompagne.', 'Elle accompagne sa mère.'] ,
+        { , examples: ['L'armée attaque à l'aube.', 'Il attaque le problème.'] ,
+        { , examples: ['Il défend ses idées.', 'Elle défend sa thèse.'] ,
+        { , examples: ['Il bat le record.', 'Elle bat son adversaire.'] ,
+        { , examples: ['Je te félicite!', 'Elle félicite son équipe.'] ,
+        { , examples: ['Je te remercie beaucoup.', 'Elle remercie tout le monde.'] ,
+        { , examples: ['Il s'excuse toujours.', 'Excuse-moi pour le retard.'] ,
+        { , examples: ['Je te pardonne.', 'Elle pardonne tout.'] ,
+        { , examples: ['Je respecte ton choix.', 'Elle respecte les règles.'] ,
+        { , examples: ['Je compare les prix.', 'Elle compare les deux options.'] ,
+        { , examples: ['Je réalise mon erreur.', 'Elle réalise son rêve.'] ,
+        { , examples: ['On atteint le sommet.', 'Elle atteint son objectif.'] 
+      ]
+    },
+    {
+      id: 'adv',
+      label: 'Adverbios',
+      title: '50 Adverbios más importantes',
+      desc: 'Los adverbios son TODO. Te dan precisión. La mayoría en francés terminan en -ment.',
+      words: [
+        { id: 'a1', num: 1, word: 'bien', translation: 'bien', examples: ['Je vais bien.', 'Tout va bien.'] },
+        { id: 'a2', num: 2, word: 'mal', translation: 'mal', examples: ['Je dors mal.', 'Ça va mal.'] },
+        { id: 'a3', num: 3, word: 'très', translation: 'muy', examples: ['C\'est très bon.', 'Je suis très fatigué.'] },
+        { id: 'a4', num: 4, word: 'trop', translation: 'demasiado', examples: ['C\'est trop cher.', 'Il fait trop chaud.'] },
+        { id: 'a5', num: 5, word: 'assez', translation: 'bastante/suficiente', examples: ['J\'en ai assez.', 'C\'est assez bien.'] },
+        { id: 'a6', num: 6, word: 'peu', translation: 'poco', examples: ['Je dors peu.', 'Un peu de sel.'] },
+        { id: 'a7', num: 7, word: 'beaucoup', translation: 'mucho', examples: ['Je t\'aime beaucoup.', 'Merci beaucoup!'] },
+        { id: 'a8', num: 8, word: 'souvent', translation: 'a menudo', examples: ['Je viens souvent ici.', 'Il pleut souvent.'] },
+        { id: 'a9', num: 9, word: 'toujours', translation: 'siempre', examples: ['Je t\'aime toujours.', 'Il est toujours en retard.'] },
+        { id: 'a10', num: 10, word: 'jamais', translation: 'nunca', examples: ['Je n\'oublierai jamais.', 'Jamais de la vie!'] },
+        { id: 'a11', num: 11, word: 'parfois', translation: 'a veces', examples: ['Parfois je pleure.', 'Il est parfois drôle.'] },
+        { , examples: ['Il vient quelquefois.', 'Quelquefois je lis le soir.'] ,
+        { , examples: ['Je mange rarement au resto.', 'Elle sort rarement.'] ,
+        { id: 'a14', num: 14, word: 'encore', translation: 'todavía/otra vez', examples: ['Tu es encore là?', 'Encore une fois!'] },
+        { id: 'a15', num: 15, word: 'déjà', translation: 'ya', examples: ['J\'ai déjà mangé.', 'C\'est déjà fini.'] },
+        { id: 'a16', num: 16, word: 'maintenant', translation: 'ahora', examples: ['Je pars maintenant.', 'Pas maintenant!'] },
+        { id: 'a17', num: 17, word: 'aujourd\'hui', translation: 'hoy', examples: ['Aujourd\'hui il fait beau.', 'Aujourd\'hui ou jamais.'] },
+        { id: 'a18', num: 18, word: 'hier', translation: 'ayer', examples: ['Je l\'ai vu hier.', 'Hier il pleuvait.'] },
+        { id: 'a19', num: 19, word: 'demain', translation: 'mañana', examples: ['À demain!', 'Demain je pars.'] },
+        { id: 'a20', num: 20, word: 'bientôt', translation: 'pronto', examples: ['À bientôt!', 'Il revient bientôt.'] },
+        { , examples: ['Il est arrivé tard.', 'Tu travailles trop tard.'] ,
+        { , examples: ['Je me lève tôt.', 'Elle arrive toujours tôt.'] ,
+        { id: 'a23', num: 23, word: 'vite', translation: 'rápido', examples: ['Viens vite!', 'Le temps passe vite.'] },
+        { , examples: ['Il marche lentement.', 'Parle plus lentement.'] ,
+        { , examples: ['Elle parle doucement.', 'Ferme la porte doucement.'] ,
+        { , examples: ['Viens ici!', 'J'habite ici.'] ,
+        { , examples: ['Le livre est là.', 'Elle habite là-bas.'] ,
+        { , examples: ['Il y a des gens partout.', 'J'ai cherché partout.'] ,
+        { , examples: ['Je ne le trouve nulle part.', 'Il n'y a personne nulle part.'] ,
+        { , examples: ['Je veux aller ailleurs.', 'Ailleurs, c'est différent.'] ,
+        { , examples: ['Les enfants jouent dehors.', 'Il fait froid dehors.'] ,
+        { , examples: ['Le chat est dedans.', 'Entre, c'est dedans.'] ,
+        { , examples: ['Le livre est dessus.', 'Le chat dort dessus.'] ,
+        { , examples: ['Les chaussures sont dessous.', 'Regarde dessous la table.'] ,
+        { , examples: ['Il marche devant moi.', 'La pharmacie est devant.'] ,
+        { , examples: ['Le jardin est derrière.', 'Regarde derrière toi.'] ,
+        { , examples: ['Surtout, ne pars pas.', 'J'aime surtout le chocolat.'] ,
+        { , examples: ['Je veux seulement un café.', 'Elle a seulement 20 ans.'] ,
+        { , examples: ['J'ai presque fini.', 'Il est presque minuit.'] ,
+        { , examples: ['Il y a environ 50 personnes.', 'Ça coûte environ 10 euros.'] ,
+        { , examples: ['C'est exactement ça.', 'Elle arrive exactement à midi.'] ,
+        { , examples: ['Je suis vraiment content.', 'C'est vraiment bon.'] ,
+        { , examples: ['Il viendra probablement.', 'C'est probablement vrai.'] ,
+        { , examples: ['Elle viendra sûrement.', 'C'est sûrement lui.'] ,
+        { , examples: ['Peut-être qu'il viendra.', 'Peut-être, je ne sais pas.'] ,
+        { , examples: ['Heureusement, personne n'est blessé.', 'Heureusement, j'avais un parapluie.'] ,
+        { , examples: ['Malheureusement, il pleut.', 'Malheureusement, c'est trop tard.'] ,
+        { , examples: ['Elle parle facilement trois langues.', 'J'ai facilement fini.'] ,
+        { , examples: ['Il respire difficilement.', 'J'ai difficilement compris.'] ,
+        { , examples: ['On travaille ensemble.', 'Elles sont toujours ensemble.'] 
+      ]
+    },
+    {
+      id: 'conn',
+      label: 'Conectores',
+      title: '50 Conectores más importantes',
+      desc: 'Esto es lo que te da fluidez. Pegan ideas, dan dirección al discurso.',
+      words: [
+        { , examples: ['Toi et moi.', 'Du pain et du beurre.'] ,
+        { , examples: ['Tu veux du thé ou du café?', 'Rouge ou bleu?'] ,
+        { id: 'c3', num: 3, word: 'mais', translation: 'pero', examples: ['Je veux venir, mais je suis fatigué.'] },
+        { id: 'c4', num: 4, word: 'donc', translation: 'entonces/por lo tanto', examples: ['Je pense, donc je suis.'] },
+        { , examples: ['Car il est malade.', 'Je reste car il pleut.'] ,
+        { id: 'c6', num: 6, word: 'parce que', translation: 'porque', examples: ['Parce que je le veux.'] },
+        { , examples: ['Puisque tu le dis.', 'Puisqu'il est tard, on part.'] ,
+        { , examples: ['Comme il pleut, je reste.', 'Fais comme moi.'] ,
+        { , examples: ['Si tu veux, on y va.', 'Si j'avais le temps...'] ,
+        { , examples: ['Quand il arrive, je pars.', 'Appelle-moi quand tu peux.'] ,
+        { , examples: ['Lorsque je suis arrivé, elle partait.', 'Lorsqu'il pleut, je lis.'] ,
+        { , examples: ['Dès que j'arrive, je t'appelle.', 'Dès qu'il a fini, il est parti.'] ,
+        { , examples: ['Pendant que tu cuisines, je nettoie.', 'Pendant qu'il dormait...'] ,
+        { , examples: ['Tandis que je lis, elle regarde la télé.', 'Tandis qu'il est riche, son frère est pauvre.'] ,
+        { , examples: ['Avant qu'il arrive, prépare tout.', 'Avant que tu partes...'] ,
+        { , examples: ['Après qu'il est parti, j'ai pleuré.', 'Après qu'elle a mangé...'] ,
+        { , examples: ['Depuis qu'il est parti, je suis triste.', 'Depuis que je te connais...'] ,
+        { , examples: ['Jusqu'à ce qu'il revienne.', 'Attends jusqu'à ce que je finisse.'] ,
+        { , examples: ['Pour que tu comprennes.', 'Je parle fort pour que tout le monde entende.'] ,
+        { , examples: ['Afin que tout soit clair.', 'Afin qu'il puisse venir.'] ,
+        { , examples: ['Bien qu'il pleuve, je sors.', 'Bien qu'elle soit fatiguée...'] ,
+        { , examples: ['Quoique ce soit difficile.', 'Quoiqu'il dise...'] ,
+        { , examples: ['Même si c'est cher, je l'achète.', 'Même s'il pleut, j'irai.'] ,
+        { , examples: ['À condition que tu viennes.', 'À condition qu'il fasse beau.'] ,
+        { , examples: ['À moins qu'il ne pleuve.', 'À moins que tu ne veuilles pas.'] ,
+        { , examples: ['Sans que je le sache.', 'Sans qu'il me le dise.'] ,
+        { , examples: ['C'est pour toi.', 'Je travaille pour gagner de l'argent.'] ,
+        { , examples: ['Je passe par le parc.', 'Par la fenêtre, je vois la mer.'] ,
+        { , examples: ['Je viens avec toi.', 'Du pain avec du beurre.'] ,
+        { , examples: ['Je pars sans toi.', 'Un café sans sucre.'] ,
+        { , examples: ['D'abord, je me lève.', 'D'abord, il faut préparer.'] ,
+        { , examples: ['Ensuite, je prends le bus.', 'Ensuite, on mange.'] ,
+        { , examples: ['Puis je vais travailler.', 'Puis on est rentrés.'] ,
+        { , examples: ['Enfin, c'est fini!', 'Enfin, on est arrivés.'] ,
+        { , examples: ['En premier lieu, je remercie...', 'En premier lieu, il faut...'] ,
+        { , examples: ['En dernier lieu, je conclus.', 'En dernier lieu, on visite...'] ,
+        { , examples: ['Par contre, il est cher.', 'Par contre, elle est sympa.'] ,
+        { , examples: ['En revanche, c'est bon.', 'En revanche, il est lent.'] ,
+        { , examples: ['Cependant, je ne suis pas d'accord.', 'Cependant, il essaie.'] ,
+        { , examples: ['Pourtant, c'est vrai.', 'Pourtant, il a essayé.'] ,
+        { , examples: ['Néanmoins, je continue.', 'Néanmoins, elle a réussi.'] ,
+        { , examples: ['Toutefois, je préfère attendre.', 'Toutefois, il est possible...'] ,
+        { , examples: ['En effet, c'est vrai.', 'En effet, il a raison.'] ,
+        { , examples: ['Effectivement, c'est arrivé.', 'Effectivement, tu as raison.'] ,
+        { , examples: ['Par ailleurs, il faut noter...', 'Par ailleurs, je voudrais...'] ,
+        { , examples: ['D'ailleurs, je t'ai vu hier.', 'D'ailleurs, c'est une bonne idée.'] ,
+        { , examples: ['En plus, il est sympa.', 'En plus, c'est gratuit.'] ,
+        { , examples: ['De plus, il faut considérer...', 'De plus, elle est intelligente.'] ,
+        { , examples: ['Finalement, on est restés.', 'Finalement, c'était bien.'] ,
+        { , examples: ['Bref, c'était une bonne journée.', 'Bref, on a gagné.'] 
+      ]
+    },
+    {
+      id: 'adj',
+      label: 'Adjetivos',
+      title: '10 Adjetivos esenciales',
+      desc: 'En francés los adjetivos concuerdan en género y número. Generalmente van después del sustantivo.',
+      words: [
+        { id: 'adj1', num: 1, word: 'bon / bonne', translation: 'bueno/a', examples: ['C\'est un bon film.', 'Une bonne idée.', 'Bonne journée!'] },
+        { id: 'adj2', num: 2, word: 'mauvais / mauvaise', translation: 'malo/a', examples: ['Un mauvais choix.', 'De mauvaises nouvelles.'] },
+        { id: 'adj3', num: 3, word: 'grand / grande', translation: 'grande/alto', examples: ['Un grand homme.', 'Une grande maison.'] },
+        { id: 'adj4', num: 4, word: 'petit / petite', translation: 'pequeño/a', examples: ['Un petit chien.', 'Une petite fille.'] },
+        { id: 'adj5', num: 5, word: 'beau / belle', translation: 'lindo/a, hermoso/a', examples: ['Un beau garçon.', 'Une belle femme.'] },
+        { id: 'adj6', num: 6, word: 'joli / jolie', translation: 'lindo/a (cotidiano)', examples: ['Un joli sourire.', 'Une jolie robe.'] },
+        { id: 'adj7', num: 7, word: 'nouveau / nouvelle', translation: 'nuevo/a', examples: ['Un nouveau projet.', 'Une nouvelle voiture.'] },
+        { id: 'adj8', num: 8, word: 'vieux / vieille', translation: 'viejo/a', examples: ['Un vieux livre.', 'Une vieille amie.'] },
+        { id: 'adj9', num: 9, word: 'jeune', translation: 'joven (invariable)', examples: ['Un jeune homme.', 'Une jeune fille.'] },
+        { id: 'adj10', num: 10, word: 'heureux / heureuse', translation: 'feliz', examples: ['Je suis heureux.', 'Elle est heureuse.'] }
+      ]
+    }
+  ]
+};
+
+initStudy('fr', DATA);
+</script>
+</body>
+</html>

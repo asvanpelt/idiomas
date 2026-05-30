@@ -1,0 +1,541 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inglés — Guía de Vocabulario</title>
+<link rel="stylesheet" href="study.css">
+</head>
+<body>
+<div class="app">
+  <header>
+    <a href="index.html" class="logo">Vocab</a>
+    <div class="theme-toggle">
+      <button class="theme-btn" data-theme="light">Claro</button>
+      <button class="theme-btn" data-theme="dark">Oscuro</button>
+      <button class="theme-btn" data-theme="eink">E-Ink</button>
+    </div>
+  </header>
+  <p class="progress-text">0 de 0 palabras aprendidas (0%)</p>
+  <div class="progress-bar"><div class="progress-fill" style="width:0%"></div></div>
+  <nav class="nav-blocks"></nav>
+  <div class="controls">
+    <input class="search-box" type="text" placeholder="Buscar palabra o traducción...">
+    <button class="filter-btn active" data-filter="all">Todas</button>
+    <button class="filter-btn" data-filter="pending">Pendientes</button>
+    <button class="filter-btn" data-filter="learned">Aprendidas</button>
+  </div>
+  <div class="blocks-container"></div>
+</div>
+<script src="study.js"></script>
+<script>
+const DATA = {
+  blocks: [
+    {
+      id: 'grammar',
+      label: 'Gramática',
+      title: 'Peculiaridades del inglés',
+      desc: 'Lo que tenés que entender sí o sí antes de avanzar.',
+      grammar: [
+        {
+          title: 'Phrasal verbs',
+          content: `<p>Un mismo verbo cambia totalmente de significado con la preposición. <strong>No se pueden traducir literalmente.</strong></p>
+<table><tr><th>Verbo base</th><th>+ preposición</th><th>Significado</th></tr>
+<tr><td><strong>get</strong></td><td>get up</td><td>levantarse</td></tr>
+<tr><td><strong>get</strong></td><td>get on</td><td>subir (al bus, al avión)</td></tr>
+<tr><td><strong>get</strong></td><td>get off</td><td>bajarse</td></tr>
+<tr><td><strong>get</strong></td><td>get along (with)</td><td>llevarse bien (con)</td></tr>
+<tr><td><strong>get</strong></td><td>get over</td><td>superar</td></tr>
+<tr><td><strong>look</strong></td><td>look for</td><td>buscar</td></tr>
+<tr><td><strong>look</strong></td><td>look after</td><td>cuidar</td></tr>
+<tr><td><strong>look</strong></td><td>look forward to</td><td>esperar con ganas</td></tr>
+<tr><td><strong>give</strong></td><td>give up</td><td>rendirse</td></tr>
+<tr><td><strong>take</strong></td><td>take off</td><td>despegar / quitarse (ropa)</td></tr>
+<tr><td><strong>put</strong></td><td>put on</td><td>ponerse (ropa)</td></tr>
+<tr><td><strong>put</strong></td><td>put up with</td><td>aguantar, tolerar</td></tr></table>
+<p>Aprendé los phrasal verbs como <strong>bloques completos</strong>, no traduciendo cada palabra.</p>`
+        },
+        {
+          title: 'La "S" de la tercera persona + Auxiliares',
+          content: `<p>En <strong>presente simple</strong>, los verbos en 3ª persona singular (he/she/it) llevan <strong>-s</strong>:</p>
+<p>I work. / He <strong>works</strong>. — They eat. / She <strong>eats</strong>.</p>
+<p>Para preguntar y negar en presente y pasado necesitás un auxiliar:</p>
+<table><tr><th>Tipo</th><th>Ejemplo</th></tr>
+<tr><td>Pregunta presente</td><td><strong>Do</strong> you speak English? / <strong>Does</strong> she like coffee?</td></tr>
+<tr><td>Pregunta pasado</td><td><strong>Did</strong> they come?</td></tr>
+<tr><td>Negación</td><td>I <strong>don't</strong> know. / He <strong>doesn't</strong> know. / We <strong>didn't</strong> see it.</td></tr></table>`
+        },
+        {
+          title: 'Tiempos continuos (-ing) + Artículos',
+          content: `<p>El inglés usa mucho el <strong>-ing</strong> para acciones que están pasando:</p>
+<p>I <strong>am working</strong> now. — She <strong>was sleeping</strong> when I called.</p>
+<p>Artículos:</p>
+<table><tr><th>Artículo</th><th>Uso</th><th>Ejemplo</th></tr>
+<tr><td><strong>a</strong></td><td>ante consonante</td><td>a book</td></tr>
+<tr><td><strong>an</strong></td><td>ante sonido vocal</td><td>an apple, an hour</td></tr>
+<tr><td><strong>the</strong></td><td>definido (el/la)</td><td>the car</td></tr></table>`
+        },
+        {
+          title: '30 Phrasal verbs esenciales',
+          content: `<p>Los phrasal verbs son la esencia del inglés hablado. <strong>No se traducen literalmente</strong> — aprendé el significado del bloque completo.</p>
+<table><tr><th>Phrasal verb</th><th>Significado</th><th>Ejemplo</th></tr>
+<tr><td><strong>get up</strong></td><td>levantarse</td><td>I get up at 7 every day.</td></tr>
+<tr><td><strong>get on</strong></td><td>subir (al bus, tren) / llevarse bien</td><td>How do you get on with your boss?</td></tr>
+<tr><td><strong>get off</strong></td><td>bajarse (de un vehículo)</td><td>I get off at the next stop.</td></tr>
+<tr><td><strong>get along (with)</strong></td><td>llevarse bien</td><td>I get along with everyone.</td></tr>
+<tr><td><strong>get over</strong></td><td>superar (algo doloroso)</td><td>She got over her fear of flying.</td></tr>
+<tr><td><strong>look for</strong></td><td>buscar</td><td>I'm looking for my keys.</td></tr>
+<tr><td><strong>look after</strong></td><td>cuidar</td><td>She looks after her elderly mother.</td></tr>
+<tr><td><strong>look up</strong></td><td>buscar (info en diccionario/internet)</td><td>I looked it up on Google.</td></tr>
+<tr><td><strong>look forward to</strong></td><td>esperar con ganas (+ -ing)</td><td>I look forward to seeing you.</td></tr>
+<tr><td><strong>look out</strong></td><td>tener cuidado / vigilar</td><td>Look out for cars.</td></tr>
+<tr><td><strong>give up</strong></td><td>rendirse / dejar (un hábito)</td><td>I gave up smoking last year.</td></tr>
+<tr><td><strong>give in</strong></td><td>ceder</td><td>Don't give in to pressure.</td></tr>
+<tr><td><strong>give away</strong></td><td>regalar / revelar</td><td>Don't give away the secret!</td></tr>
+<tr><td><strong>give back</strong></td><td>devolver</td><td>Give it back!</td></tr>
+<tr><td><strong>take off</strong></td><td>despegar / quitarse (ropa)</td><td>The plane takes off at 6 PM.</td></tr>
+<tr><td><strong>take on</strong></td><td>aceptar (un reto, trabajo)</td><td>She took on the challenge.</td></tr>
+<tr><td><strong>take after</strong></td><td>parecerse a (familiar)</td><td>She takes after her mother.</td></tr>
+<tr><td><strong>take care of</strong></td><td>cuidar / encargarse de</td><td>I'll take care of it.</td></tr>
+<tr><td><strong>put on</strong></td><td>ponerse (ropa) / encender</td><td>Put on your jacket.</td></tr>
+<tr><td><strong>put off</strong></td><td>posponer</td><td>The meeting was put off.</td></tr>
+<tr><td><strong>put up with</strong></td><td>aguantar / tolerar</td><td>I can't put up with this noise.</td></tr>
+<tr><td><strong>put away</strong></td><td>guardar</td><td>Put away your toys.</td></tr>
+<tr><td><strong>find out</strong></td><td>descubrir / enterarse</td><td>How did you find out?</td></tr>
+<tr><td><strong>work out</strong></td><td>hacer ejercicio / resolver</td><td>I work out three times a week.</td></tr>
+<tr><td><strong>turn on / off</strong></td><td>encender / apagar</td><td>Turn off the TV.</td></tr>
+<tr><td><strong>turn up / down</strong></td><td>subir / bajar (volumen) / aparecer</td><td>Turn up the music!</td></tr>
+<tr><td><strong>run into</strong></td><td>encontrarse por casualidad</td><td>I ran into my ex yesterday.</td></tr>
+<tr><td><strong>come up with</strong></td><td>proponer / idear</td><td>She came up with a great idea.</td></tr>
+<tr><td><strong>break down</strong></td><td>romperse (máquina) / desplomarse</td><td>My car broke down.</td></tr>
+<tr><td><strong>show up</strong></td><td>aparecer</td><td>He never showed up.</td></tr></table>
+<p>⚠️ <strong>look forward to</strong> va seguido de sustantivo o verbo en <strong>-ing</strong>, nunca infinitivo. No es "look forward to see" — es "look forward to seeing".</p>`
+        },
+        {
+          title: '60 Verbos irregulares',
+          content: `<p>Los verbos irregulares no siguen el patrón -ed en pasado. Hay que memorizar las 3 formas.</p>
+<table><tr><th>Infinitivo</th><th>Past Simple</th><th>Past Participle</th><th>Significado</th></tr>
+<tr><td>arise</td><td>arose</td><td>arisen</td><td>surgir</td></tr>
+<tr><td>awake</td><td>awoke</td><td>awoken</td><td>despertar</td></tr>
+<tr><td>be</td><td>was/were</td><td>been</td><td>ser/estar</td></tr>
+<tr><td>beat</td><td>beat</td><td>beaten</td><td>golpear</td></tr>
+<tr><td>become</td><td>became</td><td>become</td><td>volverse</td></tr>
+<tr><td>begin</td><td>began</td><td>begun</td><td>comenzar</td></tr>
+<tr><td>bend</td><td>bent</td><td>bent</td><td>doblar</td></tr>
+<tr><td>bet</td><td>bet</td><td>bet</td><td>apostar</td></tr>
+<tr><td>bite</td><td>bit</td><td>bitten</td><td>morder</td></tr>
+<tr><td>bleed</td><td>bled</td><td>bled</td><td>sangrar</td></tr>
+<tr><td>blow</td><td>blew</td><td>blown</td><td>soplar</td></tr>
+<tr><td>break</td><td>broke</td><td>broken</td><td>romper</td></tr>
+<tr><td>bring</td><td>brought</td><td>brought</td><td>traer</td></tr>
+<tr><td>build</td><td>built</td><td>built</td><td>construir</td></tr>
+<tr><td>burn</td><td>burnt/burned</td><td>burnt/burned</td><td>quemar</td></tr>
+<tr><td>buy</td><td>bought</td><td>bought</td><td>comprar</td></tr>
+<tr><td>catch</td><td>caught</td><td>caught</td><td>atrapar</td></tr>
+<tr><td>choose</td><td>chose</td><td>chosen</td><td>elegir</td></tr>
+<tr><td>come</td><td>came</td><td>come</td><td>venir</td></tr>
+<tr><td>cost</td><td>cost</td><td>cost</td><td>costar</td></tr>
+<tr><td>cut</td><td>cut</td><td>cut</td><td>cortar</td></tr>
+<tr><td>deal</td><td>dealt</td><td>dealt</td><td>tratar/repartir</td></tr>
+<tr><td>do</td><td>did</td><td>done</td><td>hacer</td></tr>
+<tr><td>draw</td><td>drew</td><td>drawn</td><td>dibujar</td></tr>
+<tr><td>drink</td><td>drank</td><td>drunk</td><td>beber</td></tr>
+<tr><td>drive</td><td>drove</td><td>driven</td><td>manejar</td></tr>
+<tr><td>eat</td><td>ate</td><td>eaten</td><td>comer</td></tr>
+<tr><td>fall</td><td>fell</td><td>fallen</td><td>caer</td></tr>
+<tr><td>feed</td><td>fed</td><td>fed</td><td>alimentar</td></tr>
+<tr><td>feel</td><td>felt</td><td>felt</td><td>sentir</td></tr>
+<tr><td>fight</td><td>fought</td><td>fought</td><td>pelear</td></tr>
+<tr><td>find</td><td>found</td><td>found</td><td>encontrar</td></tr>
+<tr><td>fly</td><td>flew</td><td>flown</td><td>volar</td></tr>
+<tr><td>forget</td><td>forgot</td><td>forgotten</td><td>olvidar</td></tr>
+<tr><td>forgive</td><td>forgave</td><td>forgiven</td><td>perdonar</td></tr>
+<tr><td>freeze</td><td>froze</td><td>frozen</td><td>congelar</td></tr>
+<tr><td>get</td><td>got</td><td>got/gotten</td><td>conseguir</td></tr>
+<tr><td>give</td><td>gave</td><td>given</td><td>dar</td></tr>
+<tr><td>go</td><td>went</td><td>gone</td><td>ir</td></tr>
+<tr><td>grow</td><td>grew</td><td>grown</td><td>crecer</td></tr>
+<tr><td>have</td><td>had</td><td>had</td><td>tener</td></tr>
+<tr><td>hear</td><td>heard</td><td>heard</td><td>oír</td></tr>
+<tr><td>hide</td><td>hid</td><td>hidden</td><td>esconder</td></tr>
+<tr><td>hold</td><td>held</td><td>held</td><td>sostener</td></tr>
+<tr><td>keep</td><td>kept</td><td>kept</td><td>mantener</td></tr>
+<tr><td>know</td><td>knew</td><td>known</td><td>saber</td></tr>
+<tr><td>lead</td><td>led</td><td>led</td><td>liderar</td></tr>
+<tr><td>leave</td><td>left</td><td>left</td><td>dejar</td></tr>
+<tr><td>lend</td><td>lent</td><td>lent</td><td>prestar</td></tr>
+<tr><td>let</td><td>let</td><td>let</td><td>permitir</td></tr>
+<tr><td>lie</td><td>lay</td><td>lain</td><td>yacer</td></tr>
+<tr><td>lose</td><td>lost</td><td>lost</td><td>perder</td></tr>
+<tr><td>make</td><td>made</td><td>made</td><td>hacer</td></tr>
+<tr><td>mean</td><td>meant</td><td>meant</td><td>significar</td></tr>
+<tr><td>meet</td><td>met</td><td>met</td><td>encontrarse</td></tr>
+<tr><td>pay</td><td>paid</td><td>paid</td><td>pagar</td></tr>
+<tr><td>put</td><td>put</td><td>put</td><td>poner</td></tr>
+<tr><td>read</td><td>read /red/</td><td>read /red/</td><td>leer</td></tr>
+<tr><td>ride</td><td>rode</td><td>ridden</td><td>montar</td></tr>
+<tr><td>ring</td><td>rang</td><td>rung</td><td>sonar</td></tr>
+<tr><td>rise</td><td>rose</td><td>risen</td><td>levantarse</td></tr></table>`
+        }
+      ]
+    },
+    {
+      id: 'verb1',
+      label: 'Verbos 1-50',
+      title: 'Verbos esenciales (1-50)',
+      desc: 'Los 50 verbos más frecuentes del inglés.',
+      words: [
+        { id: 'v1', num: 1, word: 'be', translation: 'ser/estar', examples: ['I am tired. — Estoy cansado.', 'She is a doctor. — Es médica.', 'We were at the party. — Estábamos en la fiesta.'] },
+        { id: 'v2', num: 2, word: 'have', translation: 'tener/haber', examples: ['I have a car. — Tengo un auto.', 'She has finished her work. — Terminó su trabajo.'] },
+        { id: 'v3', num: 3, word: 'do', translation: 'hacer / auxiliar', examples: ['I do my homework every day.', 'Do you speak English?', 'She didn\'t do it on purpose.'] },
+        { id: 'v4', num: 4, word: 'say', translation: 'decir', examples: ['He said hello.', 'What did you say?'] },
+        { id: 'v5', num: 5, word: 'go', translation: 'ir', examples: ['I go to work by bus.', 'Let\'s go!', 'She went home early.'] },
+        { id: 'v6', num: 6, word: 'get', translation: 'obtener/conseguir/llegar', examples: ['I got a new job.', 'When do you get home?', 'Get up!'] },
+        { id: 'v7', num: 7, word: 'make', translation: 'hacer/fabricar', examples: ['I\'ll make dinner tonight.', 'She made a mistake.'] },
+        { id: 'v8', num: 8, word: 'know', translation: 'saber/conocer', examples: ['I don\'t know.', 'Do you know him?', 'She knew the answer.'] },
+        { id: 'v9', num: 9, word: 'think', translation: 'pensar', examples: ['I think you\'re right.', 'What do you think?'] },
+        { id: 'v10', num: 10, word: 'take', translation: 'tomar/llevar', examples: ['Take this with you.', 'I\'ll take the bus.'] },
+        { id: 'v11', num: 11, word: 'see', translation: 'ver', examples: ['I see what you mean.', 'Did you see the movie?'] },
+        { id: 'v12', num: 12, word: 'come', translation: 'venir', examples: ['Come here!', 'She came late.'] },
+        { id: 'v13', num: 13, word: 'want', translation: 'querer', examples: ['I want a coffee.', 'Do you want to go out?'] },
+        { id: 'v14', num: 14, word: 'look', translation: 'mirar/parecer', examples: ['Look at this!', 'You look tired.'] },
+        { id: 'v15', num: 15, word: 'use', translation: 'usar', examples: ['Can I use your phone?', 'I use Google every day.'] },
+        { id: 'v16', num: 16, word: 'find', translation: 'encontrar', examples: ['I can\'t find my wallet.', 'She found a job.'] },
+        { id: 'v17', num: 17, word: 'give', translation: 'dar', examples: ['Give me a minute.', 'He gave her a gift.'] },
+        { id: 'v18', num: 18, word: 'tell', translation: 'decir/contar', examples: ['Tell me the truth.', 'She told me a secret.'] },
+        { id: 'v19', num: 19, word: 'work', translation: 'trabajar/funcionar', examples: ['I work from home.', 'Does it work?'] },
+        { id: 'v20', num: 20, word: 'call', translation: 'llamar', examples: ['Call me later.', 'What\'s this called?'] },
+        { id: 'v21', num: 21, word: 'try', translation: 'intentar/probar', examples: ['I\'ll try my best.', 'Try this cake!'] },
+        { id: 'v22', num: 22, word: 'ask', translation: 'preguntar/pedir', examples: ['Can I ask you something?', 'He asked for help.'] },
+        { id: 'v23', num: 23, word: 'need', translation: 'necesitar', examples: ['I need a break.', 'You don\'t need to apologize.'] },
+        { id: 'v24', num: 24, word: 'feel', translation: 'sentir/sentirse', examples: ['I feel sick.', 'How do you feel?'] },
+        { id: 'v25', num: 25, word: 'become', translation: 'convertirse/volverse', examples: ['He became a famous artist.', 'It\'s becoming difficult.'] },
+        { id: 'v26', num: 26, word: 'leave', translation: 'dejar/irse', examples: ['I leave at 8.', 'Don\'t leave me!'] },
+        { id: 'v27', num: 27, word: 'put', translation: 'poner', examples: ['Put it here.', 'He put on his coat.'] },
+        { id: 'v28', num: 28, word: 'mean', translation: 'significar', examples: ['What does this mean?', 'She means a lot to me.'] },
+        { id: 'v29', num: 29, word: 'keep', translation: 'mantener/seguir', examples: ['Keep going!', 'I\'ll keep the secret.'] },
+        { id: 'v30', num: 30, word: 'let', translation: 'dejar/permitir', examples: ['Let me help you.', 'Let\'s go.'] },
+        { id: 'v31', num: 31, word: 'begin', translation: 'empezar', examples: ['The class begins at 9.', 'He began to cry.'] },
+        { id: 'v32', num: 32, word: 'seem', translation: 'parecer', examples: ['It seems easy.', 'You seem upset.'] },
+        { id: 'v33', num: 33, word: 'help', translation: 'ayudar', examples: ['Can you help me?', 'I can\'t help it.'] },
+        { id: 'v34', num: 34, word: 'show', translation: 'mostrar', examples: ['Show me your work.', 'It shows.'] },
+        { id: 'v35', num: 35, word: 'hear', translation: 'oír', examples: ['I can\'t hear you.', 'Did you hear that?'] },
+        { id: 'v36', num: 36, word: 'play', translation: 'jugar/tocar', examples: ['Kids play in the park.', 'He plays guitar.'] },
+        { id: 'v37', num: 37, word: 'run', translation: 'correr', examples: ['I run every morning.', 'She runs a business.'] },
+        { id: 'v38', num: 38, word: 'move', translation: 'mover/mudarse', examples: ['Don\'t move!', 'We\'re moving to Madrid.'] },
+        { id: 'v39', num: 39, word: 'live', translation: 'vivir', examples: ['I live in Buenos Aires.', 'She lives alone.'] },
+        { id: 'v40', num: 40, word: 'believe', translation: 'creer', examples: ['I believe you.', 'Do you believe in luck?'] },
+        { id: 'v41', num: 41, word: 'hold', translation: 'sostener', examples: ['Hold this for me.', 'Hold on a second.'] },
+        { id: 'v42', num: 42, word: 'bring', translation: 'traer', examples: ['Bring your friends.', 'She brought a cake.'] },
+        { id: 'v43', num: 43, word: 'happen', translation: 'pasar/ocurrir', examples: ['What happened?', 'It happens.'] },
+        { id: 'v44', num: 44, word: 'write', translation: 'escribir', examples: ['I write every day.', 'She wrote a novel.'] },
+        { id: 'v45', num: 45, word: 'provide', translation: 'proveer', examples: ['We provide free service.', 'They provided food.'] },
+        { id: 'v46', num: 46, word: 'sit', translation: 'sentarse', examples: ['Sit down, please.', 'He sat next to me.'] },
+        { id: 'v47', num: 47, word: 'stand', translation: 'estar de pie / aguantar', examples: ['Stand up!', 'I can\'t stand the noise.'] },
+        { id: 'v48', num: 48, word: 'lose', translation: 'perder', examples: ['Don\'t lose hope.', 'I lost my keys.'] },
+        { id: 'v49', num: 49, word: 'pay', translation: 'pagar', examples: ['I\'ll pay for dinner.', 'Pay attention!'] },
+        { id: 'v50', num: 50, word: 'meet', translation: 'conocer/encontrarse', examples: ['Nice to meet you.', 'Let\'s meet at 6.'] }
+      ]
+    },
+    {
+      id: 'verb2',
+      label: 'Verbos 51-100',
+      title: 'Acción y movimiento (51-100)',
+      desc: 'Verbos de acción, movimiento y vida cotidiana.',
+      words: [
+        { , examples: ['The price includes tax.', 'Everyone was included in the list.'] ,
+        { , examples: ['Let's continue tomorrow.', 'She continued working despite the noise.'] ,
+        { , examples: ['Set the alarm for 7 AM.', 'The rules were set by the committee.'] ,
+        { , examples: ['I want to learn French.', 'She learned to code online.'] ,
+        { , examples: ['The weather changed suddenly.', 'I changed my mind.'] ,
+        { , examples: ['She leads the marketing team.', 'This road leads to the beach.'] ,
+        { , examples: ['I don't understand the question.', 'Do you understand French?'] ,
+        { , examples: ['We watched a movie last night.', 'Watch your step!'] ,
+        { , examples: ['Follow me, I know the way.', 'I follow her on Instagram.'] ,
+        { , examples: ['The bus stopped at the corner.', 'Stop talking, please.'] ,
+        { , examples: ['She created a beautiful website.', 'Let's create something new.'] ,
+        { , examples: ['Do you speak English?', 'She speaks three languages.'] ,
+        { , examples: ['I read every night before bed.', 'Have you read this book?'] ,
+        { , examples: ['I spent two hours on this.', 'She spends too much money on clothes.'] ,
+        { , examples: ['Children grow so fast.', 'The company grew 30% last year.'] ,
+        { , examples: ['Open the window, please.', 'The store opens at 9 AM.'] ,
+        { , examples: ['I walk to work every day.', 'We walked along the river.'] ,
+        { , examples: ['We won the match!', 'She won first prize.'] ,
+        { , examples: ['They offered me the job.', 'Can I offer you a drink?'] ,
+        { , examples: ['I remember that day clearly.', 'Do you remember her name?'] ,
+        { , examples: ['We're considering moving abroad.', 'Consider all the options first.'] ,
+        { , examples: ['A problem appeared suddenly.', 'He appears to be tired.'] ,
+        { , examples: ['I bought a new phone.', 'Where did you buy that?'] ,
+        { , examples: ['I'm waiting for the bus.', 'Wait a moment, please.'] ,
+        { , examples: ['They served dinner at 8.', 'This app serves millions of users.'] ,
+        { , examples: ['The old tree died last winter.', 'Her grandfather died peacefully.'] ,
+        { , examples: ['I sent you an email.', 'She sent a package yesterday.'] ,
+        { , examples: ['I expect good results.', 'We're expecting visitors tomorrow.'] ,
+        { , examples: ['They built this house in 1990.', 'Rome wasn't built in a day.'] ,
+        { , examples: ['Stay here, I'll be right back.', 'We stayed at a nice hotel.'] ,
+        { , examples: ['Be careful, don't fall!', 'The leaves fell from the trees.'] ,
+        { , examples: ['We reached the top of the mountain.', 'I couldn't reach her by phone.'] ,
+        { , examples: ['The hunter killed a deer.', 'This bacteria kills millions.'] ,
+        { , examples: ['She raised three children alone.', 'Raise your hand if you know.'] ,
+        { , examples: ['Pass me the salt, please.', 'She passed the exam with flying colors.'] ,
+        { , examples: ['He sells insurance.', 'The house was sold last week.'] ,
+        { , examples: ['This job requires experience.', 'Plants require water and sunlight.'] ,
+        { , examples: ['She reported the incident.', 'The newspaper reported the story.'] ,
+        { , examples: ['I decided to quit my job.', 'We decided on Italian food.'] ,
+        { , examples: ['Pull the door to open it.', 'She pulled his arm.'] ,
+        { , examples: ['I carry my laptop everywhere.', 'This bag carries everything.'] ,
+        { , examples: ['Don't break the glass.', 'The machine broke yesterday.'] ,
+        { , examples: ['Cover your mouth when you cough.', 'The blanket covers the whole bed.'] ,
+        { , examples: ['I drive to work every day.', 'She drives a red car.'] ,
+        { , examples: ['I like Italian food.', 'Would you like some coffee?'] ,
+        { , examples: ['Smoking is not allowed here.', 'My parents don't allow me to stay out late.'] ,
+        { , examples: ['She wears glasses.', 'I always wear a jacket in winter.'] ,
+        { , examples: ['Catch the ball!', 'I caught a cold last week.'] ,
+        { , examples: ['Listen to this song!', 'Are you listening to me?'] ,
+        { , examples: ['Add some salt to the soup.', 'She added a comment to the post.'] 
+      ]
+    },
+    {
+      id: 'verb3',
+      label: 'Verbos 101-150',
+      title: 'Vida cotidiana (101-150)',
+      desc: 'Verbos para el día a día: comer, dormir, viajar, emociones.',
+      words: [
+        { , examples: ['I eat breakfast at 8.', 'Let's eat out tonight.'] ,
+        { , examples: ['I drink coffee every morning.', 'You should drink more water.'] ,
+        { , examples: ['I usually sleep 7 hours.', 'The baby is sleeping.'] ,
+        { , examples: ['I wake up at 6 AM.', 'Wake me up when it's time.'] ,
+        { , examples: ['I love to cook Italian food.', 'She cooked dinner for everyone.'] ,
+        { , examples: ['I clean the house every Saturday.', 'The office is cleaned daily.'] ,
+        { , examples: ['I wash the dishes after dinner.', 'She washed her hands.'] ,
+        { , examples: ['I study two hours a day.', 'She studied medicine at university.'] ,
+        { , examples: ['She teaches English online.', 'My dad taught me to ride a bike.'] ,
+        { , examples: ['We visited our grandparents last weekend.', 'Have you ever visited Japan?'] ,
+        { , examples: ['I love to travel by train.', 'She traveled across Europe.'] ,
+        { , examples: ['The train arrives at 3 PM.', 'We arrived late to the party.'] ,
+        { , examples: ['Enter through the back door.', 'She entered the room quietly.'] ,
+        { , examples: ['Please exit through the rear.', 'He exited the building quickly.'] ,
+        { , examples: ['Birds fly south in winter.', 'I fly to Madrid next week.'] ,
+        { , examples: ['I swim every summer.', 'Can you swim?'] ,
+        { , examples: ['They danced all night.', 'She dances beautifully.'] ,
+        { , examples: ['She sings in a choir.', 'He sang a beautiful song.'] ,
+        { , examples: ['We laughed until we cried.', 'His jokes always make me laugh.'] ,
+        { , examples: ['She cried during the movie.', 'The baby cried all night.'] ,
+        { , examples: ['She smiled at me.', 'Always smile, it makes people happy.'] ,
+        { , examples: ['He kissed her goodbye.', 'She kissed the baby on the forehead.'] ,
+        { , examples: ['I love my family.', 'She loves reading novels.'] ,
+        { , examples: ['I hate waking up early.', 'She hates cold weather.'] ,
+        { , examples: ['I miss my friends from home.', 'Don't miss the train!'] ,
+        { , examples: ['I enjoy playing tennis.', 'She enjoys cooking on weekends.'] ,
+        { , examples: ['I hope it doesn't rain tomorrow.', 'She hopes to get the job.'] ,
+        { , examples: ['Don't worry about it.', 'She worries too much about exams.'] ,
+        { , examples: ['I forgot your name.', 'Don't forget to call me.'] ,
+        { , examples: ['I promise I'll be there.', 'She promised to help.'] ,
+        { , examples: ['I agree with you.', 'We agreed on a price.'] ,
+        { , examples: ['I disagree with that statement.', 'They disagreed on everything.'] ,
+        { , examples: ['They argued about money.', 'She argued that it was unfair.'] ,
+        { , examples: ['I apologize for being late.', 'She apologized to her friend.'] ,
+        { , examples: ['Thank you for your help.', 'I thanked her for the gift.'] ,
+        { , examples: ['Choose the one you like best.', 'She chose the red dress.'] ,
+        { , examples: ['Let's plan the trip together.', 'She planned everything perfectly.'] ,
+        { , examples: ['Prepare for the worst.', 'She prepared a great presentation.'] ,
+        { , examples: ['It depends on the weather.', 'Children depend on their parents.'] ,
+        { , examples: ['I ordered a pizza.', 'Order the files alphabetically.'] ,
+        { , examples: ['I shop online most of the time.', 'She shops at the local market.'] ,
+        { , examples: ['How much does this cost?', 'It costs a fortune!'] ,
+        { , examples: ['I save money every month.', 'She saved his life.'] ,
+        { , examples: ['She earns a good salary.', 'He earned respect from his peers.'] ,
+        { , examples: ['Let's share the bill.', 'She shared her lunch with me.'] 
+      ]
+    },
+    {
+      id: 'verb4',
+      label: 'Verbos 151-200',
+      title: 'Pensamiento, comunicación, emociones (151-200)',
+      desc: 'Verbos avanzados para expresarse con precisión.',
+      words: [
+        { , examples: ['We talked for hours.', 'I need to talk to you.'] ,
+        { , examples: ['Let's discuss this later.', 'We discussed the budget.'] ,
+        { , examples: ['Can you explain this to me?', 'She explained the rules clearly.'] ,
+        { , examples: ['Describe what you saw.', 'He described the suspect to police.'] ,
+        { , examples: ['She mentioned your name.', 'He mentioned that he was leaving.'] ,
+        { , examples: ['I suggest we leave early.', 'She suggested a great restaurant.'] ,
+        { , examples: ['I recommend this book.', 'She recommended him for the job.'] ,
+        { , examples: ['They invited us to dinner.', 'She invited all her friends.'] ,
+        { , examples: ['I accept your apology.', 'She accepted the job offer.'] ,
+        { , examples: ['I refuse to answer that.', 'She refused their invitation.'] ,
+        { , examples: ['I wonder what happened.', 'She wondered if he was coming.'] ,
+        { , examples: ['I just realized my mistake.', 'She realized she was lost.'] ,
+        { , examples: ['I noticed a strange smell.', 'She noticed him staring.'] ,
+        { , examples: ['I didn't recognize her at first.', 'Do you recognize this song?'] ,
+        { , examples: ['Imagine winning the lottery.', 'I can't imagine living without internet.'] ,
+        { , examples: ['I dream of traveling the world.', 'She dreamed about flying.'] ,
+        { , examples: ['I respect your opinion.', 'She earned everyone's respect.'] ,
+        { , examples: ['I trust you completely.', 'Don't trust strangers.'] ,
+        { , examples: ['I doubt he'll come.', 'She doubted her own abilities.'] ,
+        { , examples: ['I fear the worst.', 'She fears spiders.'] ,
+        { , examples: ['I relax by reading.', 'She relaxed on the beach.'] ,
+        { , examples: ['You need to rest more.', 'She rested after the long walk.'] ,
+        { , examples: ['I exercise every morning.', 'She exercises at the gym.'] ,
+        { , examples: ['Practice makes perfect.', 'She practices piano daily.'] ,
+        { , examples: ['I want to improve my English.', 'The situation improved a lot.'] ,
+        { , examples: ['She developed a new app.', 'The city developed rapidly.'] ,
+        { , examples: ['Let's start the meeting.', 'The movie starts at 8 PM.'] ,
+        { , examples: ['I finished the report.', 'Have you finished eating?'] ,
+        { , examples: ['She completed the marathon.', 'The project is almost completed.'] ,
+        { , examples: ['An accident occurred yesterday.', 'It never occurred to me.'] ,
+        { , examples: ['Do ghosts exist?', 'This problem exists everywhere.'] ,
+        { , examples: ['She proved everyone wrong.', 'The evidence proved his innocence.'] ,
+        { , examples: ['I failed the test.', 'The plan failed miserably.'] ,
+        { , examples: ['She succeeded in her career.', 'We succeeded in finishing on time.'] ,
+        { , examples: ['Avoid eating too much sugar.', 'She avoided answering the question.'] ,
+        { , examples: ['Prevention prevents disease.', 'Wear sunscreen to prevent sunburn.'] ,
+        { , examples: ['Protect your skin from the sun.', 'She protected her children.'] ,
+        { , examples: ['The army attacked at dawn.', 'He attacked the problem head-on.'] ,
+        { , examples: ['Defend your rights.', 'She defended her thesis.'] ,
+        { , examples: ['They fought bravely.', 'She fights for justice.'] ,
+        { , examples: ['Only the strong survive.', 'She survived the accident.'] ,
+        { , examples: ['Does it matter?', 'Your opinion matters to me.'] 
+      ]
+    },
+    {
+      id: 'adv',
+      label: 'Adverbios',
+      title: '50 Adverbios más importantes',
+      desc: 'Los adverbios te dan precisión y matiz instantáneamente.',
+      words: [
+        { , examples: ['I always wake up early.', 'She always smiles.'] ,
+        { , examples: ['I usually eat breakfast at 8.', 'She usually arrives on time.'] ,
+        { , examples: ['I often go to the gym.', 'We often eat out.'] ,
+        { , examples: ['Sometimes I read before bed.', 'She sometimes calls me.'] ,
+        { , examples: ['I rarely eat fast food.', 'She rarely complains.'] ,
+        { , examples: ['I never drink coffee at night.', 'She never lies.'] ,
+        { , examples: ['He seldom speaks in meetings.', 'I seldom go to the cinema.'] ,
+        { , examples: ['I'm working now.', 'Now is the time to act.'] ,
+        { , examples: ['I have a meeting today.', 'Today is a beautiful day.'] ,
+        { , examples: ['See you tomorrow.', 'Tomorrow will be better.'] ,
+        { , examples: ['I saw her yesterday.', 'Yesterday was Monday.'] ,
+        { , examples: ['I'll be there soon.', 'See you soon!'] ,
+        { , examples: ['I wake up early every day.', 'She arrived early.'] ,
+        { , examples: ['Don't be late!', 'She came late to the meeting.'] ,
+        { , examples: ['I've already eaten.', 'She already left.'] ,
+        { , examples: ['Have you finished yet?', 'I haven't eaten yet.'] ,
+        { , examples: ['She still lives here.', 'I still love that song.'] ,
+        { , examples: ['I recently moved.', 'She recently started a new job.'] ,
+        { , examples: ['She sings well.', 'I slept well last night.'] ,
+        { , examples: ['He played badly.', 'The team performed badly.'] ,
+        { , examples: ['She runs quickly.', 'He answered quickly.'] ,
+        { , examples: ['Walk slowly, please.', 'She speaks slowly.'] ,
+        { , examples: ['Drive carefully!', 'She carefully opened the box.'] ,
+        { , examples: ['She passed the exam easily.', 'I can do this easily.'] ,
+        { , examples: ['I hardly know her.', 'She hardly ever calls.'] ,
+        { , examples: ['I can see clearly now.', 'She explained it clearly.'] ,
+        { , examples: ['That's exactly what I meant.', 'She arrived at exactly 3 PM.'] ,
+        { , examples: ['I'm very tired.', 'She's very intelligent.'] ,
+        { , examples: ['It's quite good.', 'She's quite tall.'] ,
+        { , examples: ['I really like this.', 'She really cares about you.'] ,
+        { , examples: ['I'm so happy!', 'It's so beautiful.'] ,
+        { , examples: ['It's too expensive.', 'She's too young.'] ,
+        { , examples: ['Is it big enough?', 'I've had enough.'] ,
+        { , examples: ['I almost forgot!', 'She almost won.'] ,
+        { , examples: ['I nearly missed the train.', 'She nearly cried.'] ,
+        { , examples: ['I completely agree.', 'She completely forgot.'] ,
+        { , examples: ['You're absolutely right.', 'That's absolutely impossible.'] ,
+        { , examples: ['I totally forgot!', 'She totally agrees.'] ,
+        { , examples: ['Come here!', 'I live here.'] ,
+        { , examples: ['Put it there.', 'I went there last year.'] ,
+        { , examples: ['I've looked everywhere.', 'Love is everywhere.'] ,
+        { , examples: ['I have nowhere to go.', 'There's nowhere to hide.'] ,
+        { , examples: ['I left my keys somewhere.', 'Let's go somewhere quiet.'] ,
+        { , examples: ['Is there anywhere to eat?', 'I can go anywhere.'] ,
+        { , examples: ['Maybe I'll go.', 'Maybe she's right.'] ,
+        { , examples: ['Perhaps we should wait.', 'Perhaps it's true.'] ,
+        { , examples: ['I'll probably stay home.', 'She's probably busy.'] ,
+        { , examples: ['I'll definitely come.', 'She's definitely the best.'] ,
+        { , examples: ['I certainly agree.', 'She's certainly talented.'] ,
+        { , examples: ['However, I disagree.', 'It was raining; however, we went out.'] 
+      ]
+    },
+    {
+      id: 'conn',
+      label: 'Conectores',
+      title: '50 Conectores más importantes',
+      desc: 'Marcadores de registro: informales (and, but, so) vs formales (moreover, nevertheless).',
+      words: [
+        { , examples: ['You and I.', 'Bread and butter.'] ,
+        { , examples: ['I also like coffee.', 'She also speaks French.'] ,
+        { , examples: ['I want to go too.', 'She's coming too.'] ,
+        { , examples: ['She sings as well.', 'He plays piano as well.'] ,
+        { , examples: ['Moreover, the data is clear.', 'Moreover, we need more time.'] ,
+        { , examples: ['Furthermore, this is important.', 'Furthermore, we must act now.'] ,
+        { , examples: ['In addition, we offer training.', 'In addition to that, it's free.'] ,
+        { , examples: ['Besides, it's too late.', 'Besides the rain, it was fun.'] ,
+        { , examples: ['Plus, it's cheap.', 'Plus, she's experienced.'] ,
+        { , examples: ['I like it, but it's expensive.', 'Small but strong.'] ,
+        { , examples: ['However, I disagree.', 'It's cheap; however, it's slow.'] ,
+        { , examples: ['Nevertheless, we continued.', 'Nevertheless, she tried.'] ,
+        { , examples: ['Nonetheless, it worked.', 'Nonetheless, we succeeded.'] ,
+        { , examples: ['On the other hand, it's risky.', 'On the other hand, she might say yes.'] ,
+        { , examples: ['It's strange yet true.', 'Small yet powerful.'] ,
+        { , examples: ['Still, I believe in you.', 'It's hard; still, we try.'] ,
+        { , examples: ['Although it rained, we went out.', 'Although she's young, she's smart.'] ,
+        { , examples: ['Though it's late, I'll try.', 'She came, though she was tired.'] ,
+        { , examples: ['While I cook, you clean.', 'While it's true, it's misleading.'] ,
+        { , examples: ['He's tall, whereas she's short.', 'I like tea, whereas he prefers coffee.'] ,
+        { , examples: ['Despite the rain, we went.', 'Despite everything, she smiled.'] ,
+        { , examples: ['In spite of the cold, I went out.', 'In spite of fear, she tried.'] ,
+        { , examples: ['I stayed home because I was sick.', 'Because it rained, we cancelled.'] ,
+        { , examples: ['Because of the rain, we stayed.', 'Because of you, I'm happy.'] ,
+        { , examples: ['Since you're here, let's start.', 'I've lived here since 2020.'] ,
+        { , examples: ['As it was late, we left.', 'As you know, I'm busy.'] ,
+        { , examples: ['Due to the storm, flights were cancelled.', 'Due to illness, she missed work.'] ,
+        { , examples: ['Owing to bad weather, the event was postponed.', 'Owing to his effort, we won.'] ,
+        { , examples: ['I was tired, so I went to bed.', 'It rained, so we stayed in.'] ,
+        { , examples: ['Therefore, we must act.', 'Therefore, the answer is yes.'] ,
+        { , examples: ['Thus, we reached a conclusion.', 'Thus began a new era.'] ,
+        { , examples: ['Consequently, she lost her job.', 'Consequently, we changed plans.'] ,
+        { , examples: ['As a result, we won.', 'As a result, prices went up.'] ,
+        { , examples: ['I was sick, that's why I stayed.', 'That's why I called you.'] ,
+        { , examples: ['I study hard so that I can pass.', 'She left early so that she wouldn't be late.'] ,
+        { , examples: ['In order to succeed, work hard.', 'In order to learn, practice daily.'] ,
+        { , examples: ['I study to learn.', 'Go to the store to buy milk.'] ,
+        { , examples: ['First, preheat the oven.', 'First, let me explain.'] ,
+        { , examples: ['Then, add the flour.', 'Then we went home.'] ,
+        { , examples: ['Next, stir the mixture.', 'Next, I'll show you.'] ,
+        { , examples: ['After that, we went home.', 'After that, she called me.'] ,
+        { , examples: ['Finally, we finished.', 'Finally, the weekend arrived.'] ,
+        { , examples: ['Meanwhile, I'll cook.', 'Meanwhile, she studied.'] ,
+        { , examples: ['In the meantime, have some tea.', 'In the meantime, I'll wait.'] ,
+        { , examples: ['Eventually, she agreed.', 'Eventually, it worked out.'] ,
+        { , examples: ['For example, I like Italian food.', 'Take, for example, this case.'] ,
+        { , examples: ['For instance, consider this.', 'For instance, dogs are loyal.'] ,
+        { , examples: ['That is, we need more time.', 'The deadline, that is, Friday.'] ,
+        { , examples: ['In other words, it's free.', 'In other words, she said no.'] ,
+        { , examples: ['In conclusion, I recommend it.', 'In conclusion, we succeeded.'] 
+      ]
+    },
+    {
+      id: 'adj',
+      label: 'Adjetivos',
+      title: '10 Adjetivos esenciales',
+      desc: 'En inglés, los adjetivos NO cambian según género ni número. Van antes del sustantivo.',
+      words: [
+        { id: 'adj1', num: 1, word: 'good', translation: 'bueno', examples: ['A good idea.', 'Good morning!'] },
+        { id: 'adj2', num: 2, word: 'bad', translation: 'malo', examples: ['Bad weather.', 'Bad luck!'] },
+        { id: 'adj3', num: 3, word: 'big', translation: 'grande', examples: ['A big problem.', 'Big news!'] },
+        { id: 'adj4', num: 4, word: 'small', translation: 'pequeño', examples: ['A small mistake.', 'Small but powerful.'] },
+        { id: 'adj5', num: 5, word: 'happy', translation: 'feliz', examples: ['I\'m happy.', 'Happy birthday!'] },
+        { id: 'adj6', num: 6, word: 'sad', translation: 'triste', examples: ['A sad story.', 'I feel sad.'] },
+        { id: 'adj7', num: 7, word: 'new', translation: 'nuevo', examples: ['A new car.', 'New ideas.'] },
+        { id: 'adj8', num: 8, word: 'old', translation: 'viejo', examples: ['An old friend.', 'Old habits die hard.'] },
+        { id: 'adj9', num: 9, word: 'nice', translation: 'lindo/amable', examples: ['Nice to meet you.', 'Be nice!'] },
+        { id: 'adj10', num: 10, word: 'easy', translation: 'fácil', examples: ['That\'s easy.', 'Take it easy.'] }
+      ]
+    }
+  ]
+};
+
+initStudy('en', DATA);
+</script>
+</body>
+</html>
