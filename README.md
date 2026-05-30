@@ -28,6 +28,11 @@ El método es una recomendación de **Jorge Roche**, apoyado en ideas que solemo
 | MD y HTML de portugués | Qwen 3.7 Max con Open Design |
 | Retoques, planes y ajustes | Qwen 3.7 Max con OpenCode Go |
 
+## Licencia
+
+- **Código** (HTML, CSS, JS): [MIT License](LICENSE)
+- **Contenido educativo** (Markdown en `content/`, guías): [CC-BY-SA 4.0](LICENSE-CONTENT.md)
+
 ## Estructura
 
 ```
@@ -41,5 +46,7 @@ El método es una recomendación de **Jorge Roche**, apoyado en ideas que solemo
 ├── content/            # Markdown fuente (vocabulario y gramática)
 ├── GUIA.md             # Guía de uso
 ├── PLAN.md             # Plan: botón de pronunciación (Web Speech API)
-└── PLAN-A11Y.md        # Plan: modo audio-first / accesible
+├── PLAN-A11Y.md        # Plan: modo audio-first / accesible
+├── LICENSE             # MIT License (código)
+└── LICENSE-CONTENT.md  # CC-BY-SA 4.0 (contenido educativo)
 ```
