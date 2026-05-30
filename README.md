@@ -28,6 +28,10 @@ El método es una recomendación de **Jorge Roche**, apoyado en ideas que solemo
 | MD y HTML de portugués | Qwen 3.7 Max con Open Design |
 | Retoques, planes y ajustes | Qwen 3.7 Max con OpenCode Go |
 
+## Autor
+
+Jorge Verón — [lab.ereerea.com](https://lab.ereerea.com)
+
 ## Licencia
 
 - **Código** (HTML, CSS, JS): [MIT License](LICENSE)

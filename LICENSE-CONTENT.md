@@ -2,6 +2,8 @@
 
 El contenido educativo de este proyecto (archivos Markdown en `content/`, guías de estudio, vocabulario y gramática) está licenciado bajo **Creative Commons Attribution-ShareAlike 4.0 International (CC-BY-SA 4.0)**.
 
+**Autor:** Jorge Verón — [lab.ereerea.com](https://lab.ereerea.com)
+
 ## Resumen
 
 **Podés:**
