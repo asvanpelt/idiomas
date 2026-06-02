@@ -289,6 +289,7 @@ header {
   margin-bottom: 8px;
 }
 
+/* Escritura real: principal (cómo se escribe). */
 .word-main {
   font-family: var(--font-display);
   font-size: 1.25rem;
@@ -330,9 +331,12 @@ header {
 .example {
   font-size: 0.9rem;
   color: var(--fg);
-  margin-bottom: 6px;
+  margin-bottom: 10px;
   padding-left: 12px;
   border-left: 2px solid var(--accent);
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
 }
 
 [data-theme="eink"] .example {
@@ -340,11 +344,81 @@ header {
   font-size: 1rem;
 }
 
-.example em {
+.example-body {
+  display: block;
+}
+
+/* === Jerarquía de lectura ===
+   La ESCRITURA real es lo principal (grande, color normal).
+   La PRONUNCIACIÓN va debajo: secundaria pero llamativa (color de acento, negrita).
+   La traducción al español queda como apoyo. */
+
+/* Pronunciación — debajo, secundaria pero destacada en color */
+.word-pron,
+.example-pron {
+  color: var(--accent);
+  font-weight: 700;
+  font-family: var(--font-display);
+}
+
+.word-pron {
+  display: block;
+  font-size: 1rem;
+  margin-top: 2px;
+}
+
+.example-pron {
+  display: block;
+  font-size: 0.92rem;
+  line-height: 1.3;
+  margin-top: 1px;
+}
+
+[data-theme="eink"] .word-pron,
+[data-theme="eink"] .example-pron {
+  color: var(--fg);
+  text-decoration: underline;
+}
+
+/* Escritura real del ejemplo — principal */
+.example-target {
+  display: block;
+  font-size: 0.95rem;
+  color: var(--fg);
+  font-weight: 500;
+}
+
+.example-es {
+  display: block;
   color: var(--muted);
   font-style: normal;
-  display: block;
   font-size: 0.85rem;
+  margin-top: 2px;
+}
+
+.ex-speak {
+  flex: none;
+  margin-top: 1px;
+  padding: 2px 7px;
+  font-size: 0.7rem;
+  line-height: 1.2;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--accent);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.ex-speak:hover {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-fg);
+}
+
+[data-theme="eink"] .ex-speak {
+  border-width: 2px;
+  font-size: 0.8rem;
 }
 
 .word-actions {
@@ -393,6 +467,30 @@ header {
   color: var(--accent-fg);
 }
 
+.btn-speak {
+  padding: 6px 10px;
+  line-height: 1;
+}
+
+.btn-speak:hover {
+  border-color: var(--accent);
+}
+
+[data-theme="eink"] .btn-speak {
+  padding: 8px 12px;
+}
+
+/* --- Foco visible accesible (los 3 temas) --- */
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: calc(var(--radius) - 4px);
+}
+
+[data-theme="eink"] :focus-visible {
+  outline-width: 4px;
+}
+
 .grammar-section {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -412,6 +510,43 @@ header {
   font-weight: 700;
   margin-bottom: 12px;
   color: var(--fg);
+}
+
+.pron-legend {
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin: 8px 0 4px;
+}
+
+.pron-legend-pron {
+  color: var(--accent);
+  font-weight: 800;
+  font-family: var(--font-display);
+}
+
+.pron-legend-write {
+  font-style: italic;
+  color: var(--muted);
+}
+
+[data-theme="eink"] .pron-legend-pron {
+  color: var(--fg);
+  text-decoration: underline;
+}
+
+.grammar-examples {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.grammar-examples-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  margin-bottom: 8px;
 }
 
 .grammar-content {
