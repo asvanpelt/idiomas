@@ -2,7 +2,7 @@ const LANG_KEY = 'study-lang';
 const THEME_KEY = 'study-theme';
 
 // --- Web Speech API: pronunciación ---
-const SPEECH_LOCALE = { fr: 'fr-FR', en: 'en-US', ja: 'ja-JP', pt: 'pt-BR' };
+const SPEECH_LOCALE = { fr: 'fr-FR', en: 'en-US', ja: 'ja-JP', pt: 'pt-BR', zh: 'zh-TW', gn: 'gn-PY' };
 let cachedVoices = [];
 
 function refreshVoices() {

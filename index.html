@@ -136,6 +136,18 @@
       <span class="lang-stats" id="stats-pt">Cargando...</span>
       <div class="lang-progress"><div class="lang-progress-fill" id="prog-pt" style="width:0%"></div></div>
     </a>
+    <a class="lang-card" href="chino.html" id="card-zh">
+      <span class="lang-flag">&#x1F1F9;&#x1F1FC;</span>
+      <span class="lang-name">Chino (Taiwán)</span>
+      <span class="lang-stats" id="stats-zh">Cargando...</span>
+      <div class="lang-progress"><div class="lang-progress-fill" id="prog-zh" style="width:0%"></div></div>
+    </a>
+    <a class="lang-card" href="guarani.html" id="card-gn">
+      <span class="lang-flag">&#x1F1F5;&#x1F1FE;</span>
+      <span class="lang-name">Guaraní</span>
+      <span class="lang-stats" id="stats-gn">Cargando...</span>
+      <div class="lang-progress"><div class="lang-progress-fill" id="prog-gn" style="width:0%"></div></div>
+    </a>
   </div>
 </div>
 <script src="study.js"></script>
@@ -146,10 +158,12 @@ const LANGS = {
   fr: { blocks: ['verb1','verb2','verb3','verb4','adv','conn','adj'] },
   en: { blocks: ['verb1','verb2','verb3','verb4','adv','conn','adj'] },
   ja: { blocks: ['verb1','verb2','verb3','verb4','adv','conn'] },
-  pt: { blocks: ['verb1','verb2','verb3','verb4','adv','conn','adj'] }
+  pt: { blocks: ['verb1','verb2','verb3','verb4','adv','conn','adj'] },
+  zh: { blocks: ['verb1','adv','conn','adj'] },
+  gn: { blocks: ['verb1','adv','conn','adj'] }
 };
 
-const WORD_COUNTS = { fr: 288, en: 292, ja: 265, pt: 305 };
+const WORD_COUNTS = { fr: 288, en: 292, ja: 265, pt: 305, zh: 110, gn: 110 };
 
 Object.entries(LANGS).forEach(([lang, cfg]) => {
   let totalLearned = 0;

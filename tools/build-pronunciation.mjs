@@ -35,6 +35,12 @@ const LANGS = {
   en: { voice: 'en-us' },
   pt: { voice: 'pt-br' },
   ja: { romaji: true },
+  // Chino (Taiwán): el pinyin ya viene incrustado entre paréntesis en la cabecera
+  // (學 (xué)). El respelling al español se deriva del pinyin de forma determinista
+  // (sin eSpeak), igual de auditable. Los ejemplos conservan su pinyin tal cual.
+  zh: { pinyin: true },
+  // Guaraní: ortografía ~fonética (se lee como se escribe). No lleva línea de
+  // pronunciación; el build no lo toca (no aparece en data salvo que se agregue aquí).
 };
 
 // --- Tablas de mapeo IPA -> respelling español ---------------------------------
@@ -94,6 +100,46 @@ const MAPS = {
     },
   },
 };
+
+// --- Pinyin -> respelling español (chino mandarín) -----------------------------
+// Determinista, sin eSpeak. Quita el tono (el pinyin con tono ya se muestra aparte),
+// y reescribe iniciales/finales con la ortografía española aproximada para Paraguay:
+//   x -> sh (xué -> shüé)   q/j -> ch    zh/ch -> ch    r -> r    z/c -> ts    h -> j
+//   ju/qu/xu/yu -> la "u" es realmente "ü"      ian -> ien   ui -> uei   iu -> iou
+const PINYIN_TONE = {
+  'ā': 'a', 'á': 'a', 'ǎ': 'a', 'à': 'a',
+  'ē': 'e', 'é': 'e', 'ě': 'e', 'è': 'e',
+  'ī': 'i', 'í': 'i', 'ǐ': 'i', 'ì': 'i',
+  'ō': 'o', 'ó': 'o', 'ǒ': 'o', 'ò': 'o',
+  'ū': 'u', 'ú': 'u', 'ǔ': 'u', 'ù': 'u',
+  'ǖ': 'ü', 'ǘ': 'ü', 'ǚ': 'ü', 'ǜ': 'ü', 'ü': 'ü',
+};
+const PINYIN_INITIALS = ['zh', 'ch', 'sh', 'b', 'p', 'm', 'f', 'd', 't', 'n', 'l',
+  'g', 'k', 'h', 'j', 'q', 'x', 'r', 'z', 'c', 's', 'y', 'w'];
+const PINYIN_INITIAL_MAP = {
+  b: 'b', p: 'p', m: 'm', f: 'f', d: 'd', t: 't', n: 'n', l: 'l',
+  g: 'g', k: 'k', h: 'j', j: 'ch', q: 'ch', x: 'sh',
+  zh: 'ch', ch: 'ch', sh: 'sh', r: 'r', z: 'ts', c: 'ts', s: 's', y: 'y', w: 'u',
+};
+function pinyinSyllable(syl) {
+  let s = syl.split('').map(c => PINYIN_TONE[c] || c).join('').toLowerCase();
+  if (!s) return '';
+  // 'v' es la convención ASCII de ü
+  s = s.replace(/v/g, 'ü');
+  let initial = '';
+  for (const ini of PINYIN_INITIALS) { if (s.startsWith(ini)) { initial = ini; break; } }
+  let final = s.slice(initial.length);
+  // Tras j/q/x/y la "u" escrita es en realidad "ü"
+  if (['j', 'q', 'x', 'y'].includes(initial)) final = final.replace(/^u/, 'ü');
+  // Ajustes de finales para acercarlos al oído hispano
+  final = final
+    .replace(/^iu$/, 'iou').replace(/^ui$/, 'uei')
+    .replace(/ian$/, 'ien').replace(/üan$/, 'üen');
+  return (PINYIN_INITIAL_MAP[initial] || initial) + final;
+}
+function pinyinRespell(pinyin) {
+  return String(pinyin).trim().split(/\s+/).filter(Boolean).map(pinyinSyllable).join(' ');
+}
 
 const ACCENT = { a: 'á', e: 'é', i: 'í', o: 'ó', u: 'ú' };
 function accentFirstVowel(rep) {
@@ -178,13 +224,24 @@ function saveData(file, data) {
 // Calcula el pron para una pieza de texto destino segun el idioma.
 function pronFor(targetText, langKey, cfg) {
   if (cfg.romaji) return extractParens(targetText); // japonés: romaji Hepburn inline
+  if (cfg.pinyin) {
+    // chino: la cabecera trae el pinyin entre paréntesis (學 (xué)).
+    // pron = "pinyin · respelling español"  (xué · shüé).
+    const py = extractParens(targetText);
+    return py ? `${py} · ${pinyinRespell(py)}` : '';
+  }
   return respell(stripParens(targetText), langKey, cfg);
 }
 
 // Normaliza un ejemplo (string "destino — español" u objeto {t,es,p}) a {t,es,p}.
 function normalizeExample(ex, langKey, cfg) {
   let t, es;
-  if (ex && typeof ex === 'object') { t = ex.t || ''; es = ex.es || ''; }
+  if (ex && typeof ex === 'object') {
+    t = ex.t || ''; es = ex.es || '';
+    // chino: el ejemplo ya trae el pinyin escrito a mano en `p`; lo conservamos
+    // (el respelling al español solo se aplica a las cabeceras, no a frases largas).
+    if (cfg.pinyin) return { t, es, p: ex.p || '' };
+  }
   else {
     const str = String(ex);
     // El separador destino—español varía por idioma: em-dash " — " (fr/en/ja),

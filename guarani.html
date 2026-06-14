@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-L7E82MLW2X"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-L7E82MLW2X');
+</script>
+<title>Guaraní — Guía de Vocabulario</title>
+<link rel="stylesheet" href="study.css">
+</head>
+<body>
+<div class="app">
+  <header>
+    <a href="index.html" class="logo">Vocab</a>
+    <a href="index.html" class="back-btn">← Índice</a>
+    <div class="theme-toggle">
+      <button class="theme-btn" data-theme="light">Claro</button>
+      <button class="theme-btn" data-theme="dark">Oscuro</button>
+      <button class="theme-btn" data-theme="eink">E-Ink</button>
+    </div>
+  </header>
+  <p class="progress-text" role="status" aria-live="polite">0 de 0 palabras aprendidas (0%)</p>
+  <div class="progress-bar"><div class="progress-fill" style="width:0%"></div></div>
+  <p class="pron-legend">El guaraní se lee como se escribe. Ojo con la <strong>y</strong> (vocal gutural), el puso <strong>ʼ</strong> (corte de voz) y las vocales nasales (<strong>ã ẽ ĩ õ ũ ỹ</strong>).</p>
+  <nav class="nav-blocks" aria-label="Bloques de estudio"></nav>
+  <div class="controls">
+    <input class="search-box" type="search" placeholder="Buscar palabra o traducción..." aria-label="Buscar">
+    <button class="filter-btn active" data-filter="all" aria-pressed="true">Todas</button>
+    <button class="filter-btn" data-filter="pending" aria-pressed="false">Pendientes</button>
+    <button class="filter-btn" data-filter="learned" aria-pressed="false">Aprendidas</button>
+  </div>
+  <div class="blocks-container"></div>
+</div>
+<script src="study.js"></script>
+<script src="data/gn.js"></script>
+<script>initStudy('gn', window.STUDY_DATA);</script>
+</body>
+</html>
